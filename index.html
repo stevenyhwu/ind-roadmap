@@ -1,0 +1,1982 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>IND 申請路線圖</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap">
+<style>
+/* Layout: one horizontal roadmap — phase band, regulatory gates and experiment swimlanes share five stage columns; drawer for step detail */
+:root{
+  --bg:#f3f6f6; --surface:#ffffff; --ink:#13242b; --muted:#56686f; --line:#d3dde0;
+  --accent:#0d6a6d; --accent-soft:#e0efee;
+  --clin:#35549e; --clin-soft:#e5eaf6;
+  --warn:#a85a14; --warn-soft:#fbeedf;
+  --ok:#2f7a45;
+  --f-body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --f-head:"IBM Plex Sans Condensed","Noto Sans TC","Microsoft JhengHei",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0d1619; --surface:#142126; --ink:#e2ebed; --muted:#95a8ae; --line:#29393f;
+  --accent:#55bab5; --accent-soft:#163336; --clin:#93a9ea; --clin-soft:#1c2640;
+  --warn:#e49b57; --warn-soft:#38291a; --ok:#6cc189; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0d1619; --surface:#142126; --ink:#e2ebed; --muted:#95a8ae; --line:#29393f;
+  --accent:#55bab5; --accent-soft:#163336; --clin:#93a9ea; --clin-soft:#1c2640;
+  --warn:#e49b57; --warn-soft:#38291a; --ok:#6cc189; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.65}
+.wrap{max-width:1240px;margin:0 auto;padding-block:28px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-head);text-wrap:balance;margin:0;line-height:1.25}
+h1{font-size:clamp(26px,3.4vw,36px);font-weight:600;letter-spacing:.01em}
+h2{font-size:21px;font-weight:600}
+h3{font-size:15px;font-weight:600}
+.mono{font-family:var(--f-mono);font-size:.86em}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+header.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;align-items:flex-end;margin-bottom:18px}
+.top p{margin:6px 0 0;color:var(--muted);max-width:62ch}
+.src{font-family:var(--f-mono);font-size:12px;color:var(--muted);text-align:right}
+.notice{display:flex;gap:12px;align-items:flex-start;background:var(--warn-soft);border:1px solid color-mix(in srgb,var(--warn) 35%,transparent);border-radius:8px;padding:12px 14px;margin-bottom:20px;font-size:14px}
+.notice b{color:var(--warn)}
+.notice .tag{font-family:var(--f-mono);font-size:11px;color:var(--warn);border:1px solid currentColor;border-radius:4px;padding:1px 6px;white-space:nowrap;margin-top:2px}
+
+nav.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:22px;overflow-x:auto}
+nav.tabs button{font:inherit;font-family:var(--f-head);font-weight:600;font-size:15px;background:none;border:0;border-bottom:2px solid transparent;color:var(--muted);padding:10px 14px;cursor:pointer;white-space:nowrap}
+nav.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+nav.tabs button:hover{color:var(--ink)}
+
+/* ---------- obligations ---------- */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:680px;font-size:14px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--f-head);font-weight:600;font-size:13px;background:var(--bg)}
+td.cite{font-family:var(--f-mono);font-size:12.5px;color:var(--accent);white-space:nowrap}
+td.when{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:0}
+.v{font-family:var(--f-mono);font-size:10.5px;color:var(--ok);border:1px solid currentColor;border-radius:4px;padding:0 5px;margin-left:6px;white-space:nowrap}
+.v.p{color:var(--muted)}
+
+/* ---------- notes ---------- */
+.notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.notes .card .k{font-family:var(--f-mono);font-size:11px;color:var(--muted);margin-bottom:4px;display:flex;justify-content:space-between;gap:8px}
+.group-h{margin:26px 0 12px}
+.group-h:first-child{margin-top:0}
+
+/* ---------- study page ---------- */
+.tl .nm a{color:inherit;text-decoration:none;font-weight:500}
+.tl .nm a::after{content:" →";color:var(--accent)}
+.tl .nm a:hover{color:var(--accent);text-decoration:underline}
+.openbtn{display:inline-block;margin-top:10px;font:inherit;font-size:13.5px;font-weight:500;background:var(--accent);color:var(--surface);border-radius:8px;padding:7px 14px;text-decoration:none}
+.openbtn:hover{filter:brightness(1.08)}
+.back{display:inline-flex;gap:6px;align-items:center;font-size:13.5px;text-decoration:none;margin-bottom:14px}
+.st-head{display:flex;flex-direction:column;gap:6px;margin-bottom:6px}
+.st-head .eyebrow{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--k)}
+.st-head h1{font-size:clamp(24px,3vw,32px)}
+.st-head .en{color:var(--muted);font-size:14px}
+.st-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:28px;align-items:start;margin-top:18px}
+.st-main{display:flex;flex-direction:column;gap:22px;min-width:0}
+.st-main section h2{font-size:17px;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.st-main p{margin:0;max-width:72ch}
+.st-main ol.steps{margin:0;padding:0;list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:8px}
+.st-main ol.steps li{counter-increment:s;display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start}
+.st-main ol.steps li::before{content:counter(s);font-family:var(--f-mono);font-size:12px;width:24px;height:24px;border-radius:6px;background:var(--ks);color:var(--k);display:grid;place-items:center;margin-top:1px}
+.spec{width:100%;min-width:0;font-size:14px;border:1px solid var(--line);border-radius:10px;overflow:hidden;border-collapse:separate;border-spacing:0}
+.spec th{width:32%;background:var(--bg);font-family:var(--f-body);font-weight:500;font-size:13.5px}
+.spec th,.spec td{padding:9px 12px}
+.spec tr:last-child th,.spec tr:last-child td{border-bottom:0}
+.st-main ul{margin:0;padding-left:1.1em}
+.st-main ul li{margin:4px 0}
+.st-main ul.warn{list-style:none;padding:0;display:flex;flex-direction:column;gap:8px}
+.st-main ul.warn li{background:var(--warn-soft);border-radius:8px;padding:9px 12px;margin:0;font-size:14px}
+.st-side{display:flex;flex-direction:column;gap:14px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px)}
+.st-side .card h3{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.st-side dl{margin:0;display:flex;flex-direction:column;gap:8px;font-size:14px}
+.st-side dt{font-family:var(--f-mono);font-size:11.5px;color:var(--muted)}
+.st-side dd{margin:0}
+.st-side dd.cur{font-weight:700;color:var(--k)}
+.modrow{padding:8px 0;border-top:1px solid var(--line);font-size:13.5px}
+.modrow:first-of-type{border-top:0;padding-top:0}
+.modrow b{display:block;font-size:12.5px;color:var(--ink);margin-bottom:2px}
+.modrow.on b{color:var(--accent)}
+.st-nav{display:flex;justify-content:space-between;gap:12px;margin-top:30px;padding-top:16px;border-top:1px solid var(--line);flex-wrap:wrap}
+.st-nav a{text-decoration:none;font-size:14px;max-width:48%}
+.st-nav a small{display:block;color:var(--muted);font-size:12px}
+.st-nav a.next{text-align:right;margin-left:auto}
+@media (max-width:900px){.st-grid{grid-template-columns:1fr}.st-side{position:static}}
+
+footer{margin-top:40px;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+
+@media (max-width:900px){
+  .flowgrid{grid-template-columns:1fr}
+  .detail{position:static;max-height:none}
+  .tl-note{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .row{grid-template-columns:1fr;gap:10px}
+  .side{margin-left:40px}
+  .side::before{right:auto;left:-26px;top:-10px;width:0;height:calc(50% + 10px);border-top:0;border-left:2px dashed var(--line)}
+  .side .lbl{display:none}
+  .row:not(:last-child) .main::after{height:calc(100% + 22px)}
+  .row.has-side:not(:last-child) .main::after{height:auto;bottom:-22px;top:100%;}
+  .node .c{display:none}
+  .node{grid-template-columns:auto 1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* ---------- shared bits ---------- */
+.k-non{--k:var(--accent);--ks:var(--accent-soft)}
+.k-reg{--k:var(--ink);--ks:color-mix(in srgb,var(--ink) 8%,var(--surface))}
+.k-clin{--k:var(--clin);--ks:var(--clin-soft)}
+.k-hold{--k:var(--warn);--ks:var(--warn-soft)}
+.muted{color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card h3{margin-bottom:6px}
+.card p{margin:4px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}
+.chip{font-family:var(--f-mono);font-size:11.5px;border:1px solid var(--line);border-radius:999px;padding:2px 9px;color:var(--muted);background:var(--bg)}
+.chip.time{color:var(--k);border-color:color-mix(in srgb,var(--k) 40%,transparent)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface)}
+.seg button{font:inherit;font-size:13px;border:0;background:none;color:var(--muted);padding:6px 12px;cursor:pointer;white-space:nowrap}
+.seg button + button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--surface);font-weight:500}
+.tip{background:var(--bg);border-radius:8px;padding:10px 12px;font-size:13.5px}
+.tip + .tip{margin-top:8px}
+
+/* ---------- roadmap toolbar & legend ---------- */
+.rm-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 20px;margin-bottom:12px}
+.rm-top h2{font-size:20px}
+.rm-top p{margin:4px 0 0;color:var(--muted);font-size:13.5px;max-width:70ch}
+.rm-ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pill{font:inherit;font-size:12.5px;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:5px 12px;cursor:pointer}
+.pill[aria-pressed="true"]{border-color:var(--ink);color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12px;color:var(--muted);margin:0 0 12px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.lg-bar{width:22px;height:8px;border-radius:2px;background:var(--k)}
+.lg-dia{width:9px;height:9px;transform:rotate(45deg);border:2px solid var(--ink);background:var(--surface)}
+.lg-line{width:0;height:14px;border-left:2px dashed color-mix(in srgb,var(--ink) 45%,transparent)}
+.lg-hatch{width:22px;height:10px;border-radius:2px;background:repeating-linear-gradient(135deg,var(--warn-soft) 0 4px,color-mix(in srgb,var(--warn) 30%,var(--warn-soft)) 4px 6px)}
+.lg-na{width:22px;height:8px;border-radius:2px;border:1px dashed var(--muted)}
+
+/* ---------- roadmap grid ---------- */
+.rm-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface);-webkit-overflow-scrolling:touch}
+.rm{position:relative;min-width:1140px;--lab:236px}
+.rm-row{display:grid;grid-template-columns:var(--lab) var(--cols,repeat(5,minmax(0,1fr)));position:relative}
+.rm-lab{position:sticky;left:0;z-index:5;background:var(--surface);border-right:1px solid var(--line);padding:8px 14px;min-width:0}
+.rm-span{grid-column:2/-1;position:relative;min-width:0}
+.rm-k{font-family:var(--f-head);font-weight:600;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;height:100%}
+
+/* ruler */
+.rm-ruler .rm-span{height:30px;border-bottom:1px solid var(--line)}
+.tick{position:absolute;top:8px;font-family:var(--f-mono);font-size:10.5px;color:var(--muted);white-space:nowrap;transform:translateX(-50%)}
+.tick::before{content:"";position:absolute;left:50%;top:15px;height:7px;border-left:1px solid var(--muted)}
+.tick.first{transform:translateX(4px)}.tick.first::before{left:-4px}
+.tick.last{transform:translateX(calc(-100% - 4px))}.tick.last::before{left:calc(100% + 4px)}
+
+/* phase band */
+.rm-band{border-bottom:1px solid var(--line)}
+.rm-band .rm-lab{display:flex;align-items:center}
+.phase-cell{display:flex;gap:3px;padding:8px 3px}
+.phase{flex:1;min-width:0;text-align:left;font:inherit;color:inherit;cursor:pointer;border:0;border-radius:6px;background:var(--ks);padding:9px 11px;display:flex;flex-direction:column;gap:1px;position:relative;transition:box-shadow .15s}
+.phase::after{content:"";position:absolute;inset:auto 0 0 0;height:3px;border-radius:0 0 6px 6px;background:var(--k)}
+.phase:hover{box-shadow:inset 0 0 0 1.5px var(--k)}
+.phase b{font-family:var(--f-head);font-weight:600;font-size:15px;color:var(--k);line-height:1.2}
+.phase span{font-size:12px;color:var(--ink)}
+.phase small{font-family:var(--f-mono);font-size:10.5px;color:var(--muted)}
+
+/* gates */
+.rm-gates .rm-span{height:118px}
+.rm-gates .rm-lab{display:flex;align-items:center}
+.track{position:absolute;left:0;right:0;top:58px;height:2px;background:linear-gradient(to right,var(--line),color-mix(in srgb,var(--ink) 30%,var(--line)) 20%,color-mix(in srgb,var(--ink) 30%,var(--line)) 95%,var(--line))}
+.gate{position:absolute;top:58px;transform:translateX(-50%);font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;z-index:3}
+.gate .dia{position:absolute;left:50%;top:0;width:15px;height:15px;margin:-7.5px 0 0 -7.5px;transform:rotate(45deg);background:var(--surface);border:2.5px solid var(--ink);transition:transform .15s,background .15s}
+.gate:hover .dia,.gate:focus-visible .dia{background:var(--ink);transform:rotate(45deg) scale(1.15)}
+.gate .gl{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;text-align:center;line-height:1.25}
+.gate.t .gl{bottom:14px}
+.gate.b .gl{top:14px}
+.gate .gl b{display:block;font-family:var(--f-head);font-weight:600;font-size:13px}
+.gate .gl small{display:block;font-family:var(--f-mono);font-size:10px;color:var(--muted)}
+.gate.faint .dia{border-style:dashed;border-color:var(--muted);border-width:2px}
+.gate.faint .gl b{color:var(--muted);font-weight:500}
+.gate.hold .dia{border-color:var(--warn);width:12px;height:12px;margin:-6px 0 0 -6px}
+.gate.hold:hover .dia{background:var(--warn)}
+.gate.hold .gl b{color:var(--warn)}
+.hold-link{position:absolute;top:58px;height:22px;border-left:1.5px dashed var(--warn);border-bottom:1.5px dashed var(--warn);border-bottom-left-radius:8px;pointer-events:none}
+
+/* maintenance band */
+.rm-maint .rm-span{height:44px;border-bottom:1px solid var(--line)}
+.rm-maint .rm-lab{display:flex;align-items:center}
+.maint{position:absolute;top:8px;height:28px;font:inherit;cursor:pointer;border:1px solid color-mix(in srgb,var(--warn) 40%,transparent);border-radius:6px;color:var(--ink);font-size:12.5px;text-align:left;padding:0 12px;background:repeating-linear-gradient(135deg,var(--warn-soft) 0 7px,color-mix(in srgb,var(--warn) 14%,var(--warn-soft)) 7px 10px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;z-index:3}
+.maint:hover{border-color:var(--warn)}
+.maint b{color:var(--warn);font-weight:700;margin-right:8px}
+.endchip{position:absolute;top:11px;font:inherit;font-size:11.5px;cursor:pointer;border:1px dashed var(--warn);color:var(--warn);background:var(--surface);border-radius:999px;padding:1px 9px;z-index:3;white-space:nowrap}
+
+/* category + experiment rows */
+.rm-cat .rm-lab,.rm-cat .rm-span{background:color-mix(in srgb,var(--bg) 70%,var(--surface));border-top:1px solid var(--line)}
+.rm-cat .rm-lab{font-family:var(--f-head);font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:9px 14px 6px;display:flex;justify-content:space-between;gap:8px}
+.rm-cat .rm-lab small{font-family:var(--f-mono);letter-spacing:0;font-weight:400}
+.rm-exp{cursor:pointer}
+.rm-exp .rm-lab{padding:6px 14px;text-decoration:none;color:var(--ink);font-size:13.5px;line-height:1.35;display:block}
+.rm-exp .rm-lab small{display:block;font-family:var(--f-mono);font-size:10px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rm-exp .lane{grid-column:2/-1;display:grid;grid-template-columns:var(--cols,repeat(5,minmax(0,1fr)));align-items:center;position:relative;z-index:2}
+.rm-exp:hover .rm-lab,.rm-exp:hover .lane,.rm-exp.flash .rm-lab,.rm-exp.flash .lane{background:color-mix(in srgb,var(--accent-soft) 70%,transparent)}
+.rm-exp:hover .rm-lab{color:var(--accent)}
+.rm-exp.flash .rm-lab,.rm-exp.flash .lane{animation:flash 1.8s ease-out}
+@keyframes flash{0%,40%{background:color-mix(in srgb,var(--accent) 22%,transparent)}100%{background:transparent}}
+.bar{height:18px;margin:0 6px;border-radius:4px;background:var(--k);color:var(--surface);font-size:10.5px;font-weight:500;padding:0 8px;display:flex;align-items:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 1px 0 color-mix(in srgb,var(--k) 40%,transparent)}
+.bar.na{background:transparent;border:1px dashed color-mix(in srgb,var(--muted) 60%,transparent);color:var(--muted);box-shadow:none;font-weight:400}
+.rm-exp.na .rm-lab{color:var(--muted)}
+.rm.hide-na .rm-exp.na{display:none}
+
+/* vertical guide lines */
+.rm-lines{position:absolute;left:var(--lab);right:0;bottom:0;pointer-events:none;z-index:1}
+.vl{position:absolute;top:0;bottom:0;width:0}
+.vl.col{border-left:1px solid var(--line)}
+.vl.gate{border-left:1.5px dashed color-mix(in srgb,var(--ink) 40%,transparent)}
+.vl.faint{border-left:1px dashed color-mix(in srgb,var(--ink) 18%,transparent)}
+
+.rm-notes{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.rm-notes ol{margin:6px 0 0;padding-left:1.2em;font-size:14px}
+.rm-notes ol li{margin:4px 0}
+.mini-tbl{min-width:0;font-size:13.5px}
+
+/* ---------- drawer ---------- */
+.dbk{position:fixed;inset:0;background:color-mix(in srgb,var(--ink) 35%,transparent);z-index:40}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(460px,100%);background:var(--surface);z-index:41;overflow:auto;border-left:1px solid var(--line);box-shadow:-12px 0 40px color-mix(in srgb,var(--ink) 18%,transparent);padding:calc(env(safe-area-inset-top,0px) + 22px) max(22px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 28px) 24px;animation:slidein .2s ease-out}
+@keyframes slidein{from{transform:translateX(24px);opacity:.4}to{transform:none;opacity:1}}
+.dclose{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);right:max(12px,env(safe-area-inset-right,0px));font:inherit;font-size:22px;line-height:1;width:36px;height:36px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer}
+.dclose:hover{color:var(--ink)}
+.drawer .eyebrow{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--k);padding-right:44px}
+.drawer h2{margin:4px 0 2px;font-size:22px}
+.drawer .sum{margin:12px 0 4px;font-size:14.5px}
+.sec{margin-top:20px}
+.sec h3{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+ul.docs{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:6px;font-size:14px}
+ul.docs small{display:block;color:var(--muted);font-size:12.5px}
+a.doclink{color:var(--ink);font-weight:500;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--accent) 45%,transparent);text-underline-offset:3px}
+a.doclink:hover{color:var(--accent);text-decoration-color:var(--accent)}
+a.doclink .arr{color:var(--accent);margin-left:6px;font-weight:700}
+ul.docs .rel{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+ul.docs .rel a{color:var(--accent)}
+.xlist{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:8px}
+.xrow{display:grid;grid-template-columns:10px 1fr auto;gap:12px;align-items:center;padding:8px 12px;text-decoration:none;color:var(--ink);border-top:1px solid var(--line)}
+.xrow:first-child{border-top:0}
+.xrow:hover{background:var(--accent-soft)}
+.xk{width:10px;height:10px;border-radius:3px;background:var(--k)}
+.xt{font-size:14px;font-weight:500;min-width:0}
+.xt small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.xa{color:var(--accent);font-weight:700}
+.xrow.na .xt{color:var(--muted);font-weight:400}
+
+@media (max-width:900px){.rm-notes{grid-template-columns:1fr}}
+@media (max-width:640px){
+  .rm{--lab:150px}
+  .rm-exp .rm-lab small{display:none}
+  .drawer{top:auto;width:100%;max-height:86vh;border-left:0;border-top:1px solid var(--line);border-radius:16px 16px 0 0;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px));animation:slideup .2s ease-out}
+  @keyframes slideup{from{transform:translateY(24px)}to{transform:none}}
+}
+@media (prefers-reduced-motion:reduce){.drawer{animation:none}.rm-exp.flash .rm-lab,.rm-exp.flash .lane{animation:none}}
+ul.plain{margin:0;padding-left:1.1em}ul.plain li{margin:3px 0}
+
+/* ---------- study page v2: visual ---------- */
+:root{--bad:#b23b26;--bad-soft:#f8e4df;--ok-soft:#e3f1e7}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bad:#f08b77;--bad-soft:#3b211c;--ok-soft:#18301f}}
+:root[data-theme="dark"]{--bad:#f08b77;--bad-soft:#3b211c;--ok-soft:#18301f}
+
+.sv{display:flex;flex-direction:column;gap:30px;margin-top:18px}
+.sv section > h2{font-size:17px;margin:0 0 12px;display:flex;align-items:center;gap:10px}
+.sv section > h2::before{content:"";width:4px;height:18px;border-radius:2px;background:var(--k)}
+.sv section > h2 small{font-weight:400;color:var(--muted);font-size:13px}
+
+/* KPI tiles */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-width:0}
+.kpi span{display:block;font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+.kpi b{display:block;font-size:15.5px;line-height:1.35;margin-top:4px}
+.kpi.cur{border-color:var(--k);background:var(--ks)}
+.kpi.cur b{color:var(--k)}
+@media (max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* purpose + position */
+.lead{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:start}
+.lead .why{font-size:16.5px;line-height:1.7;margin:0}
+.lead .when{margin:10px 0 0;font-size:14px;color:var(--muted);display:flex;gap:8px}
+.lead .when b{color:var(--ink);white-space:nowrap}
+@media (max-width:860px){.lead{grid-template-columns:1fr}}
+.pos{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.pos h3{font-size:12.5px;color:var(--muted);margin:0 0 8px;font-weight:600}
+.pos-g{display:grid;grid-template-columns:86px repeat(5,minmax(0,1fr));gap:3px 3px;align-items:center;font-size:12px}
+.pos-g .ph{font-size:10.5px;color:var(--muted);text-align:center;line-height:1.2}
+.pos-g .pl{font-size:12px;color:var(--muted)}
+.pos-g .pl.on{color:var(--ink);font-weight:700}
+.pos-g .pc{height:16px;border-radius:3px;background:color-mix(in srgb,var(--line) 45%,transparent)}
+.pos-g .pb{height:16px;border-radius:4px;background:color-mix(in srgb,var(--k) 35%,var(--surface))}
+.pos-g .pb.on{background:var(--k)}
+.pos-g .pn{font-size:11px;color:var(--muted);grid-column:span 5;padding-left:4px}
+
+/* figure */
+.dg{--cc:var(--k);--cs:var(--ks);--dl:color-mix(in srgb,var(--muted) 55%,transparent);background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px 20px}
+.dg figcaption{margin-bottom:16px}
+.dg figcaption .eyebrow{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;color:var(--k);text-transform:uppercase}
+.dg figcaption b{display:block;font-size:19px;margin:2px 0 4px;font-family:var(--f-head)}
+.dg figcaption span{color:var(--muted);font-size:14px;line-height:1.6;display:block;max-width:80ch}
+.dg-body{display:flex;flex-direction:column;gap:22px}
+.dg-body.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;align-items:start}
+@media (max-width:900px){.dg-body.two{grid-template-columns:1fr}}
+.dp{min-width:0;overflow-x:auto;scrollbar-width:thin}
+.dp h4{font-size:12.5px;font-weight:600;color:var(--muted);margin:0 0 10px;letter-spacing:.02em}
+.dg [data-c="c"]{--cc:var(--clin);--cs:var(--clin-soft)}
+.dg [data-c="n"]{--cc:var(--accent);--cs:var(--accent-soft)}
+.dg [data-c="w"]{--cc:var(--warn);--cs:var(--warn-soft)}
+.dg [data-c="x"]{--cc:var(--bad);--cs:var(--bad-soft)}
+.dg [data-c="ok"]{--cc:var(--ok);--cs:var(--ok-soft)}
+.dg [data-c="m"]{--cc:var(--muted);--cs:color-mix(in srgb,var(--muted) 10%,var(--surface))}
+.dnote{font-size:13px;color:var(--muted);margin:10px 0 0;padding-left:10px;border-left:2px solid var(--line)}
+
+/* box */
+.dn{background:var(--cs);border:1.5px solid color-mix(in srgb,var(--cc) 55%,transparent);border-radius:9px;padding:9px 12px;min-width:0;display:flex;flex-direction:column;gap:3px;text-align:center;justify-content:center}
+.dn b{font-size:14px;line-height:1.35;color:var(--ink)}
+.dn small{font-size:12px;line-height:1.45;color:var(--muted)}
+
+/* flow */
+.df{display:flex;align-items:stretch;gap:0;min-width:0}
+.df > .dn{flex:1 1 0}
+.da{flex:0 0 auto;min-width:30px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--dl);padding:0 3px;position:relative}
+.da::after{content:"";width:100%;min-width:24px;height:0;border-top:1.5px solid var(--dl);position:relative}
+.da::before{content:"";position:absolute;right:2px;top:50%;margin-top:-4px;border:4px solid transparent;border-left:6px solid var(--dl);border-right:0}
+.da em{font-style:normal;font-size:11.5px;font-weight:700;color:var(--cc);white-space:nowrap;margin-bottom:3px;line-height:1.2}
+.da:has(em)::before{margin-top:4px}
+@media (max-width:700px){
+  .df{flex-direction:column}
+  .da{min-height:26px;flex-direction:row;gap:6px;padding:2px 0}
+  .da::after{width:0;min-width:0;height:22px;border-top:0;border-left:1.5px solid var(--dl)}
+  .da::before{right:auto;top:auto;bottom:0;left:50%;margin:0 0 0 -4px;border:4px solid transparent;border-top:6px solid var(--dl);border-bottom:0}
+  .da:has(em)::before{margin-top:0}
+  .da em{position:absolute;left:calc(50% + 10px);top:50%;transform:translateY(-50%);margin:0}
+}
+
+/* branch */
+.br{display:flex;flex-direction:column;align-items:center;min-width:var(--mw)}
+.br > .dn{max-width:360px}
+.bks{display:flex;width:100%;margin-top:18px;position:relative}
+.bks::before{content:"";position:absolute;left:50%;top:-18px;height:18px;border-left:1.5px solid var(--dl)}
+.bk{display:flex;flex-direction:column;align-items:center;position:relative;padding:20px 6px 0;min-width:0}
+.bk::before{content:"";position:absolute;top:0;left:0;right:0;border-top:1.5px solid var(--dl)}
+.bk:first-child::before{left:50%}
+.bk:last-child::before{right:50%}
+.bk:only-child::before{display:none}
+.bk::after{content:"";position:absolute;top:0;left:50%;height:20px;border-left:1.5px solid var(--dl)}
+.bk > .dn{width:100%;max-width:260px}
+.bq{font-size:11.5px;font-weight:700;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:2px 9px;margin:-6px 0 6px;position:relative;z-index:1;white-space:nowrap}
+
+/* gantt */
+.dgt{min-width:var(--mw);padding-right:14px}
+.gr{display:grid;grid-template-columns:128px minmax(0,1fr);gap:12px;align-items:center;border-top:1px solid var(--line)}
+.gr.gh{border-top:0}
+.gr.hi{background:color-mix(in srgb,var(--k) 6%,transparent)}
+.gl{font-size:13px;font-weight:600;padding:8px 0 8px 4px;line-height:1.3}
+.gl small{display:block;font-weight:400;color:var(--muted);font-size:11.5px}
+.gt{position:relative;height:54px}
+.gt.two{height:64px}
+.gh .gt{height:24px}
+.gh .gt i{position:absolute;top:5px;transform:translateX(-50%);font-style:normal;font-size:11px;color:var(--muted);white-space:nowrap}
+.gh .gt i:first-child{transform:none}
+.gh .gt i:last-child:not(:first-child){transform:translateX(-100%)}
+.gt u{position:absolute;top:0;bottom:0;border-left:1px dashed var(--line);text-decoration:none}
+.gs{position:absolute;top:9px;height:24px;border-radius:5px;background:var(--cs);border:1.5px solid var(--cc);font-size:11.5px;font-weight:600;color:var(--ink);display:flex;align-items:center;padding:0 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-sizing:border-box;min-width:4px}
+.gt.two .gs{top:6px}
+.gt.two .gs.lo{top:auto;bottom:6px}
+.gm{position:absolute;top:4px;bottom:4px;border-left:2px solid var(--cc);font-style:normal}
+.gm em{position:absolute;bottom:0;left:5px;font-size:11px;white-space:nowrap;font-style:normal;color:var(--cc);font-weight:700;background:var(--surface);padding:0 2px;line-height:1.3}
+.gm.rt em{left:auto;right:5px}
+.gm.dot{top:50%;bottom:auto;border:0;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;background:var(--surface);box-shadow:0 0 0 2.5px var(--cc) inset}
+.gm.dot em{bottom:auto;top:13px;left:50%;transform:translateX(-50%)}
+
+/* dots */
+.ddw{overflow-x:auto}
+.ddt{border-collapse:collapse;width:100%;min-width:480px;font-size:13px}
+.ddt th,.ddt td{padding:8px 8px;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle;background:none}
+.ddt thead th{font-size:12px;color:var(--muted);font-weight:600}
+.ddt tbody th{text-align:left;font-weight:600;width:150px}
+.ddt tbody th small{display:block;font-weight:400;color:var(--muted);font-size:11.5px}
+.ddt tr{--cc:var(--k)}
+.ddt tr[data-c="n"]{--cc:var(--accent)}
+.dts{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;max-width:110px;margin:0 auto}
+.dts i,.dlg i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--cc,var(--k))}
+.dts i.o,.dlg i.o{background:transparent;box-shadow:inset 0 0 0 1.6px var(--cc,var(--k))}
+.ddt td small{display:block;font-family:var(--f-mono);font-size:11px;color:var(--muted);margin-top:4px}
+.dlg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--muted);margin:10px 0 0}
+.dlg span{display:inline-flex;align-items:center;gap:6px}
+
+/* stair */
+.ds{display:flex;align-items:stretch;gap:6px;height:230px;min-width:var(--mw)}
+.sc{flex:1 1 0;display:flex;flex-direction:column;min-width:52px}
+.sw{flex:1;display:flex;align-items:flex-end;border-bottom:1.5px solid var(--dl)}
+.sb{width:100%;background:var(--cs);border:1.5px solid var(--cc);border-bottom:0;border-radius:7px 7px 0 0;display:flex;justify-content:center;padding-top:6px;box-sizing:border-box}
+.sb b{font-size:12.5px;color:var(--ink)}
+.sc small{text-align:center;font-size:11.5px;line-height:1.3;color:var(--muted);margin-top:5px;min-height:3em}
+.sg{width:0;position:relative;border-left:1.5px dashed var(--dl);margin-bottom:3.6em}
+.sg span{position:absolute;top:2px;left:50%;transform:translateX(-50%);font-size:10px;font-weight:700;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:1px 4px;white-space:nowrap}
+
+/* tiers */
+.dti{display:flex;flex-direction:column;align-items:center;gap:3px}
+.tb{background:var(--cs);border:1.5px solid color-mix(in srgb,var(--cc) 55%,transparent);border-radius:9px;padding:8px 12px;text-align:center;box-sizing:border-box;min-width:min(220px,100%)}
+.tb b{display:block;font-size:14px}
+.tb small{display:block;font-size:12px;color:var(--muted);line-height:1.4}
+.tda{color:var(--dl);font-size:14px;line-height:1}
+
+/* bars */
+.dbr{min-width:var(--mw);padding-right:8px}
+.bro{display:grid;grid-template-columns:132px minmax(0,1fr);gap:10px;align-items:center;min-height:34px}
+.bro.bh{min-height:22px}
+.bl{font-size:13px;font-weight:600;line-height:1.3}
+.btk{position:relative;height:24px}
+.bh .btk{height:20px}
+.bh .btk i{position:absolute;bottom:2px;transform:translateX(-50%);font-style:normal;font-size:11px;font-weight:700;color:var(--cc);white-space:nowrap}
+.btk u{position:absolute;top:-6px;bottom:-6px;border-left:1.5px dashed var(--cc);text-decoration:none;--cc:var(--muted)}
+.dg .btk u[data-c]{border-left-color:var(--cc)}
+.btk b{position:absolute;left:0;top:3px;height:18px;border-radius:0 5px 5px 0;background:color-mix(in srgb,var(--cc) 70%,var(--surface));min-width:3px}
+.btk em{position:absolute;top:2px;margin-left:8px;font-style:normal;font-size:12px;font-weight:600;white-space:nowrap;color:var(--ink)}
+
+/* matrix */
+.dmw{overflow-x:auto}
+.dmx{border-collapse:collapse;font-size:13px;min-width:320px}
+.dmx th,.dmx td{padding:8px 14px;border-bottom:1px solid var(--line);text-align:center;background:none}
+.dmx thead th{font-size:12px;color:var(--muted);font-weight:600}
+.dmx tbody th{text-align:left;font-weight:600}
+.dmx tbody th small{display:block;font-weight:400;color:var(--muted);font-size:11.5px}
+.dmx .mY{color:var(--k);font-size:16px}
+.dmx .mP{color:var(--k);font-size:16px}
+.dmx .mN{color:var(--muted)}
+.dmx .mW{color:var(--warn);font-size:16px}
+
+/* svg plot */
+.dplot{width:100%;max-width:640px;height:auto;display:block;font-family:var(--f-body);overflow:visible}
+.dplot .tk{font-size:11px;fill:var(--muted)}
+.dplot .axl{font-size:11.5px;fill:var(--muted);font-weight:600}
+.dplot .gl{stroke:var(--line);stroke-dasharray:2 3}
+.dplot .ax{stroke:var(--muted);stroke-width:1}
+.dplot .ln{fill:none;stroke:var(--cc);stroke-width:2.4;stroke-linejoin:round}
+.dplot .ln.dash{stroke-dasharray:6 4;stroke-width:2}
+.dplot .ar{fill:var(--cc);opacity:.16}
+.dplot .pt{fill:var(--cc);opacity:.8}
+.dplot .sl{fill:var(--cc);font-size:12px;font-weight:700}
+.dplot .rl{stroke:var(--cc);stroke-dasharray:5 4;stroke-width:1.5}
+.dplot .rll{fill:var(--cc);font-size:11.5px;font-weight:700}
+.dplot .mk{fill:var(--surface);stroke:var(--cc);stroke-width:2.5}
+.dplot .mkl{fill:var(--ink);font-size:12px;font-weight:700}
+.dplot .bd{fill:var(--cs);opacity:.7}
+.dplot .bdl{fill:var(--cc);font-size:11px;font-weight:700}
+
+/* input → study → output */
+.io{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,.8fr) 34px minmax(0,1fr);align-items:center;gap:0}
+.io .col{display:flex;flex-direction:column;gap:6px}
+.io .col h3{font-size:11.5px;font-family:var(--f-mono);letter-spacing:.08em;color:var(--muted);margin:0 0 2px;text-transform:uppercase}
+.io .it{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:13.5px;line-height:1.4}
+.io .out .it{border-left:3px solid var(--k)}
+.io .core{background:var(--k);color:var(--surface);border-radius:12px;padding:16px 14px;text-align:center}
+.io .core b{display:block;font-size:15px;line-height:1.35}
+.io .core small{display:block;font-size:12px;opacity:.85;margin-top:6px}
+.io .arw{height:2px;background:var(--dl,var(--line));position:relative;margin:0 4px}
+.io .arw::after{content:"";position:absolute;right:-2px;top:-4px;border:5px solid transparent;border-left:7px solid var(--muted);border-right:0}
+.io{--dl:color-mix(in srgb,var(--muted) 55%,transparent)}
+@media (max-width:760px){
+  .io{grid-template-columns:1fr}
+  .io .arw{width:2px;height:22px;margin:4px auto}
+  .io .arw::after{right:auto;top:auto;bottom:-4px;left:-4px;border:5px solid transparent;border-top:7px solid var(--muted);border-bottom:0}
+}
+
+/* steps */
+.steps2{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px 22px;counter-reset:s}
+.steps2 li{counter-increment:s;position:relative;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:34px 12px 12px;font-size:13.5px;line-height:1.5}
+.steps2 li::before{content:counter(s);position:absolute;top:9px;left:12px;width:20px;height:20px;border-radius:50%;background:var(--k);color:var(--surface);font:600 11.5px var(--f-mono);display:grid;place-items:center}
+.steps2 li::after{content:"";position:absolute;right:-17px;top:16px;border:6px solid transparent;border-left:8px solid color-mix(in srgb,var(--muted) 55%,transparent);border-right:0}
+.steps2 li:last-child::after{display:none}
+.steps2 li.last-in-row::after{display:none}
+@media (max-width:560px){
+  .steps2{grid-template-columns:1fr;gap:18px}
+  .steps2 li::after{right:auto;left:20px;top:auto;bottom:-15px;border:6px solid transparent;border-top:8px solid color-mix(in srgb,var(--muted) 55%,transparent);border-bottom:0}
+}
+
+/* spec tiles */
+.specs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.spt{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.spt span{display:block;font-size:12px;font-weight:700;color:var(--k);margin-bottom:3px}
+.spt p{margin:0;font-size:13.5px;line-height:1.5}
+
+/* endpoint chips */
+.eps{display:flex;flex-wrap:wrap;gap:8px}
+.eps span{background:var(--ks);border:1px solid color-mix(in srgb,var(--k) 30%,transparent);border-radius:99px;padding:5px 12px;font-size:13px;line-height:1.4}
+
+/* modality compare */
+.mods3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.mc{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.mc.on{border:2px solid var(--k);background:color-mix(in srgb,var(--ks) 55%,var(--surface))}
+.mc h3{font-size:14.5px;margin:0;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.mc h3 small{font-size:11px;color:var(--k);font-weight:700}
+.mc .mb{display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
+.mc .mb i{height:8px;border-radius:2px;background:color-mix(in srgb,var(--line) 60%,transparent)}
+.mc .mb i.f{background:var(--k)}
+.mc .ms{font-size:12px;font-weight:600;color:var(--muted)}
+.mc.na .ms{color:var(--warn)}
+.mc p{margin:0;font-size:13.5px;line-height:1.55}
+@media (max-width:760px){.mods3{grid-template-columns:1fr}}
+
+/* red flags */
+.flags{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.flag{background:var(--warn-soft);border-radius:10px;padding:11px 12px 11px 40px;position:relative;font-size:13.5px;line-height:1.5}
+.flag::before{content:"!";position:absolute;left:12px;top:11px;width:19px;height:19px;border-radius:50%;background:var(--warn);color:var(--surface);font:700 12px var(--f-mono);display:grid;place-items:center}
+
+.refs{display:flex;flex-wrap:wrap;gap:6px}
+.refs span{font-family:var(--f-mono);font-size:12px;border:1px solid var(--line);border-radius:6px;padding:3px 8px;color:var(--muted)}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>IND 申請路線圖</h1>
+      <p>依 21 CFR Part 312 整理：從候選藥物到 NDA/BLA 的每一步、要準備的資料、要做的實驗和法定時限。用一張路線圖把開發階段、法規關卡和每項實驗放在同一條時間軸上；點關卡或階段看說明，點實驗看完整頁面。</p>
+    </div>
+    <div class="src">eCFR Title 21 · up to date as of 11/19/2026<br>Title 21 last amended 11/12/2026</div>
+  </header>
+
+  <div class="notice" role="note">
+    <span class="tag">待生效修正</span>
+    <div><b>91 FR 59988（2026/9/22）直接最終規則「Nonclinical Testing Terminology」</b>：將 §312.3、312.22、312.23、312.32、312.33、312.82、312.86、312.88 等條文中的「animal」改為「nonclinical」並新增定義，<b>預定 2027/2/4 生效</b>（意見截止 2026/12/7，若收到重大反對意見將撤回）。FDA 表示不新增要求，但方向上明確為非動物替代方法（NAMs）開門。</div>
+  </div>
+
+  <nav class="tabs" role="tablist">
+    <button role="tab" id="tab-roadmap" aria-selected="true" data-view="roadmap">路線圖</button>
+    <button role="tab" id="tab-deadlines" aria-selected="false" data-view="deadlines">法定時限</button>
+    <button role="tab" id="tab-notes" aria-selected="false" data-view="notes">補充提醒</button>
+  </nav>
+
+  <section id="view-roadmap" role="tabpanel">
+    <div class="rm-top">
+      <div>
+        <h2>從候選藥物到上市申請</h2>
+        <p>上半部是開發階段與法規關卡，下半部是每項實驗落在哪個階段。虛線是關卡：實驗長條在虛線左邊結束，代表要在這個關卡前完成。點階段或關卡看說明，點實驗進入完整說明頁。</p>
+      </div>
+      <div class="rm-ctl">
+        <div class="seg" role="group" aria-label="產品類型">
+          <button id="mod-sm" data-mod="sm" aria-pressed="true">小分子</button>
+          <button id="mod-bio" data-mod="bio" aria-pressed="false">生物製劑／單抗</button>
+          <button id="mod-onc" data-mod="onc" aria-pressed="false">晚期癌症藥</button>
+        </div>
+        <button class="pill" id="toggle-na" aria-pressed="false">隱藏不需要的實驗</button>
+      </div>
+    </div>
+    <div class="legend">
+      <span class="k-non"><i class="lg-bar"></i>非臨床實驗</span>
+      <span class="k-reg"><i class="lg-bar"></i>CMC（製造與品質）</span>
+      <span class="k-clin"><i class="lg-bar"></i>臨床試驗</span>
+      <span><i class="lg-na"></i>此類產品通常不需要</span>
+      <span><i class="lg-dia"></i>法規關卡（會議／遞交）</span>
+      <span><i class="lg-line"></i>關卡時間點</span>
+      <span><i class="lg-hatch"></i>IND 持續維護義務</span>
+    </div>
+    <div class="rm-scroll" id="rm-scroll"><div class="rm" id="rm"></div></div>
+    <div class="rm-notes">
+      <div class="card">
+        <h3>怎麼讀這張圖</h3>
+        <ol>
+          <li>先看最上面的時間尺（業界粗估）：IND 前約 1.5–2 年，IND 生效到遞交上市申請約 6–7 年。</li>
+          <li>第二列是開發階段，第三列是要和 FDA 打交道的關卡。最關鍵的是「FDA 30 天審查」：過了這關 IND 才生效，才能開始人體試驗。</li>
+          <li>往下對照實驗：在「30 天審查」虛線左邊的長條，就是 IND 遞交前必須完成的 IND-enabling 研究。</li>
+          <li>切換右上角的產品類型，可以看到生物製劑和晚期癌症藥的要求差在哪裡。</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>重複劑量毒性期間怎麼抓（ICH M3(R2)）</h3>
+        <table class="mini-tbl">
+          <thead><tr><th>臨床最長給藥期間</th><th>囓齒類</th><th>非囓齒類</th></tr></thead>
+          <tbody>
+            <tr><td>≤ 2 週</td><td>2 週</td><td>2 週</td></tr>
+            <tr><td>2 週 – 6 個月</td><td>與臨床相同</td><td>與臨床相同</td></tr>
+            <tr><td>&gt; 6 個月</td><td>6 個月</td><td>9 個月</td></tr>
+          </tbody>
+        </table>
+        <p class="muted" style="font-size:13px;margin-top:8px">晚期癌症（S9）：約 1 個月毒理即可支持 Phase 1；3 個月支持 Phase 3。生物製劑（S6）常只有猴一個相關物種。</p>
+      </div>
+    </div>
+    <div class="dbk" id="dbk" hidden></div>
+    <aside class="drawer" id="drawer" hidden role="dialog" aria-modal="true" aria-labelledby="dtitle">
+      <button class="dclose" id="dclose" aria-label="關閉說明">×</button>
+      <div id="dbody"></div>
+    </aside>
+  </section>
+
+  <section id="view-deadlines" role="tabpanel" hidden>
+    <h2 style="margin-bottom:6px">法定時限與持續義務</h2>
+    <p class="muted" style="margin:0 0 14px">標示 <span class="v">eCFR 核對</span> 的項目已對照 2026/11/19 版 eCFR 原文。</p>
+    <div class="tbl-wrap"><table id="deadlines"></table></div>
+  </section>
+
+  <section id="view-notes" role="tabpanel" hidden>
+    <div id="notes"></div>
+  </section>
+
+  <section id="view-study" hidden></section>
+
+  <footer>
+    來源：<a href="https://www.ecfr.gov/current/title-21/chapter-I/subchapter-D/part-312">eCFR 21 CFR Part 312</a>（2026/11/19 版）、<a href="https://www.federalregister.gov/documents/2026/09/22/2026-19350/nonclinical-testing-terminology">91 FR 59988</a>；實驗時程依 ICH M3(R2)、S2(R1)、S5(R3)、S6(R1)、S7A/B、S9、S10、S11、E14 與 FDA 2005 起始劑量指引整理。本頁為整理參考，不構成法規意見。各研究頁的時程與費用為業界粗估，實際依 CRO 報價與試驗設計而定。
+  </footer>
+</div>
+
+<script>
+/* 研究詳細說明（一）：藥效、PK/ADME、安全藥理、一般毒理 */
+window.STUDIES = Object.assign(window.STUDIES || {}, {
+
+"pd-primary": {
+  t:"初級藥效研究", en:"Primary pharmacodynamics", glp:"非 GLP 即可（ICH S7A），但需完整原始紀錄與可追溯性",
+  purpose:"證明藥物確實作用在標靶上、在疾病模型中有療效，並建立「暴露量—反應」關係。這組數據同時用在三個地方：支持作用機轉、決定毒理物種是否具藥理相關性、推算人體藥理活性劑量（PAD／MABEL）作為起始劑量的參考。",
+  when:"候選物選定前就開始；關鍵的劑量反應與 PK/PD 研究要在 IND 遞交前完成。",
+  design:[["in vitro 結合","SPR、放射配體結合；求 Kd／Ki"],["in vitro 功能","細胞功能試驗求 IC50／EC50、Emax；至少 3 次獨立實驗"],["跨物種比較","人類 vs 大鼠、狗、猴的標靶活性（決定毒理物種）"],["疾病模型","1–2 個具轉譯相關性的動物模型"],["劑量組","3–4 個劑量 + 溶劑對照 + 正對照"],["每組動物數","通常 8–12 隻（依變異度做 power 計算）"],["PK/PD","同步抽血測藥物濃度，必要時加標靶佔有率或生物標記"]],
+  steps:["寫下作用機轉假說與要證明的關鍵問題（target engagement → 下游訊號 → 療效）。","建立並確效 in vitro 試驗：參考化合物、Z′ factor、批間變異。","測定人類與各動物物種標靶的親和力和功能活性，記錄物種差異倍數。","選擇疾病模型，寫清楚它與人類疾病的相似處和限制。","執行劑量反應研究，同時在數個時間點抽血測濃度。","建立 PK/PD 關係：找出有效所需的 Cmax、AUC 或 Ctrough，與 in vitro IC50（游離濃度）比較。","推估人體有效劑量範圍，交給臨床藥理團隊做起始劑量和劑量遞增設計。","撰寫研究報告，標明測試物批號、方法、統計方法與原始數據位置。"],
+  endpoints:["Kd／Ki、IC50／EC50、Emax、Hill slope","標靶佔有率（receptor occupancy）","下游生物標記（磷酸化、細胞激素、基因表現）","疾病模型療效指標（腫瘤體積、行為分數、血糖等）","有效暴露量與游離濃度倍數"],
+  inputs:["測試物批號與 CoA（純度、鹽型、含量校正因子）","參考化合物或競品標準品","細胞株來源與鑑定（STR 分型、黴漿菌檢測）","動物模型的文獻依據與內部驗證數據","給藥配方與在配方中的安定性","可用的生物分析方法（測血中濃度）"],
+  outputs:["藥效研究報告 → eCTD 4.2.1.1","非臨床藥理摘要 → 2.6.2、2.4","Investigator's Brochure 藥理章節","§312.23(a)(8)(i) 藥理與作用機轉說明","起始劑量計算中的 PAD／MABEL 依據"],
+  pitfalls:["只用單一劑量，沒有劑量反應，無法推算有效暴露量。","沒有測血中濃度，動物劑量無法換算到人體。","只用人類細胞做實驗，無法證明毒理物種具藥理相關性（生物製劑最常見的缺口）。","動物模型與人類疾病機轉差距大，又沒有說明限制。","藥效批與毒理批、臨床批不同卻沒說明差異。"],
+  mods:{sm:"標準做法如上。若有活性代謝物，也要測代謝物的活性。",bio:"必須證明在毒理物種的結合與功能活性（交叉反應性），這是選擇「相關物種」的依據（ICH S6(R1)）。若動物沒有交叉反應，可考慮代用分子（surrogate）或基因轉殖動物。",onc:"使用異種移植（CDX/PDX）或同系腫瘤模型；免疫腫瘤藥需要具完整免疫系統的模型。PD 生物標記會直接用在 Phase 1 劑量選擇。"},
+  dur:"3–12 個月", cost:"約 USD 10–50 萬（依模型數目）",
+  refs:["ICH S7A（初級藥效定義）","ICH M3(R2)","ICH S6(R1)（相關物種選擇）","FDA 2005 Estimating the MRSD guidance"]
+},
+
+"pd-secondary": {
+  t:"次級藥效／脫靶篩選", en:"Secondary pharmacodynamics / off-target panel", glp:"非 GLP",
+  purpose:"找出藥物對非預期標靶的作用，預測可能的臨床副作用，並與毒理試驗的發現互相對照。選擇性越高，安全範圍越容易說明。",
+  when:"候選物最佳化階段到 IND 前。",
+  design:[["安全性 panel","約 40–100 項受體、離子通道、酵素、轉運蛋白"],["初篩濃度","通常 10 µM 單一濃度"],["追蹤","抑制或活化 ≥50% 的標靶做濃度反應求 IC50"],["激酶抑制劑","加做大型 kinase panel（數百種激酶）"],["比較基準","人體預期游離 Cmax"]],
+  steps:["向 CRO 選擇標準安全性 panel，依作用機轉加測相關家族標靶。","以 10 µM 初篩母藥（主要代謝物若已知也一併測）。","對有訊號的標靶做 6–8 點濃度反應曲線。","對重要訊號做功能性試驗，確認是促效還是拮抗。","計算安全倍數：脫靶 IC50 ÷ 預期人體游離 Cmax。","把每個訊號與毒理試驗發現、已知藥物副作用對照，寫入風險評估。"],
+  endpoints:["各標靶抑制百分比","脫靶 IC50 與選擇性倍數","功能性作用方向（促效／拮抗）"],
+  inputs:["測試物（純度與批號）","預期或估算的人體游離 Cmax","主要代謝物標準品（若有）","作用機轉與同類藥物已知副作用清單"],
+  outputs:["次級藥效報告 → eCTD 4.2.1.2","IB 風險說明與 Phase 1 監測項目的依據"],
+  pitfalls:["只用總濃度、沒用游離濃度計算安全倍數。","選擇性不到 30–100 倍卻沒有解釋或臨床監測計畫。","漏測主要代謝物。"],
+  mods:{sm:"標準做法如上。",bio:"一般不做受體 panel；改用組織交叉反應（TCR）與細胞膜蛋白陣列（membrane proteome array）評估非預期結合。",onc:"做法相同，但對脫靶風險的容忍度較高；激酶抑制劑一定要做大型 kinase panel。"},
+  dur:"1–2 個月", cost:"約 USD 2–8 萬",
+  refs:["ICH S7A","ICH M3(R2)"]
+},
+
+"adme-invitro": {
+  t:"in vitro 代謝、跨物種比較、蛋白結合", en:"In vitro ADME & cross-species metabolism", glp:"非 GLP 通常可接受",
+  purpose:"預測人體清除率與代謝路徑，確認選用的毒理物種會產生和人類相同的代謝物，並取得計算游離濃度所需的蛋白結合數據。",
+  when:"候選物選定階段到 IND 前；人體代謝物比對要在 FIH 前有初步結果。",
+  design:[["代謝安定性","肝微粒體與肝細胞（人、大鼠、狗、猴），求 CLint"],["代謝物鑑定","肝細胞培養後以高解析 LC-MS/MS 做 MetID，跨物種比對"],["蛋白結合","平衡透析法，各物種血漿，至少 3 個濃度"],["血球分配比","全血／血漿比"],["通透性","Caco-2 或 MDCK，含 efflux ratio"],["溶解度","各 pH 緩衝液與模擬腸液（FaSSIF／FeSSIF）"],["代謝酵素表型","重組 CYP 與化學抑制劑，找主要代謝酵素"]],
+  steps:["測各物種肝微粒體與肝細胞的代謝安定性，換算預測體內清除率（in vitro–in vivo extrapolation）。","以人與各物種肝細胞做代謝物鑑定，畫出代謝路徑圖。","比對：人類的每個代謝物是否在至少一個毒理物種中出現，且暴露量相當。","以平衡透析測各物種游離分率（fu），用在安全倍數和 DDI 計算。","測通透性與溶解度，判斷生物藥劑分類（BCS）和吸收限制。","做 reaction phenotyping，找出貢獻 ≥25% 的代謝酵素（之後決定是否需要臨床 DDI）。","整理成跨物種比較表，作為毒理物種選擇的依據。"],
+  endpoints:["CLint、預測肝清除率","代謝物結構與跨物種相對比例","fu（游離分率）","Papp、efflux ratio","各 CYP 對代謝的貢獻比例"],
+  inputs:["測試物與（若有）放射標記物","商業化肝微粒體與冷凍肝細胞（多捐贈者混合）","已確效或至少合格的 LC-MS/MS 方法","可能代謝物的合成標準品（之後鑑定用）"],
+  outputs:["代謝與分布報告 → eCTD 4.2.2.3、4.2.2.4","使用人體生物材料的部分 → eCTD 5.3.2","毒理物種選擇的書面依據（IB、Pre-IND 簡報）"],
+  pitfalls:["只用微粒體，漏掉第二相代謝（葡萄糖醛酸化等）。","沒有及早發現人類特有或不成比例的代謝物，等到臨床才發現要補做毒理（MIST：穩態下佔總藥物相關暴露 >10% 的代謝物需要評估）。","蛋白結合率很高（>99%）時測量誤差大，沒有用合適的方法。"],
+  mods:{sm:"標準做法如上。",bio:"單抗與蛋白質藥物經由蛋白分解代謝，不需要 CYP 代謝與 MetID 研究；改看 FcRn 結合、標靶介導清除（TMDD）。ADC 的 payload 仍要做小分子 ADME。",onc:"做法與小分子相同。"},
+  dur:"2–4 個月", cost:"約 USD 5–15 萬",
+  refs:["ICH M3(R2)（代謝物安全性）","FDA Safety Testing of Drug Metabolites guidance（MIST）","ICH M12（DDI 相關的 in vitro 試驗）"]
+},
+
+"pk-single": {
+  t:"單劑藥動學（毒理物種）", en:"Single-dose pharmacokinetics", glp:"非 GLP 即可",
+  purpose:"了解藥物在毒理物種的吸收、分布、清除與生體可用率，確認毒理試驗可以達到足夠的暴露量，並為人體 PK 預測提供數據。",
+  when:"IND 前，在毒理試驗劑量設計之前完成。",
+  design:[["物種","大鼠 + 狗或猴（與毒理物種一致）"],["給藥途徑","IV（求清除率、分布體積）+ 臨床預定途徑"],["每組動物","每性別 3–4 隻；囓齒類可用 composite 取樣"],["劑量","2–3 個劑量，看劑量線性"],["取樣時間","8–12 個時間點，涵蓋至少 3–5 個半衰期"],["配方","盡量與毒理和臨床使用相同的配方"]],
+  steps:["確認分析方法可用（至少合格，GLP 毒理前要正式確效）。","IV 給藥求 CL、Vss、t½。","臨床途徑給藥求 Cmax、Tmax、AUC、F（生體可用率）。","2–3 個劑量看暴露量是否與劑量成正比；若吸收飽和，及早優化配方。","以非房室模型（NCA）計算參數；必要時建立房室模型。","以異速縮放（allometry）或 PBPK 預測人體 PK，供起始劑量與遞增設計使用。","晚期才需要的組織分布（QWBA 全身自動放射顯影）在放射標記物可取得後進行。"],
+  endpoints:["Cmax、Tmax、AUC0-t、AUC0-∞、t½","CL、Vss、F%","劑量線性","性別差異"],
+  inputs:["測試物與給藥配方（含配方中安定性）","生物分析方法","動物實驗倫理委員會（IACUC）核准"],
+  outputs:["吸收與 PK 報告 → eCTD 4.2.2.2","人體 PK 預測 → IB 與起始劑量說明"],
+  pitfalls:["PK 配方和毒理配方不同，導致毒理暴露量與預期落差大。","高劑量吸收飽和，毒理無法達到足夠安全倍數，又沒有及早改善配方。","取樣時間太短，半衰期估計錯誤。"],
+  mods:{sm:"標準做法如上。",bio:"只在藥理相關物種（常為猴）進行；通常有標靶介導的非線性 PK，需要多個劑量；半衰期長，取樣要持續數週；要同時測抗藥抗體（ADA）判讀 PK。",onc:"與小分子相同；細胞毒性藥物要注意 PK 劑量與毒性劑量接近。"},
+  dur:"1–3 個月", cost:"約 USD 3–10 萬",
+  refs:["ICH M3(R2)","ICH S3A（毒理動力學）","ICH S6(R1)"]
+},
+
+"bioanalysis": {
+  t:"生物分析方法確效", en:"Bioanalytical method validation", glp:"支持 GLP 毒理試驗時必須在 GLP 下執行",
+  purpose:"確保測量血中藥物濃度的方法可靠。GLP 毒理試驗的毒理動力學（TK）數據、臨床 PK 數據都必須使用已確效的方法，否則數據不被接受。",
+  when:"GLP 毒理試驗開始前完成；臨床試驗前另外以人類基質確效。",
+  design:[["小分子","LC-MS/MS"],["生物製劑","配體結合法（ELISA、MSD、Gyrolab）"],["校正曲線","至少 6 個非零濃度點"],["品管樣本","LLOQ、低、中、高四個濃度"],["準確度與精密度","±15%（LLOQ ±20%），至少 3 個分析批"],["樣本重測（ISR）","LC-MS/MS：2/3 樣本差異在 20% 內；配體結合法 30% 內"]],
+  steps:["方法開發：萃取方式、層析條件、內標準品。","確效項目：選擇性、特異性、基質效應、校正曲線、LLOQ、準確度與精密度、殘留（carryover）、稀釋完整性。","安定性：凍融、室溫放置、長期冷凍、處理後樣本、儲備液安定性；長期安定性必須涵蓋實際樣本保存時間。","每個物種的基質都要確效（跨物種可做部分確效）。","實際分析時執行 ISR（前 1,000 個樣本的 10%，之後 5%）。","撰寫確效報告與樣本分析報告。"],
+  endpoints:["準確度、精密度","LLOQ／ULOQ","基質效應","各條件下安定性","ISR 通過率"],
+  inputs:["高純度參考標準品（有 CoA）","內標準品（最好是同位素標記）","各物種空白基質","生物製劑：關鍵試劑（捕捉與偵測抗體）及其批次管理"],
+  outputs:["分析方法與確效報告 → eCTD 4.2.2.1（非臨床）、5.3.1.4（臨床）","每份 GLP 毒理報告中的 TK 數據來源"],
+  pitfalls:["長期安定性數據不夠長，樣本保存超過已驗證期間。","ISR 失敗沒有調查。","換物種或換基質沒有做部分確效。","生物製劑的關鍵試劑換批沒有橋接。"],
+  mods:{sm:"LC-MS/MS 為主。",bio:"配體結合法；另外要開發抗藥抗體（ADA）分析方法：篩選、確認、效價、中和抗體四層。",onc:"與產品類型相同。"},
+  dur:"每個方法 1–3 個月", cost:"每個方法約 USD 3–10 萬",
+  refs:["ICH M10 Bioanalytical Method Validation","21 CFR Part 58（GLP）","FDA Immunogenicity Testing guidance（ADA 方法）"]
+},
+
+"ddi-invitro": {
+  t:"CYP 抑制／誘導、轉運蛋白（in vitro DDI）", en:"In vitro drug–drug interaction", glp:"非 GLP",
+  purpose:"判斷藥物是否會影響其他藥物的代謝（加害者），或被其他藥物影響（受害者），用來決定臨床試驗的併用藥限制，以及之後需要做哪些臨床 DDI 試驗。",
+  when:"CYP 抑制通常在 FIH 前；誘導與轉運蛋白在 Phase 1–2 完成。",
+  design:[["CYP 抑制","CYP1A2、2B6、2C8、2C9、2C19、2D6、3A4；可逆抑制 IC50 與時間依賴性抑制（TDI）"],["CYP 誘導","人類肝細胞，至少 3 個捐贈者；測 CYP1A2、2B6、3A4 mRNA"],["轉運蛋白（受質與抑制劑）","P-gp、BCRP、OATP1B1、OATP1B3、OAT1、OAT3、OCT2、MATE1、MATE2-K"],["代謝酵素表型","找出貢獻 ≥25% 的酵素"]],
+  steps:["以人類肝微粒體和探針受質測各 CYP 的 IC50；加做 TDI 預培養試驗。","以人類肝細胞測誘導，計算相對於正對照（如 rifampin）的倍數。","以轉染細胞或膜囊泡測藥物是否為轉運蛋白的受質或抑制劑。","用 ICH M12 的基本靜態模型計算風險值（如可逆抑制 R1 = 1 + Imax,u／Ki,u ≥ 1.02 即需進一步評估；腸道 CYP3A R ≥ 11）。","超過門檻者，用機轉靜態模型或 PBPK 進一步預測，決定要做哪些臨床 DDI。","把結果轉成臨床試驗的禁用與慎用併用藥清單。"],
+  endpoints:["IC50、Ki、kinact／KI（TDI）","誘導 EC50、Emax、倍數變化","轉運蛋白受質判定與抑制 IC50","各酵素代謝貢獻比例"],
+  inputs:["測試物與主要代謝物","預期人體 Cmax（總與游離）、腸道濃度","蛋白結合數據"],
+  outputs:["in vitro DDI 報告 → eCTD 5.3.2.2","臨床 protocol 的併用藥限制","臨床 DDI 試驗計畫的依據"],
+  pitfalls:["溶解度不足，無法測到足夠高的濃度。","忽略代謝物的抑制作用（代謝物 AUC ≥ 母藥 25% 且具抑制性時需評估）。","沒有早做 CYP 抑制，Phase 1 併用藥限制太寬或太嚴。"],
+  mods:{sm:"完整做法如上。",bio:"單抗一般不需要；但若藥物是會改變細胞激素的生物製劑（如 IL-6 抗體），要評估對 CYP 的間接影響。",onc:"做法相同；癌症病人併用藥多，結果尤其重要。"},
+  dur:"2–4 個月", cost:"約 USD 8–20 萬",
+  refs:["ICH M12 Drug Interaction Studies（2024）"]
+},
+
+"human-adme": {
+  t:"人體質量平衡（放射標記 ADME）", en:"Human mass balance ([14C] ADME)", glp:"臨床試驗，依 GCP",
+  purpose:"確認藥物在人體的完整命運：從哪裡排出（尿或糞）、主要代謝物是什麼、是否有人類特有代謝物需要補做毒理（MIST）。",
+  when:"Phase 1 後期到 Phase 2；Phase 3 前完成。",
+  design:[["受試者","健康男性 6–8 人"],["劑量","單劑治療劑量，含約 100 µCi [14C]；或用加速器質譜（AMS）微量示蹤（約 0.1–1 µCi）"],["收集","尿、糞，直到回收 >90% 或連續 2 天每天 <1%"],["分析","血漿總放射性 vs 母藥、代謝物圖譜"],["前置","大鼠 QWBA 組織分布做輻射劑量估算"]],
+  steps:["合成 [14C] 標記物，標記在代謝穩定的位置。","大鼠 QWBA 研究，計算人體輻射劑量並確認在可接受範圍。","撰寫 protocol，取得 IRB 核准（通常也需要輻射安全委員會）。","給藥後住院收集樣本，直到回收率達標。","測總放射性、母藥濃度，做代謝物鑑定與定量。","把人類代謝物暴露與毒理物種比較，決定是否需要額外毒理研究。"],
+  endpoints:["總回收率與尿糞比例","血漿中母藥佔總放射性比例","主要代謝物結構與比例"],
+  inputs:["[14C] 標記原料藥（GMP 等級）","大鼠 QWBA 報告","已鑑定的代謝物標準品"],
+  outputs:["臨床 PK 報告 → eCTD 5.3.3.1","MIST 評估 → 非臨床摘要 2.6.4"],
+  pitfalls:["標記位置在容易斷裂的部位，追不到主要結構。","到 Phase 3 才發現人類特有代謝物，要補做毒理，延誤上市。"],
+  mods:{sm:"標準做法如上。",bio:"不需要。",onc:"可以在病人中進行；細胞毒性藥物不能給健康受試者。"},
+  dur:"6–12 個月（含合成與 QWBA）", cost:"約 USD 100–300 萬",
+  refs:["FDA Clinical Pharmacology Considerations for Human Radiolabeled Mass Balance Studies","FDA Safety Testing of Drug Metabolites（MIST）"]
+},
+
+"safety-core": {
+  t:"安全藥理核心組合", en:"Safety pharmacology core battery", glp:"必須 GLP",
+  purpose:"評估藥物對維持生命的三大系統（中樞神經、心血管、呼吸）是否有急性不良作用，這是第一次人體試驗前一定要有的資料。",
+  when:"FIH 前完成。",
+  design:[["中樞神經","大鼠 FOB 或改良 Irwin 試驗：行為、協調、反射、體溫、活動量"],["心血管","非囓齒類（狗、猴或迷你豬）清醒遙測：血壓、心率、ECG（QT、QTc、PR、QRS）；拉丁方格交叉設計，n = 4–6"],["呼吸","大鼠全身體積描記：呼吸速率、潮氣量、每分鐘通氣量"],["劑量","單劑；涵蓋並超過治療範圍，最高劑量應引起中度不良作用或達最大可行劑量"],["時間點","涵蓋 Tmax 與藥效持續時間"]],
+  steps:["依 PK 結果選擇劑量，確認最高劑量可達到足夠暴露倍數。","CNS 試驗：給藥後在多個時間點做系統性觀察評分。","心血管遙測：動物植入發射器、恢復後以交叉設計給藥，連續記錄 24 小時。","呼吸試驗：給藥後在體積描記箱中測量。","同時抽血測濃度，計算出現作用時的暴露量。","QT 數據以個別動物心率校正（如 QTca）分析。","若核心組合出現訊號，再加做補充研究（腎臟、胃腸、自主神經）。"],
+  endpoints:["神經行為評分、體溫","血壓、心率、ECG 間期、心律不整","呼吸速率、潮氣量、每分鐘通氣量","出現作用時的血中濃度"],
+  inputs:["GLP 等級測試物與配方分析","已確效的 TK 分析方法","PK 數據（決定時間點）"],
+  outputs:["安全藥理報告 → eCTD 4.2.1.3","IB 安全性章節與 Phase 1 監測計畫（ECG、生命徵象頻率）"],
+  pitfalls:["最高劑量太低，看不出作用也無法證明安全範圍。","QT 校正方式不適合該物種。","遙測試驗動物數太少，統計檢定力不足以排除小幅 QT 延長。"],
+  mods:{sm:"標準做法如上，通常是獨立試驗。",bio:"可併入重複劑量毒理試驗中評估（例如猴子用 jacketed external telemetry），不一定做獨立試驗（ICH S6(R1)）。",onc:"晚期癌症藥可併入一般毒理試驗評估；若有特別疑慮再做獨立試驗（ICH S9）。"},
+  dur:"2–4 個月", cost:"CNS 與呼吸各約 USD 3–6 萬；心血管遙測約 10–25 萬",
+  refs:["ICH S7A","ICH S7B","ICH M3(R2)"]
+},
+
+"herg-qt": {
+  t:"hERG 試驗與 in vivo QT 評估", en:"hERG assay & in vivo QT", glp:"hERG 試驗須 GLP",
+  purpose:"評估藥物延長心室再極化（QT 延長）、引發致命心律不整（torsade de pointes）的風險。這是藥物撤市最常見的原因之一，FDA 審查時特別重視。",
+  when:"FIH 前完成。",
+  design:[["hERG（IKr）","HEK293 或 CHO 細胞，全細胞膜片箝制（patch clamp），37°C 附近"],["濃度","至少 4 個，最高到溶解度或細胞毒性上限"],["正對照","E-4031、dofetilide 等"],["in vivo QT","非囓齒類清醒遙測（通常併入心血管核心組合）"],["進階（選做）","CiPA：多離子通道 + 人類 iPSC 心肌細胞"]],
+  steps:["測 hERG 電流抑制，求 IC50，並確認實際暴露濃度（測溶液中藥物濃度）。","計算安全倍數：hERG IC50 ÷ 人體預期游離 Cmax（常以 >30 倍視為低風險）。","in vivo 遙測評估 QTc 變化與血中濃度的關係。","整合判斷：若 hERG 與 in vivo 都是陰性且倍數足夠（「雙陰性」），依 ICH E14/S7B Q&A（2022）可支持臨床上以較簡化方式評估 QT。","有訊號時，及早規劃臨床密集 ECG 與濃度–QTc 分析。"],
+  endpoints:["hERG IC50 與抑制百分比","安全倍數","QTc 變化量與濃度關係"],
+  inputs:["測試物與主要代謝物","人體預期游離 Cmax","溶解度數據"],
+  outputs:["報告 → eCTD 4.2.1.3","臨床 QT 評估策略的依據"],
+  pitfalls:["藥物黏附在灌流管路，實際濃度低於標示，IC50 被高估。","忽略代謝物的 hERG 活性。","安全倍數用總濃度計算而非游離濃度。"],
+  mods:{sm:"必做。",bio:"大分子單抗不會直接作用在 hERG 通道，通常不需要 hERG 試驗；以重複劑量試驗中的 ECG 評估即可。",onc:"仍需 hERG；QT 評估可在病人中執行。"},
+  dur:"1–2 個月", cost:"hERG 約 USD 1.5–4 萬",
+  refs:["ICH S7B","ICH E14/S7B Q&A（2022）"]
+},
+
+"drf": {
+  t:"劑量探索／最大耐受劑量（non-GLP）", en:"Dose-range finding / MTD", glp:"非 GLP",
+  purpose:"為 GLP 重複劑量毒理試驗找出合適的劑量範圍：最高劑量要能看到毒性或達到上限，又不能高到動物大量死亡。同時初步找出毒性標的器官。急性毒性資料通常也從這裡取得，不需要另外做獨立的急性毒性試驗（ICH M3(R2)）。",
+  when:"IND 前，在 GLP 毒理試驗前 2–4 個月。",
+  design:[["物種","與 GLP 試驗相同的囓齒類與非囓齒類"],["階段一","單劑遞增（非囓齒類常用），找急性耐受上限"],["階段二","7–14 天重複給藥"],["動物數","大鼠每性別每組 3–5 隻；狗或猴每性別 1–2 隻"],["上限劑量","一般 1000 mg/kg/天；或達臨床暴露 50 倍；或最大可行劑量（MFD）"]],
+  steps:["依 PK 和藥效結果設定起始劑量與遞增幅度。","單劑遞增，觀察臨床症狀、體重、攝食。","選 3–4 個劑量做 7–14 天重複給藥。","收集臨床病理、TK，做大體解剖與標的器官病理。","找出 MTD（造成可接受程度毒性的最高劑量）或確認已達上限劑量。","以結果設計 GLP 試驗的高、中、低劑量。"],
+  endpoints:["死亡率與臨床症狀","體重與攝食","血液學、生化","TK（暴露量是否隨劑量增加）","大體與有限的組織病理"],
+  inputs:["測試物（最好與 GLP 毒理批相同或相近）","配方與配方中安定性","PK 數據"],
+  outputs:["DRF 報告 → eCTD 4.2.3.1／4.2.3.2（列為支持性研究）","GLP 試驗劑量選擇的書面依據（FDA 會看）"],
+  pitfalls:["DRF 劑量太保守，GLP 試驗的高劑量沒有毒性，FDA 要求補做。","暴露量在高劑量飽和，沒有及早改配方。","DRF 用的批次雜質與 GLP 批差異大。"],
+  mods:{sm:"標準做法如上。",bio:"猴子數量有限，常直接以藥效和 PK 資料選劑量；高劑量以「最大藥理作用」或約 10 倍臨床暴露為目標（ICH S6(R1)）。",onc:"目的是找出 STD10（囓齒類）或 HNSTD（非囓齒類），直接用在起始劑量計算（ICH S9）。"},
+  dur:"1–3 個月", cost:"約 USD 5–20 萬",
+  refs:["ICH M3(R2)（上限劑量、急性毒性）","ICH S6(R1)","ICH S9"]
+},
+
+"glp-repeat": {
+  t:"GLP 重複劑量毒性試驗（支持 FIH）", en:"Pivotal GLP repeat-dose toxicity", glp:"必須 GLP（21 CFR Part 58），報告要附 GLP 符合性聲明與 QA 聲明",
+  purpose:"IND 最核心的毒理資料。找出無明顯不良作用劑量（NOAEL）、毒性標的器官、毒性是否可逆，以及 NOAEL 時的暴露量。這些數字直接決定起始劑量、最高可遞增劑量和臨床監測項目。",
+  when:"IND 前完成，試驗期間 ≥ 臨床給藥期間（見 ICH M3(R2) 對照表）。",
+  design:[["物種","一種囓齒類（通常大鼠）+ 一種非囓齒類（狗、猴或迷你豬）"],["主試驗組","大鼠每性別每組 10 隻；非囓齒類每性別每組 3–4 隻"],["恢復組","大鼠每性別 5 隻；非囓齒類每性別 2–3 隻（高劑量與對照）"],["TK 衛星組","大鼠每性別每組 3–6 隻"],["劑量組","溶劑對照 + 低、中、高三劑量"],["高劑量","MTD、MFD、上限劑量或 50 倍臨床暴露"],["給藥","途徑與頻率與臨床相同"],["期間","≥ 臨床給藥期間；常見 2 週或 4 週 + 2–4 週恢復期"]],
+  steps:["撰寫 GLP protocol（研究主持人簽署、QA 審閱），確定劑量、組別、觀察項目。","GLP 配方分析：濃度、均勻度、配方中安定性。","動物適應期與分組。","給藥期間每日臨床觀察，每週體重、攝食；非囓齒類做 ECG 與眼科檢查。","在試驗開始和結束時採 TK 血樣（第 1 天與最後一週）。","給藥結束做臨床病理（血液、凝血、生化、尿液），解剖秤器官重量。","組織病理：對照組與高劑量組約 40 種以上組織全檢，其他劑量組檢查標的器官。","病理同儕審查（peer review）。","恢復組觀察毒性是否可逆。","QA 稽核數據與報告，發出最終報告（含 GLP 聲明）。"],
+  endpoints:["死亡率、臨床症狀、體重、攝食","眼科、ECG（非囓齒類）","血液學、凝血、生化、尿液","器官重量、大體與組織病理","TK：Cmax、AUC（第 1 天與最後）、累積與性別差異","NOAEL、標的器官、可逆性"],
+  inputs:["GLP 毒理批（有完整 CoA 與雜質分析）","已確效的 TK 分析方法","DRF 結果（劑量依據）","臨床預定給藥途徑、頻率、期間","GLP 合格的 CRO 與 IACUC 核准"],
+  outputs:["毒理報告 → eCTD 4.2.3.2","毒理摘要 → 2.6.6、2.6.7 表格、2.4","§312.23(a)(8)(ii) 毒理資料與 GLP 聲明","起始劑量計算（NOAEL → HED）","IB 安全性章節與臨床監測項目"],
+  pitfalls:["高劑量沒有毒性也未達上限，FDA 認為沒有充分評估（clinical hold 常見理由）。","沒有恢復組，無法說明毒性可逆。","配方分析不合格，劑量準確度受質疑。","毒理批的雜質無法涵蓋臨床批。","猴子供應短缺，時程延誤數個月。","只交未定稿報告，又沒有在 120 天內補完整報告。"],
+  mods:{sm:"兩物種皆需。",bio:"只用藥理相關物種；若只有猴子具相關性，一個物種即可。高劑量以最大藥理作用或約 10 倍臨床暴露為目標；全程監測抗藥抗體（ADA）以判讀暴露與毒性（ICH S6(R1)）。",onc:"兩物種，試驗期間配合臨床給藥週期（例如 28 天週期）；恢復組不一定需要；結果用來求 STD10 與 HNSTD（ICH S9）。"},
+  dur:"規劃到最終報告約 6–9 個月（4 週給藥 + 恢復期）", cost:"大鼠約 USD 15–30 萬；狗約 25–50 萬；猴約 60–150 萬以上",
+  refs:["ICH M3(R2)","ICH S6(R1)","ICH S9","ICH S3A（毒理動力學）","21 CFR Part 58"]
+},
+
+"repeat-extended": {
+  t:"延長期間重複劑量毒性（如 13 週）", en:"Longer-term repeat-dose toxicity", glp:"必須 GLP",
+  purpose:"臨床給藥期間要延長時（例如 Phase 2 要給 3 個月），毒理試驗期間也要跟著延長，才能支持更長的人體暴露。",
+  when:"在臨床給藥期間超過現有毒理支持範圍之前完成，通常是 Phase 1 到 Phase 2 之間。",
+  design:[["物種","與短期試驗相同"],["期間","常見 13 週（3 個月），對應臨床 ≤ 3 個月"],["組別與動物數","與 4 週試驗相似，大鼠每性別每組常增至 10–15 隻"],["劑量","依短期試驗結果調整"]],
+  steps:["檢視短期試驗結果，調整劑量（避免長期給藥時高劑量死亡過多）。","撰寫 GLP protocol，流程與 4 週試驗相同。","13 週給藥加 4 週恢復期。","完成報告後以 information amendment 遞交 FDA（§312.31），再延長臨床給藥。"],
+  endpoints:["同 GLP 重複劑量試驗","長期累積毒性與新出現的標的器官"],
+  inputs:["短期 GLP 毒理結果","臨床擬延長的給藥期間"],
+  outputs:["報告 → eCTD 4.2.3.2","以 information amendment 遞交"],
+  pitfalls:["沒有提前規劃，Phase 2 設計好了才發現缺乏毒理支持。","13 週試驗也常作為致癌性試驗的劑量選擇依據，劑量設計要一併考慮。"],
+  mods:{sm:"兩物種皆需。",bio:"相關物種；常直接做 3 或 6 個月試驗。",onc:"3 個月毒理即可支持 Phase 3（ICH S9）。"},
+  dur:"約 9–12 個月", cost:"大鼠約 USD 30–60 萬；非囓齒類約 60–200 萬",
+  refs:["ICH M3(R2)","ICH S9"]
+},
+
+"chronic": {
+  t:"慢性毒性（囓齒類 6 個月、非囓齒類 9 個月）", en:"Chronic toxicity", glp:"必須 GLP",
+  purpose:"支持超過 6 個月的臨床給藥與慢性用藥的上市申請。",
+  when:"Phase 2 到 Phase 3；長期臨床試驗開始前或上市前完成。",
+  design:[["囓齒類","6 個月"],["非囓齒類","9 個月（美國、歐盟、日本調和後的標準）"],["組別","溶劑 + 3 劑量 + 恢復組"],["觀察","同重複劑量試驗，增加中期評估"]],
+  steps:["依 13 週試驗結果選劑量。","撰寫 GLP protocol 並執行長期給藥。","中期抽血與臨床檢查。","給藥結束與恢復期結束分別解剖。","最終報告與 QA 稽核。"],
+  endpoints:["同重複劑量試驗","長期才出現的毒性（如增生性變化）"],
+  inputs:["13 週試驗結果","長期臨床開發計畫"],
+  outputs:["報告 → eCTD 4.2.3.2"],
+  pitfalls:["非囓齒類 9 個月試驗費用高、時程長，太晚開始會卡住 Phase 3 長期試驗。"],
+  mods:{sm:"兩物種。",bio:"一般 6 個月即足夠（ICH S6(R1)）。",onc:"晚期癌症通常不需要（ICH S9）。"},
+  dur:"約 12–18 個月", cost:"大鼠約 USD 50–100 萬；狗 9 個月約 100–200 萬；猴更高",
+  refs:["ICH M3(R2)","ICH S4","ICH S6(R1)"]
+},
+
+"local-tol": {
+  t:"局部耐受性", en:"Local tolerance", glp:"GLP（常併入重複劑量試驗）",
+  purpose:"評估藥物在給藥部位造成的刺激或損傷，例如注射部位發炎、靜脈炎、皮膚刺激。",
+  when:"FIH 前（ICH M3(R2) 要求在人體暴露前評估）。",
+  design:[["靜脈注射","注射部位、血管周圍、誤打入動脈的評估"],["皮下／肌肉注射","注射部位組織病理"],["外用","皮膚刺激與致敏性（如 LLNA）"],["眼用","眼刺激試驗"],["整合","多數情況併入重複劑量毒理試驗的注射部位檢查"]],
+  steps:["確認臨床配方與給藥方式（濃度、體積、速度）。","在重複劑量試驗中，以臨床配方給藥並詳細評估給藥部位。","給藥部位做大體觀察與組織病理分級。","必要時做獨立試驗（如血管周圍注射）。"],
+  endpoints:["紅斑、水腫評分","給藥部位組織病理（發炎、壞死、血栓）"],
+  inputs:["最終或接近最終的臨床配方","給藥體積與速率"],
+  outputs:["報告 → eCTD 4.2.3.6"],
+  pitfalls:["毒理用的配方和臨床配方不同，局部耐受性數據不適用。"],
+  mods:{sm:"依給藥途徑。",bio:"通常併入重複劑量試驗。",onc:"同上。"},
+  dur:"併入其他試驗", cost:"獨立試驗約 USD 2–8 萬",
+  refs:["ICH M3(R2)","FDA Nonclinical Safety Evaluation of Reformulated Drug Products"]
+}
+});
+
+</script>
+<script>
+/* 研究詳細說明（二）：基因毒性、生殖毒性、其他毒理 */
+window.STUDIES = Object.assign(window.STUDIES || {}, {
+
+"genotox-invitro": {
+  t:"in vitro 基因毒性（Ames + 哺乳類細胞）", en:"In vitro genotoxicity battery", glp:"必須 GLP",
+  purpose:"評估藥物是否會造成基因突變或染色體損傷，這和致癌風險直接相關。Ames 陽性通常是開發的重大警訊，除非適應症是危及生命的疾病。",
+  when:"FIH 前。單劑臨床試驗可以只有 Ames；多劑量試驗前要加做哺乳類細胞試驗（ICH M3(R2)）。",
+  design:[["Ames（OECD 471）","5 株菌：S. typhimurium TA98、TA100、TA1535、TA1537（或 TA97a），加 E. coli WP2 uvrA 或 TA102"],["代謝活化","有與沒有大鼠肝 S9 兩種條件"],["Ames 最高劑量","5000 µg/plate，或受溶解度、毒性限制"],["哺乳類細胞","in vitro 微核（OECD 487，TK6 或人類淋巴球），或染色體異常（OECD 473），或小鼠淋巴瘤 TK（OECD 490）"],["哺乳類最高濃度","1 mM 或 0.5 mg/mL 取較低者，或細胞毒性約 50–55%（ICH S2(R1)）"],["暴露時間","±S9 短時間（3–6 小時）與無 S9 長時間（約 1.5–2 個細胞週期）"]],
+  steps:["確認測試物純度與已知雜質（雜質本身可能造成 Ames 陽性）。","做溶解度與細胞毒性預試驗，決定濃度範圍。","Ames：平板摻入法或預培養法，每濃度 2–3 重複，含溶劑與正對照。","哺乳類細胞試驗：依 OECD 指引執行三種處理條件。","判讀：Ames 陽性標準通常是劑量相關且可重複的回復突變增加（TA98／TA100 約 2 倍、其他菌株約 3 倍以上）。","若結果陽性或模稜兩可：調查是否為雜質、高細胞毒性造成的假陽性，必要時以 in vivo 試驗做證據權重評估。"],
+  endpoints:["每皿回復突變菌落數","微核細胞頻率或染色體異常頻率","細胞毒性指標（RPD、RICC 等）"],
+  inputs:["GLP 等級測試物（最好就是毒理批）與雜質分析","溶解度數據","已知結構警示（以 (Q)SAR 先預測）"],
+  outputs:["報告 → eCTD 4.2.3.3.1","§312.23(a)(8)(ii) 毒理資料"],
+  pitfalls:["in vitro 哺乳類試驗在高細胞毒性下出現陽性，沒有用 in vivo 數據釐清。","測試物中的致突變雜質造成 Ames 陽性，被誤判為原料藥問題（或反過來）。","溶解度差，無法測到要求的濃度又沒有說明。"],
+  mods:{sm:"必做。",bio:"蛋白質藥物通常不需要（ICH S6(R1)）；但 ADC 的 payload 與連接子、或含有機化學修飾的部分需要評估。",onc:"晚期癌症藥支持臨床試驗時不需要，上市前完成即可（ICH S9）。"},
+  dur:"2–3 個月", cost:"Ames 約 USD 1–2.5 萬；in vitro 微核約 3–6 萬",
+  refs:["ICH S2(R1)","OECD 471、473、487、490","ICH M3(R2)"]
+},
+
+"genotox-invivo": {
+  t:"in vivo 基因毒性", en:"In vivo genotoxicity", glp:"必須 GLP",
+  purpose:"補齊完整基因毒性組合，並考慮體內吸收、代謝、分布和 DNA 修復，對 in vitro 的陽性結果做證據權重判斷。",
+  when:"Phase 2 前完成（ICH M3(R2)）。",
+  design:[["囓齒類微核（OECD 474）","骨髓或周邊血；可整合在 ≥14–28 天的重複劑量試驗中"],["第二組織","肝臟彗星試驗（OECD 489），ICH S2(R1) 選項二使用"],["最高劑量","MTD；或上限 2000 mg/kg（急性）／1000 mg/kg（≥14 天）"],["暴露證明","TK 或骨髓毒性證明藥物有到達標的組織"]],
+  steps:["決定採 ICH S2(R1) 選項一（Ames + in vitro 哺乳類 + in vivo 微核）或選項二（Ames + 兩種組織的 in vivo 試驗）。","盡量整合在重複劑量毒理試驗中，減少動物使用。","採樣、製片、以顯微鏡或流式細胞儀計數微核。","彗星試驗測 DNA 斷裂（tail intensity）。","證明暴露：血中濃度或骨髓 PCE/NCE 比例下降。"],
+  endpoints:["微核多染性紅血球頻率","彗星 tail intensity","暴露證據"],
+  inputs:["in vitro 基因毒結果","重複劑量試驗設計（若要整合）","TK 數據"],
+  outputs:["報告 → eCTD 4.2.3.3.2"],
+  pitfalls:["沒有證明藥物到達骨髓，陰性結果不被接受。","整合在毒理試驗中時劑量不夠高。"],
+  mods:{sm:"必做。",bio:"通常不需要。",onc:"上市前完成即可。"},
+  dur:"2–4 個月（或併入毒理試驗）", cost:"獨立試驗約 USD 4–10 萬",
+  refs:["ICH S2(R1)","OECD 474、489"]
+},
+
+"efd": {
+  t:"胚胎胎兒發育毒性（EFD）", en:"Embryo-fetal development", glp:"必須 GLP（劑量探索試驗可非 GLP）",
+  purpose:"評估懷孕期間（器官形成期）用藥是否造成胚胎死亡、畸形或生長遲緩。結果決定可懷孕女性能否、以及如何納入臨床試驗，最終寫入仿單懷孕章節。",
+  when:"美國：在嚴格避孕與驗孕條件下，可懷孕女性可在 EFD 前參加 Phase 1–2；EFD 要在 Phase 3 前完成（ICH M3(R2)）。ICH S5(R3) 也允許以加強版劑量探索試驗（pEFD）暫時支持有限人數的納入。",
+  design:[["物種","大鼠 + 兔子"],["給藥期間","大鼠約 GD 6–17；兔子約 GD 7–19（著床到硬顎閉合）"],["每組","約 16–20 窩"],["劑量組","對照 + 3 劑量；高劑量應造成輕微母體毒性"],["剖腹時間","接近足月（大鼠約 GD 20–21；兔子約 GD 28–29）"],["劑量探索","先做 pEFD（每組 ≥6 隻懷孕母獸）"]],
+  steps:["做 pEFD 劑量探索，確認母體耐受劑量與胎兒初步影響。","撰寫 GLP protocol，以交配日或人工授精日定義 GD 0。","器官形成期每日給藥，監測母獸體重、攝食、臨床症狀。","足月前剖腹：計算黃體數、著床數、吸收胎、活胎與死胎。","胎兒秤重、判定性別，做外觀、內臟、骨骼檢查（骨骼染色）。","TK：確認母獸暴露量，並可測胎兒暴露。","分類畸形與變異，與歷史對照資料比較。"],
+  endpoints:["母體毒性指標","著床前後損失率","活胎數、胎兒體重","外觀、內臟、骨骼畸形與變異"],
+  inputs:["GLP 測試物","重複劑量毒理結果（決定劑量）","兔子 PK（兔子常需另外做 PK）","實驗室的歷史對照數據庫"],
+  outputs:["報告 → eCTD 4.2.3.5.2","臨床避孕要求、IB 與知情同意書","上市後仿單 8.1 懷孕章節"],
+  pitfalls:["兔子對很多藥物腸胃耐受差，劑量上不去。","高劑量沒有母體毒性，FDA 認為評估不足。","太晚做 EFD，Phase 3 收案受限。"],
+  mods:{sm:"兩物種。",bio:"若只有猴子具藥理相關性，常用 ePPND（加強版圍產期研究，從懷孕早期給藥到產後）在猴子中一次評估 EFD 與 PPND；IgG 抗體在懷孕早期胎盤轉移少（ICH S6(R1)、S5(R3)）。",onc:"支持臨床試驗時不需要，上市前完成；若一個物種已出現胚胎致死或致畸，可不做第二物種（ICH S9）。"},
+  dur:"約 6–9 個月（含劑量探索）", cost:"大鼠約 USD 15–25 萬；兔子約 20–30 萬",
+  refs:["ICH S5(R3)","ICH M3(R2)","ICH S6(R1)","ICH S9"]
+},
+
+"fertility": {
+  t:"生育力與早期胚胎發育（FEED）", en:"Fertility & early embryonic development", glp:"必須 GLP",
+  purpose:"評估藥物對雄性與雌性生育能力、交配行為、受精、著床的影響。",
+  when:"Phase 3 前。男性可依重複劑量試驗的生殖器官病理先納入 Phase 1–2（ICH M3(R2)）。",
+  design:[["物種","大鼠"],["雄性給藥","交配前至少 2 週，持續到交配期（ICH S5(R3)）"],["雌性給藥","交配前 2 週，經交配到著床（約 GD 6–7）"],["每組","約 16–20 隻（每性別）"],["劑量","對照 + 3 劑量"]],
+  steps:["依重複劑量試驗選擇劑量。","雌鼠給藥期間每天做陰道抹片監測動情週期。","同劑量組雌雄交配，確認交配（陰栓或精子）。","雄鼠解剖：精子數、活動力、型態，生殖器官重量與病理。","雌鼠在妊娠中期解剖：黃體、著床、著床前後損失。"],
+  endpoints:["動情週期","交配指數、生育指數","精子參數","黃體與著床數、著床前後損失"],
+  inputs:["重複劑量毒理中的生殖器官病理結果","GLP 測試物"],
+  outputs:["報告 → eCTD 4.2.3.5.1","仿單 8.3 生殖潛力章節"],
+  pitfalls:["精子評估時間點與精子生成週期不對應，看不出影響。"],
+  mods:{sm:"必做。",bio:"猴子交配試驗不可行，通常以性成熟猴子的重複劑量試驗評估生殖器官病理、月經週期與精子（ICH S6(R1)）。",onc:"晚期癌症一般不需要，以重複劑量試驗的生殖器官病理評估（ICH S9）。"},
+  dur:"約 6–8 個月", cost:"約 USD 15–30 萬",
+  refs:["ICH S5(R3)","ICH M3(R2)"]
+},
+
+"ppnd": {
+  t:"圍產期發育（PPND）", en:"Pre- and postnatal development", glp:"必須 GLP",
+  purpose:"評估從著床到哺乳期間用藥，對母體分娩、哺乳以及子代出生後成長、行為與生殖能力的影響。",
+  when:"上市申請前。",
+  design:[["物種","大鼠"],["給藥期間","約 GD 6–7 到產後第 20–21 天（斷奶）"],["F0 母鼠","每組約 16–20 窩"],["F1 評估","存活、成長、發育指標、行為、生殖能力"]],
+  steps:["母鼠自著床到斷奶每日給藥。","觀察分娩、哺乳行為、窩仔數。","F1 幼鼠紀錄體重、耳廓展開、睜眼、反射。","F1 性成熟（陰道開口、包皮分離）。","F1 行為測試（學習、記憶、活動量）。","F1 成年後交配評估生殖能力。"],
+  endpoints:["妊娠期、分娩、哺乳","F1 存活率與成長","發育里程碑","神經行為","F1 生殖表現"],
+  inputs:["EFD 與 FEED 結果","哺乳期暴露數據（乳汁分泌）"],
+  outputs:["報告 → eCTD 4.2.3.5.3","仿單 8.1、8.2（哺乳）"],
+  pitfalls:["劑量造成母體照護不良，混淆對子代的直接影響。"],
+  mods:{sm:"必做。",bio:"猴子 ePPND：從懷孕約第 20 天給藥到分娩，嬰猴追蹤數個月，設計上要確保每組產後有足夠存活嬰猴（約 6–8 隻）。",onc:"晚期癌症一般不需要。"},
+  dur:"約 9–12 個月", cost:"大鼠約 USD 25–40 萬；猴 ePPND 約 150–300 萬以上",
+  refs:["ICH S5(R3)","ICH S6(R1)"]
+},
+
+"phototox": {
+  t:"光毒性", en:"Photosafety", glp:"in vitro 試驗通常 GLP",
+  purpose:"評估藥物吸收光線後是否會在皮膚或眼睛造成光毒性反應。",
+  when:"先評估光化學性質（FIH 前）；需要時 in vitro 試驗在大量受試者暴露前（多在 Phase 3 前）完成。",
+  design:[["觸發條件","在 290–700 nm 的莫耳吸光係數（MEC）>1000 L·mol⁻¹·cm⁻¹"],["組織分布","確認是否分布到皮膚或眼睛（QWBA）"],["in vitro","3T3 中性紅攝取光毒性試驗（OECD 432）"],["陽性判定","PIF ≥ 5 或 MPE ≥ 0.15"],["in vivo","大鼠 UV-可見光照射，評估皮膚紅斑水腫與眼睛"]],
+  steps:["測 UV-可見光吸收光譜，計算 MEC。","低於門檻：一般不需要進一步評估，記錄說明即可。","高於門檻：做 3T3 NRU 試驗。","3T3 陰性：不需要進一步試驗。","3T3 陽性：做 in vivo 光毒性試驗，或在臨床試驗中做防曬與光敏監測。"],
+  endpoints:["MEC","PIF、MPE","皮膚紅斑水腫評分"],
+  inputs:["測試物吸收光譜","組織分布數據"],
+  outputs:["報告 → eCTD 4.2.3.7.7","臨床防曬建議"],
+  pitfalls:["3T3 試驗靈敏度高、特異性低，陽性不代表人體一定有光毒性，需要證據權重判斷。"],
+  mods:{sm:"依觸發條件。",bio:"通常不需要。",onc:"依觸發條件，可以臨床管理（防曬）取代部分試驗。"},
+  dur:"1–2 個月", cost:"3T3 NRU 約 USD 1–2.5 萬",
+  refs:["ICH S10","OECD 432"]
+},
+
+"immunotox": {
+  t:"免疫毒性", en:"Immunotoxicity", glp:"GLP",
+  purpose:"評估藥物是否造成非預期的免疫抑制或免疫增強，例如增加感染或腫瘤風險。",
+  when:"先從標準毒理試驗評估；若有訊號，在大量受試者暴露前（多在 Phase 3 前）補做。",
+  design:[["第一步","檢視標準毒理試驗：血液學、淋巴器官重量與病理、球蛋白、感染跡象"],["追加試驗","T 細胞依賴性抗體反應（TDAR，以 KLH 免疫）"],["其他","免疫表型（流式細胞儀）、NK 細胞活性、宿主抵抗力試驗"]],
+  steps:["整理所有毒理試驗中的免疫相關發現。","以證據權重判斷是否需要追加試驗。","需要時優先做 TDAR，通常可整合在 28 天重複劑量試驗中。","結果寫入風險評估與臨床監測計畫。"],
+  endpoints:["抗 KLH IgM／IgG 反應","淋巴球亞群","NK 細胞活性"],
+  inputs:["重複劑量毒理結果","作用機轉（是否本身就作用在免疫系統）"],
+  outputs:["報告 → eCTD 4.2.3.7.2"],
+  pitfalls:["免疫調節藥物把藥理作用誤判為免疫毒性，或反之。"],
+  mods:{sm:"依證據權重（ICH S8）。",bio:"不適用 ICH S8；免疫相關評估依 ICH S6(R1) 在相關物種中進行。",onc:"一般不需要額外試驗。"},
+  dur:"2–4 個月", cost:"TDAR 約 USD 5–15 萬",
+  refs:["ICH S8"]
+},
+
+"immunogenicity": {
+  t:"免疫原性（抗藥抗體 ADA）", en:"Immunogenicity", glp:"非臨床依 GLP 試驗一併執行；臨床依 GCP",
+  purpose:"監測身體是否產生抗藥抗體。ADA 會改變藥物暴露、降低療效，甚至中和體內本來就有的蛋白質造成嚴重不良反應。非臨床 ADA 用來判讀毒理數據，不能預測人體免疫原性。",
+  when:"非臨床：所有生物製劑毒理試驗全程監測。臨床：Phase 1 起就要有分析方法並持續監測。",
+  design:[["分層分析","篩選 → 確認（藥物競爭）→ 效價 → 中和抗體（NAb）"],["篩選切點","設計成約 5% 偽陽性率"],["靈敏度","建議約 100 ng/mL 或更好"],["藥物耐受性","在預期血中藥物濃度下仍能測到 ADA"],["採樣時間","給藥前、多個給藥中時間點、治療結束、停藥追蹤（約 5 個半衰期）"],["風險評估","有無內源性對應蛋白、給藥途徑、病人族群"]],
+  steps:["做免疫原性風險評估，決定採樣強度與追蹤時間。","開發並確效 ADA 分析方法（篩選、確認、效價）。","開發中和抗體分析（細胞試驗或競爭性配體結合）。","非臨床毒理試驗中測 ADA，並與 TK、毒性發現一起判讀。","臨床試驗依計畫採樣，分析 ADA 對 PK、療效、安全性的影響。"],
+  endpoints:["ADA 陽性率、發生時間、效價","中和抗體比例","ADA 對 PK、療效、安全性的影響"],
+  inputs:["正對照抗體（常以動物免疫製備）","未經藥物治療的族群樣本（設定切點）","藥物參考標準品"],
+  outputs:["非臨床：eCTD 4.2.3.7.1；分析方法 4.2.2.1","臨床：5.3.1.4（方法）、5.3.5（結果）","仿單免疫原性章節"],
+  pitfalls:["藥物耐受性不足，血中藥物濃度高時測不到 ADA（假陰性）。","停藥後追蹤時間太短。","非臨床 ADA 過高導致暴露下降，卻沒有據此重新判讀毒理數據。"],
+  mods:{sm:"一般不需要。",bio:"必做。",onc:"免疫活化類生物製劑（如雙特異抗體）風險更高，需密切監測。"},
+  dur:"方法開發 3–6 個月，之後全程監測", cost:"方法開發與確效約 USD 10–30 萬",
+  refs:["FDA Immunogenicity Testing of Therapeutic Protein Products（2019）","FDA Immunogenicity Assessment for Therapeutic Protein Products（2014）","ICH S6(R1)"]
+},
+
+"tcr": {
+  t:"組織交叉反應（TCR）", en:"Tissue cross-reactivity", glp:"GLP",
+  purpose:"以人體組織切片找出單抗是否結合到非預期的組織或細胞，預測可能的標的外毒性，並輔助選擇毒理物種。",
+  when:"單抗 FIH 前。",
+  design:[["組織","約 32–38 種人體組織（FDA 1997 Points to Consider 建議清單）"],["捐贈者","每種組織 3 位"],["濃度","兩個濃度（最適濃度與高濃度，約 1 倍與 10 倍）"],["方法","免疫組織化學（IHC），抗體常以 biotin 或 FITC 標記"],["對照","陽性與陰性對照組織、同型對照抗體"],["替代方法","細胞膜蛋白陣列（membrane proteome array）篩選非預期結合"]],
+  steps:["標記測試抗體並確認標記後結合活性不變。","以已知表現標靶的組織或細胞做方法開發，找出最適染色條件。","在人體組織面板上以兩個濃度染色。","病理師判讀：結合的細胞類型、位置（細胞膜或細胞質）、強度。","評估非預期結合是否有毒理意義（細胞質染色通常在體內接觸不到）。"],
+  endpoints:["各組織染色的細胞類型、強度、分布","預期 vs 非預期結合"],
+  inputs:["標記後抗體與結合特性資料","標靶在人體組織的已知表現資料"],
+  outputs:["報告 → eCTD 4.2.3.7.7","IB 安全性說明"],
+  pitfalls:["標記改變抗體結合特性。","細胞質染色被過度解讀。","ICH S6(R1) 補充版指出動物組織 TCR 用於物種選擇的價值有限，不必強求。"],
+  mods:{sm:"不適用。",bio:"單抗與抗體類分子需要。",onc:"同生物製劑。"},
+  dur:"2–4 個月", cost:"約 USD 8–15 萬",
+  refs:["FDA Points to Consider in the Manufacture and Testing of Monoclonal Antibody Products（1997）","ICH S6(R1)"]
+},
+
+"carcinogenicity": {
+  t:"致癌性試驗", en:"Carcinogenicity", glp:"必須 GLP",
+  purpose:"評估長期用藥是否增加腫瘤風險。是慢性用藥上市前最昂貴、最耗時的非臨床試驗。",
+  when:"臨床連續用藥 ≥ 6 個月或經常間歇使用時需要（ICH S1A）；通常 Phase 2 期間開始，結果放在上市申請。",
+  design:[["大鼠","2 年，每性別每組 50–60 隻，對照 + 3 劑量"],["小鼠","26 週 rasH2 基因轉殖小鼠（每性別每組約 25 隻），或 2 年小鼠"],["劑量選擇","MTD、囓齒類對人 AUC 比 ≥25 倍、吸收飽和、上限 1500 mg/kg/天（人體劑量 ≤500 mg/天時）或 MFD（ICH S1C(R2)）"],["證據權重","ICH S1B(R1)（2022）允許依證據權重評估是否可以免做 2 年大鼠試驗"]],
+  steps:["以 13 週或 6 個月試驗結果做劑量選擇。","向 FDA 提交 protocol 與劑量選擇依據，取得 ECAC（致癌性評估委員會）同意（Special Protocol Assessment）。","執行 2 年給藥，定期觸摸記錄腫塊。","所有動物全面組織病理（含死亡與瀕死動物）。","統計分析腫瘤發生率（趨勢檢定、存活校正）。","與歷史對照比較，評估人體相關性。"],
+  endpoints:["存活率","腫瘤種類、發生率、發生時間","非腫瘤性病變"],
+  inputs:["13 週／6 個月毒理與 TK","基因毒性結果","作用機轉與同類藥物資料","FDA ECAC 劑量同意"],
+  outputs:["報告 → eCTD 4.2.3.4","仿單 13.1 致癌性章節"],
+  pitfalls:["沒有事先取得 FDA 劑量同意，試驗結束後被認為劑量不足。","存活率太低導致試驗無效。","時程太晚開始，成為 NDA 遞交的瓶頸。"],
+  mods:{sm:"慢性用藥時需要。",bio:"一般不需要標準致癌性試驗，以證據權重評估（ICH S6(R1)）。",onc:"晚期癌症藥不需要（ICH S9）。"},
+  dur:"約 3 年（含劑量選擇與報告）", cost:"2 年大鼠約 USD 150–300 萬；rasH2 約 80–150 萬",
+  refs:["ICH S1A、S1B(R1)、S1C(R2)","FDA ECAC 程序"]
+},
+
+"juvenile": {
+  t:"幼年動物毒性", en:"Juvenile animal toxicity", glp:"必須 GLP",
+  purpose:"評估藥物對發育中器官（腦、生殖系統、骨骼、腎臟、免疫、肺）的影響，支持兒科臨床試驗。",
+  when:"依兒科研究計畫（iPSP），在兒科試驗前完成；先以證據權重判斷是否需要（ICH S11）。",
+  design:[["物種","通常大鼠"],["起始日齡","對應最年幼兒科族群（例如出生後第 7、14 或 21 天）"],["給藥期間","通常持續到性成熟"],["觀察","生長（體重、長骨長度）、發育里程碑、神經行為、生殖、組織病理、TK"]],
+  steps:["以證據權重評估：兒科年齡層、要治療的器官是否仍在發育、現有成年動物與人體數據。","需要時設計試驗：日齡對應、劑量、給藥期間。","執行並評估成長、神經行為、生殖等終點。","結果寫入 iPSP 與兒科試驗設計。"],
+  endpoints:["生長指標","發育與性成熟里程碑","神經行為","組織病理與 TK"],
+  inputs:["成年動物毒理結果","兒科開發計畫（iPSP）"],
+  outputs:["報告 → eCTD 4.2.3.5.4"],
+  pitfalls:["日齡對應錯誤，無法涵蓋目標兒科年齡的發育階段。"],
+  mods:{sm:"依 iPSP。",bio:"依 iPSP，物種選擇受限。",onc:"兒癌藥物依需要。"},
+  dur:"6–12 個月", cost:"約 USD 40–80 萬",
+  refs:["ICH S11（2020）","PREA（FD&C Act 505B）"]
+},
+
+"abuse": {
+  t:"濫用潛力評估", en:"Abuse potential assessment", glp:"動物試驗通常 GLP",
+  purpose:"評估藥物被濫用或產生依賴的可能性，作為美國 DEA 管制藥品分級的依據。",
+  when:"作用在中樞神經、結構類似管制藥品，或機轉影響獎賞系統時需要。受體結合在早期做；動物行為試驗在 Phase 1–2；人體濫用潛力試驗在 Phase 2–3。",
+  design:[["受體結合","與濫用相關的標靶（鴉片、多巴胺、GABA、大麻素、NMDA、血清素等）"],["自我給藥","大鼠或猴"],["藥物辨別","訓練動物辨別已知濫用藥物"],["條件性位置偏好","評估獎賞效應"],["身體依賴","長期給藥後突然停藥，觀察戒斷症狀"],["人體濫用潛力（HAP）","娛樂性用藥者，與正對照比較「喜好度」等主觀指標"]],
+  steps:["依作用機轉與化學結構判斷是否需要評估。","做受體結合篩選。","依結果做動物行為試驗。","臨床試驗中監測濫用相關不良事件。","必要時做 HAP 試驗。","準備管制藥品分級的八因素分析（CSA eight-factor analysis）。"],
+  endpoints:["受體結合 IC50","自我給藥率、辨別試驗的取代程度","戒斷症狀","人體喜好度（Drug Liking VAS）"],
+  inputs:["藥理與作用機轉","PK 數據（大腦穿透）"],
+  outputs:["報告 → eCTD 4.2.3.7.4（依賴性）、Module 5 臨床藥理","上市申請中的濫用潛力綜合評估"],
+  pitfalls:["太晚評估，上市時才發現需要管制分級，影響上市時程與商業計畫。"],
+  mods:{sm:"CNS 藥物需要。",bio:"通常不需要。",onc:"通常不需要。"},
+  dur:"動物試驗 6–12 個月；HAP 試驗 9–12 個月", cost:"自我給藥約 USD 30–60 萬；HAP 約 200–400 萬",
+  refs:["FDA Assessment of Abuse Potential of Drugs（2017）"]
+}
+});
+
+</script>
+<script>
+/* 研究詳細說明（三）：CMC 與臨床 */
+window.STUDIES = Object.assign(window.STUDIES || {}, {
+
+"tox-batch": {
+  t:"毒理批製造與雜質鑑定", en:"Tox lot manufacture & impurity characterization", glp:"製造不需 GMP，但分析要有完整紀錄；雜質評估依 ICH Q3A/Q3B/M7",
+  purpose:"製造一批代表臨床製程的原料藥給 GLP 毒理試驗使用，並完整鑑定雜質。毒理批的雜質組成決定了之後臨床批雜質的「合格上限」，是 IND CMC 審查最常被追問的地方。",
+  when:"GLP 毒理試驗開始前（約 IND 前 12–14 個月）。",
+  design:[["結構確認","NMR、MS、IR、元素分析"],["純度","HPLC（相對面積）與含量測定"],["雜質門檻（Q3A，日劑量 ≤2 g）","報告 0.05%；鑑定 0.10% 或 1.0 mg/天；確效（qualification）0.15% 或 1.0 mg/天（取較低者）"],["殘留溶劑","ICH Q3C"],["元素雜質","ICH Q3D"],["固態性質","鹽型、晶型（XRPD、DSC）、粒徑"],["致突變雜質（M7）","兩種互補的 (Q)SAR 方法分類，管制到 TTC 1.5 µg/天或短期上限"],["亞硝胺","風險評估（含 NDSRI）"]],
+  steps:["固定合成路徑，製程盡量接近臨床批（最好同一路徑、同一廠）。","列出所有實際與潛在雜質：起始物料、中間體、副產物、降解物、試劑。","以兩種 (Q)SAR 方法（專家規則式 + 統計式）評估每個雜質的致突變性，分成 M7 第 1–5 類。","第 1–3 類雜質訂出管制上限：終生 1.5 µg/天；短期臨床可用較高的 LTL 上限（≤1 個月 120 µg/天、1–12 個月 20 µg/天、1–10 年 10 µg/天）。","以 HPLC 分析毒理批雜質，超過鑑定門檻者要鑑定結構。","完成 CoA 與分析報告，記錄每個雜質的含量（之後的確效依據）。","做亞硝胺風險評估。"],
+  endpoints:["各雜質含量（%）","致突變雜質分類與管制策略","CoA"],
+  inputs:["合成路徑與製程描述","起始物料規格","分析方法（至少已合格）","(Q)SAR 軟體與專家審閱"],
+  outputs:["eCTD 3.2.S.2（製程）、3.2.S.3.2（雜質）、3.2.S.4（規格與分析方法）","雜質確效 → 4.2.3.7.6","§312.23(a)(7) CMC 資料"],
+  pitfalls:["毒理批太「乾淨」（純度過高），之後臨床批雜質稍高就超過已確效上限。","毒理批後改變合成路徑，出現新雜質。","沒做 M7 評估，FDA 要求補件。"],
+  mods:{sm:"如上。",bio:"建立並鑑定主細胞庫與工作細胞庫（ICH Q5D），病毒安全性（ICH Q5A(R2)）；鑑定產品相關雜質（聚集體、電荷變異體、醣化）與製程相關雜質（宿主細胞蛋白 HCP、宿主 DNA、Protein A 殘留）；毒理批要來自具代表性的製程。",onc:"雜質門檻原則相同；ICH S9 允許晚期癌症藥的雜質管制較寬（例如致突變雜質可不依 M7 TTC）。"},
+  dur:"3–6 個月", cost:"約 USD 20–100 萬（依合成難度與批量）",
+  refs:["ICH Q3A(R2)、Q3B(R2)、Q3C、Q3D","ICH M7(R2)","ICH Q5A(R2)、Q5D、Q6B（生物製劑）","FDA 亞硝胺相關指引"]
+},
+
+"gmp-batch": {
+  t:"GMP 臨床批製造與放行", en:"Clinical trial material (GMP) manufacture & release", glp:"Phase 1 依 FDA Phase 1 CGMP 指引；Phase 2 起依 21 CFR Part 211",
+  purpose:"製造給受試者使用的試驗藥品，確保品質、純度、效價與無菌（注射劑）。21 CFR 210.2(c) 讓多數 Phase 1 試驗藥免於完整 Part 211 要求，但仍要遵循 FDA 2008 Phase 1 CGMP 指引。",
+  when:"IND 前完成並放行；臨床試驗期間依需要續批。",
+  design:[["品質系統","獨立 QC 單位、書面程序、批次紀錄"],["放行規格（口服）","外觀、鑑別、含量（如 90–110%）、雜質、溶離、含量均一度、水分、微生物限量"],["放行規格（注射劑）","另加無菌（USP <71>）、內毒素（USP <85>）、不溶性微粒（USP <788>）、容器密封完整性"],["生物製劑","效價試驗、純度（SEC、CE-SDS）、電荷變異、醣型、HCP、DNA、病毒清除研究"],["標示","§312.6 試驗藥警語"],["盲性","安慰劑或對照藥外觀一致"]],
+  steps:["選定 CDMO，稽核其品質系統（台灣常見 CDMO 依 PIC/S GMP）。","技術移轉與小量試產。","撰寫並核准批次製造紀錄（MBR）。","製造 GMP 批，全程紀錄與偏差管理。","依規格做放行檢驗，QA 審閱後放行並發出 CoA。","啟動臨床批安定性試驗。","包裝、貼標（含 §312.6 警語）、盲性處理、配送至試驗中心（溫度紀錄）。"],
+  endpoints:["CoA 各項檢驗結果","偏差與變更紀錄"],
+  inputs:["製程描述與批次紀錄","已確效或合格的分析方法","原料與包材規格","DMF 授權書（若引用供應商 DMF）"],
+  outputs:["eCTD 3.2.P（製劑全部章節）","§312.23(a)(7)(iv) 製劑組成、製造、規格","IND 中引用的批號與 CoA"],
+  pitfalls:["注射劑無菌保證資料不足（Phase 1 hold 常見理由之一）。","分析方法沒有證明具安定性指示能力。","配送溫控紀錄缺漏。","從 Phase 1 到 Phase 3 未逐步提升到完整 Part 211。"],
+  mods:{sm:"如上。",bio:"Phase 1 前至少要有兩種原理不同的病毒清除步驟數據（ICH Q5A(R2)）；效價試驗要反映作用機轉。",onc:"細胞毒性藥物要考慮作業人員防護與專用設施。"},
+  dur:"3–9 個月", cost:"小分子約 USD 30–150 萬；生物製劑 200–500 萬以上",
+  refs:["21 CFR 210.2(c)","FDA Guidance: CGMP for Phase 1 Investigational Drugs（2008）","21 CFR Part 211","FDA INDs for Phase 2 and Phase 3 Studies — CMC Information"]
+},
+
+"impurity-bridge": {
+  t:"毒理批與臨床批雜質比對", en:"Tox lot vs clinical lot impurity bridging", glp:"文件評估，不是實驗",
+  purpose:"證明臨床批中的每一個雜質都已經在毒理試驗中被測試過（「已確效」），所以受試者暴露的雜質量是安全的。FDA 幾乎一定會看這張比對表。",
+  when:"GMP 臨床批放行後、IND 遞交前。",
+  design:[["比較表","每個雜質在毒理批與臨床批的含量"],["已確效量計算","毒理批雜質 % × 毒理 NOAEL 劑量 → 換算人體等效暴露"],["判斷","臨床批雜質 × 人體劑量 ≤ 已確效量"],["新雜質","超過確效門檻者要另外確效"]],
+  steps:["整理毒理批與臨床批的雜質數據（相同分析方法）。","計算毒理試驗中每個雜質的暴露量（mg/kg/天），換算 HED。","比較臨床最高劑量下每個雜質的人體暴露。","若臨床批有新雜質或含量較高且超過門檻：依 ICH Q3A 決策樹，用文獻、代謝物資料，或做獨立確效試驗（常見為摻入雜質的 14–90 天毒理試驗 + Ames + in vitro 染色體試驗）。","據此訂定臨床批規格上限。"],
+  endpoints:["雜質比對表","每個雜質的安全倍數"],
+  inputs:["毒理批與臨床批 CoA 與層析圖","毒理 NOAEL 與劑量","臨床最高劑量"],
+  outputs:["eCTD 3.2.S.3.2、3.2.S.4.5（規格依據）","4.2.3.7.6（雜質確效）"],
+  pitfalls:["兩批用不同分析方法，數據無法比較。","以為「純度更高就沒問題」，但臨床批出現毒理批沒有的雜質。"],
+  mods:{sm:"如上。",bio:"改為製程可比性評估（ICH Q5E）：毒理材料與臨床材料若製程不同，要做分析比對，必要時做 PK 橋接。",onc:"原則相同，但可接受的雜質上限較寬。"},
+  dur:"2–4 週（文件作業）", cost:"內部作業；若需確效試驗另計 USD 10–50 萬",
+  refs:["ICH Q3A(R2)、Q3B(R2)","ICH M7(R2)","ICH Q5E（生物製劑）"]
+},
+
+"stability": {
+  t:"安定性試驗", en:"Stability", glp:"依 GMP 執行",
+  purpose:"證明原料藥與製劑在儲存與使用期間品質維持在規格內，訂出再驗日期與效期。IND 階段要證明安定性涵蓋臨床試驗期間。",
+  when:"毒理批與臨床批製造後立即開始，之後持續到上市。",
+  design:[["長期條件","25°C／60% RH（冷藏品 5°C）"],["加速條件","40°C／75% RH（冷藏品 25°C）"],["中間條件","30°C／65% RH（加速失敗時）"],["時間點","0、1、3、6、9、12、18、24、36 個月"],["檢驗項目","含量、降解物、溶離、水分、外觀、微生物；生物製劑加效價、聚集"],["強制降解","酸、鹼、氧化、熱、光（ICH Q1B），證明分析方法具安定性指示能力"],["使用中安定性","注射劑溶解或稀釋後、與輸液袋和管路的相容性"]],
+  steps:["做強制降解試驗，確認分析方法可分離降解物。","撰寫安定性 protocol（條件、時間點、檢驗項目、允收標準）。","臨床批放入各條件。","依時間點取樣檢驗，趨勢分析。","IND 中說明安定性計畫與現有數據；之後以年報或 information amendment 更新並延長效期。","注射劑做使用中安定性，寫入藥局手冊。"],
+  endpoints:["各時間點檢驗結果","降解趨勢","再驗日期或效期"],
+  inputs:["安定性指示分析方法","最終包材","臨床試驗預計期間"],
+  outputs:["eCTD 3.2.S.7、3.2.P.8","IND 中說明安定性數據可涵蓋試驗期間"],
+  pitfalls:["數據不足以涵蓋臨床試驗期間。","包材與臨床實際使用不同。","沒有使用中安定性數據，試驗中心無法正確配藥。"],
+  mods:{sm:"如上。",bio:"依 ICH Q5C；多為冷藏，需看聚集、效價、次可見微粒；也要做運送模擬。",onc:"同產品類型。"},
+  dur:"持續進行（IND 時通常有 1–3 個月數據加上加速數據）", cost:"每批每年約 USD 3–10 萬",
+  refs:["ICH Q1A(R2)、Q1B（ICH Q1 合併修訂版草案進行中）","ICH Q5C"]
+},
+
+"process-validation": {
+  t:"製程放大與商業製程確效", en:"Scale-up & process validation (PPQ)", glp:"依 GMP（Part 211）",
+  purpose:"證明商業規模製程能穩定製造出符合品質的產品，是上市申請與上市前查廠的必要條件。",
+  when:"Phase 3 期間到上市申請前。",
+  design:[["階段一：製程設計","以 QbD 找出關鍵品質屬性（CQA）與關鍵製程參數（CPP），常用實驗設計（DoE）"],["階段二：製程確效","設施與設備確效 + 製程性能確效（PPQ），常見連續 3 批"],["階段三","上市後持續製程確認（CPV）"],["註冊安定性批","小分子至少 3 批，其中 2 批至少為商業規模的 1/10；遞交時至少 12 個月長期數據"]],
+  steps:["確定商業規模與製造廠。","製程特性化與風險評估（ICH Q9）。","放大批次，若製程變更大，做可比性研究。","執行 PPQ 批次與註冊安定性批次。","撰寫製程確效報告。","準備上市前查廠（PAI／PLI）。"],
+  endpoints:["PPQ 批次結果","製程能力指標","可比性結論"],
+  inputs:["臨床階段製程知識","商業規模設備與廠房","分析方法完整確效（ICH Q2(R2)）"],
+  outputs:["eCTD 3.2.S.2.5、3.2.P.3.5（製程確效）","3.2.P.8（註冊安定性）"],
+  pitfalls:["樞紐試驗後才改製程，需要做複雜的可比性研究甚至臨床橋接。","查廠準備不足造成上市延誤。"],
+  mods:{sm:"如上。",bio:"製程即產品，變更風險高；樞紐試驗後的製程變更要依 ICH Q5E 做可比性。",onc:"同產品類型；加速核准時 CMC 常是瓶頸。"},
+  dur:"12–24 個月", cost:"USD 數百萬到上千萬",
+  refs:["FDA Process Validation: General Principles and Practices（2011）","ICH Q7、Q8(R2)、Q9(R1)、Q10、Q11","ICH Q5E"]
+},
+
+"fih-dose": {
+  t:"第一次人體試驗起始劑量計算", en:"FIH starting dose (MRSD / MABEL)", glp:"文件分析",
+  purpose:"把動物數據換算成人體安全的起始劑量。這是 Pre-IND 會議和 IND 審查的核心問題之一，起始劑量依據不足是 clinical hold 常見原因。",
+  when:"GLP 毒理完成後、protocol 定稿前。",
+  design:[["步驟一","找出每個物種的 NOAEL"],["步驟二","以體表面積換算人體等效劑量（HED）"],["換算（除以）","小鼠 12.3、大鼠 6.2、兔 3.1、猴 3.1、狗 1.8、迷你豬約 1.4"],["步驟三","選最適物種（預設為最敏感者）"],["步驟四","除以安全係數（預設 ≥10）得到 MRSD"],["步驟五","與藥理活性劑量（PAD）比較，必要時再調低"],["MABEL","高風險藥物（促效劑、免疫活化）依受體佔有率、in vitro EC10–EC20、PK/PD 模型推算"],["例外","分子量 >100 kDa 的蛋白質靜脈給藥，以 mg/kg 直接換算"]],
+  steps:["整理所有物種的 NOAEL 與對應暴露量（AUC、Cmax）。","以 FDA 2005 指引的換算係數算 HED。例：大鼠 NOAEL 50 mg/kg → 50 ÷ 6.2 = 8.1 mg/kg → ÷ 10 = 0.81 mg/kg → 60 kg 成人約 48 mg。","評估是否需要更大安全係數：毒性陡峭、不可逆、缺乏監測指標、新機轉。","從藥效數據推算 PAD 或 MABEL，取較低者作為起始劑量。","設定劑量遞增幅度和暴露上限（通常不超過 NOAEL 暴露量，除非有充分理由）。","設計 sentinel dosing（第一組先給 1 人藥物、1 人安慰劑，觀察 24–48 小時）與停止規則。","寫入 protocol 與 IB，並在 Pre-IND 簡報中請 FDA 確認。"],
+  endpoints:["MRSD","MABEL／PAD","最高預計劑量與暴露上限"],
+  inputs:["所有 GLP 毒理報告與 TK","藥效與 PK/PD 數據","人體 PK 預測"],
+  outputs:["IND §312.23(a)(6) protocol 中的劑量依據","IB 與 Pre-IND 簡報","eCTD 2.4、2.6.6"],
+  pitfalls:["只看 NOAEL 不看藥理活性，免疫活化藥物起始劑量過高（2006 年 TGN1412 事件即為警示）。","沒有說明劑量遞增的停止規則。","最高劑量超過毒理暴露上限卻沒有理由。"],
+  mods:{sm:"MRSD 方法為主。",bio:"大分子常以 mg/kg 換算；免疫調節與促效型抗體優先用 MABEL。",onc:"細胞毒性藥常以囓齒類 STD10 的 1/10，或非囓齒類 HNSTD 的 1/6 作為起始劑量；免疫活化生物製劑仍用 MABEL（ICH S9）。"},
+  dur:"2–4 週", cost:"內部作業或顧問費",
+  refs:["FDA Estimating the Maximum Safe Starting Dose in Initial Clinical Trials（2005）","EMA Guideline on FIH Clinical Trials（2017）","ICH S9"]
+},
+
+"sad-mad": {
+  t:"單劑與多劑遞增試驗（SAD／MAD）", en:"Single & multiple ascending dose", glp:"依 GCP（ICH E6(R3)）",
+  purpose:"第一次人體試驗：評估安全性、耐受性與 PK，找出最大耐受劑量或最高可接受暴露，並初步看 PD 生物標記。",
+  when:"IND 生效且 IRB 核准後。",
+  design:[["SAD","每組 8 人（6 藥物：2 安慰劑），5–8 個劑量組，健康受試者"],["Sentinel dosing","每組先給 2 人（1 藥物 1 安慰劑），觀察 24–48 小時"],["MAD","每組 10–12 人（如 9：3），3–4 個劑量組，給藥 7–14 天或到穩態"],["整合設計","常把 SAD、MAD、食物效應寫在同一份 protocol"],["監測","不良事件、生命徵象、12 導程 ECG 與 Holter、實驗室檢查、PK、PD"],["劑量遞增決策","安全審查委員會依盲性安全與 PK 數據決定"]],
+  steps:["撰寫 protocol：劑量、遞增規則、停止規則、暴露上限。","選擇 Phase 1 中心，取得 IRB 核准；隨 IND 遞交 Form 1572。","SAD 第一組 sentinel 給藥，觀察後再給其餘受試者。","每組完成後由安全審查委員會檢視數據，決定下一個劑量。","依 SAD 結果選 MAD 劑量。","MAD 看累積、穩態 PK、時間依賴性。","收集密集 ECG，供濃度–QTc 分析。","撰寫臨床研究報告（CSR，依 ICH E3）。"],
+  endpoints:["不良事件發生率與嚴重度","Cmax、AUC、t½、累積比","劑量比例性","PD 生物標記","QTc 變化"],
+  inputs:["IND 生效通知","IB 與 protocol","GMP 臨床批與安慰劑","Form 1572、主持人財務揭露","ClinicalTrials.gov 登錄"],
+  outputs:["CSR → eCTD 5.3.3.1","IND 年報與安全性報告","Phase 2 劑量選擇依據"],
+  pitfalls:["劑量遞增幅度太保守，花太多組數才到有效劑量。","停止規則模糊，遇到不良事件時無所適從。","PK 取樣不足，無法支持 C-QTc 分析。"],
+  mods:{sm:"健康受試者為主。",bio:"半衰期長，觀察期延長；可能以病人作為受試者；注意細胞激素釋放症候群（CRS）。",onc:"直接在病人進行；常用 3+3、BOIN、mTPI-2 或加速劑量遞增設計，之後有擴展組（dose expansion cohorts）；依 FDA Project Optimus 需要比較多個劑量。"},
+  dur:"9–15 個月", cost:"健康受試者 SAD/MAD 約 USD 200–500 萬",
+  refs:["21 CFR 312.21(a)","ICH E6(R3)","ICH E8(R1)","FDA Expansion Cohorts guidance（腫瘤）"]
+},
+
+"food-effect": {
+  t:"食物效應試驗", en:"Food-effect study", glp:"依 GCP",
+  purpose:"評估進食是否改變口服藥的吸收，決定仿單上要空腹還是隨餐服用，以及後續試驗的服藥條件。",
+  when:"早期試探性食物效應常併入 SAD；確定性試驗以預定上市配方在 Phase 2–3 完成。",
+  design:[["設計","隨機、交叉、單劑"],["條件","空腹 vs 高脂高熱量餐"],["標準餐","800–1000 kcal，約 50% 脂肪（蛋白質約 150、碳水約 250、脂肪約 500–600 kcal）"],["服藥時間","開始用餐 30 分鐘後（30 分鐘內吃完）"],["人數","至少 12 位完成者"],["判定","AUC 與 Cmax 幾何平均比的 90% 信賴區間在 80–125% 內即無食物效應"]],
+  steps:["在 SAD 中選一組做初步食物效應。","依結果決定 Phase 2 服藥條件。","以上市配方做確定性試驗。","統計分析並寫入仿單建議。"],
+  endpoints:["AUC、Cmax、Tmax 的幾何平均比與 90% CI"],
+  inputs:["口服配方","PK 分析方法","SAD 安全與 PK 數據"],
+  outputs:["報告 → eCTD 5.3.1.1"],
+  pitfalls:["早期配方與上市配方不同，需要重做。"],
+  mods:{sm:"口服藥需要。",bio:"不適用（非口服）。",onc:"口服抗癌藥需要；可在病人中進行。"},
+  dur:"3–6 個月", cost:"約 USD 50–150 萬",
+  refs:["FDA Assessing the Effects of Food on Drugs in INDs and NDAs（2022）"]
+},
+
+"ddi-clinical": {
+  t:"臨床藥物交互作用試驗", en:"Clinical DDI studies", glp:"依 GCP",
+  purpose:"驗證 in vitro DDI 預測，量化交互作用程度，作為仿單併用藥建議的依據。",
+  when:"依 in vitro 結果，Phase 1 到 Phase 3 期間進行。",
+  design:[["受害者試驗","以強效指標抑制劑（如 itraconazole、clarithromycin 對 CYP3A）與誘導劑（rifampin 600 mg 每日）"],["加害者試驗","以指標受質（midazolam 對 CYP3A；dabigatran etexilate 或 digoxin 對 P-gp；rosuvastatin 對 BCRP／OATP）"],["雞尾酒試驗","一次評估多個酵素"],["PBPK","支持免做部分試驗或推估未測情境"],["設計","固定順序或交叉，健康受試者約 12–20 人"],["分級","強效抑制劑 AUC ≥5 倍；中度 2–5 倍；弱 1.25–2 倍"]],
+  steps:["依 in vitro 結果與 ICH M12 決定要做哪些試驗。","以 PBPK 模型預測並設計劑量與時程。","執行試驗並計算 AUC 比與 90% CI。","更新 PBPK 模型，推估其他情境。","轉成仿單建議（避免併用、調整劑量等）。"],
+  endpoints:["AUC、Cmax 幾何平均比與 90% CI"],
+  inputs:["in vitro DDI 報告","PBPK 模型","人體 PK 數據"],
+  outputs:["報告 → eCTD 5.3.3.4","仿單 7 交互作用章節"],
+  pitfalls:["太晚做，Phase 3 併用藥限制過嚴影響收案。","弱鹼性口服藥忽略與制酸劑（PPI）的交互作用。"],
+  mods:{sm:"依 in vitro 結果。",bio:"一般不需要；會影響細胞激素的生物製劑另評估。",onc:"癌症病人併用藥多，PPI 與 CYP3A 交互作用特別重要。"},
+  dur:"每個試驗 3–6 個月", cost:"每個試驗約 USD 50–150 萬",
+  refs:["ICH M12（2024）"]
+},
+
+"qt-clinical": {
+  t:"臨床 QT／QTc 評估", en:"Clinical QT/QTc assessment", glp:"依 GCP",
+  purpose:"評估藥物在人體是否延長 QT 間期。FDA 的關切門檻是 ΔΔQTc 雙側 90% 信賴區間上限 ≥10 ms。",
+  when:"Phase 1–2，上市申請前完成。",
+  design:[["選項一：TQT","治療劑量與超治療劑量、moxifloxacin 正對照（證明靈敏度）、安慰劑，交叉或平行設計，約 40–60 人"],["選項二：C-QTc","以 SAD／MAD 的密集 ECG（Holter 擷取、PK 時間點三重複）建立濃度–QTc 模型"],["C-QTc 條件","需涵蓋高臨床暴露的約 2 倍；否則可用「雙陰性」非臨床數據支持（ICH E14/S7B Q&A 2022）"],["例外","不能給健康受試者的抗癌藥：在病人中做密集 ECG；大分子單抗通常不需要"]],
+  steps:["檢視 hERG 與 in vivo QT 結果，決定策略。","在 SAD／MAD 中規劃高品質 ECG 擷取與 PK 對應時間點。","中央 ECG 實驗室判讀。","建立 C-QTc 模型；若無法排除，做獨立 TQT。","向 FDA 跨學科 QT 審查團隊（IRT-QT）提交。"],
+  endpoints:["ΔΔQTc 與 90% CI 上限","濃度–QTc 斜率","類別分析（QTc >450／480／500 ms；變化 >30／60 ms）"],
+  inputs:["非臨床 hERG 與 QT 數據","SAD／MAD ECG 與 PK"],
+  outputs:["報告 → eCTD Module 5 臨床藥理","仿單 QT 相關警語"],
+  pitfalls:["SAD／MAD 暴露量不夠高，C-QTc 無法取代 TQT。","ECG 品質不佳，數據無法使用。"],
+  mods:{sm:"必要。",bio:"大分子一般不需要專門評估。",onc:"在病人中做密集 ECG 評估。"},
+  dur:"併入 Phase 1 或 6–9 個月（TQT）", cost:"C-QTc 加做約 USD 20–50 萬；TQT 約 200–400 萬",
+  refs:["ICH E14","ICH E14/S7B Q&A（2022）"]
+},
+
+"organ-impairment": {
+  t:"肝功能／腎功能不全試驗", en:"Hepatic & renal impairment studies", glp:"依 GCP",
+  purpose:"評估肝或腎功能不全病人的藥物暴露變化，決定仿單劑量調整建議。",
+  when:"Phase 2–3，上市申請前完成。",
+  design:[["肝功能不全","Child-Pugh A、B、C 組與配對健康對照，每組約 6–8 人；可先做中度（B）的縮減設計"],["腎功能不全","依 eGFR 分組：正常 ≥90、輕度 60–89、中度 30–59、重度 15–29、末期腎病／透析"],["縮減設計","先比較重度與正常，有差異再做完整分組"],["透析","評估藥物是否被透析移除"],["群體 PK","Phase 2–3 數據可補充分析"]],
+  steps:["依藥物排除途徑決定優先順序（FDA 建議多數藥物都要評估腎功能，即使主要經肝代謝）。","撰寫 protocol，選擇有特殊族群收案能力的中心。","單劑給藥，密集 PK 取樣。","比較各組 AUC、Cmax、游離濃度。","結合群體 PK，訂出劑量調整建議。"],
+  endpoints:["AUC、Cmax、游離分率","清除率與功能指標的關係"],
+  inputs:["Phase 1 PK 與安全性數據","排除途徑資料（mass balance）"],
+  outputs:["報告 → eCTD 5.3.3.3","仿單 8.6、8.7 特殊族群章節"],
+  pitfalls:["重度族群收案困難，拖延時程。","只看總濃度，忽略蛋白結合變化。"],
+  mods:{sm:"一般需要。",bio:"單抗經蛋白分解代謝，通常以群體 PK 共變量分析即可。",onc:"可以在癌症病人中進行，或在主要試驗中放寬納入條件收集數據。"},
+  dur:"每個試驗 9–18 個月", cost:"每個試驗約 USD 100–250 萬",
+  refs:["FDA Pharmacokinetics in Patients with Impaired Hepatic Function","FDA Pharmacokinetics in Patients with Impaired Renal Function"]
+},
+
+"poc": {
+  t:"概念驗證與劑量探索（Phase 2）", en:"Proof of concept & dose finding", glp:"依 GCP",
+  purpose:"在目標病人中初步證明療效，找出最適劑量，作為 EOP2 會議與 Phase 3 設計的基礎。",
+  when:"Phase 1 安全性與 PK 確立後。",
+  design:[["Phase 2a","小型概念驗證，常用生物標記或替代指標"],["Phase 2b","隨機、安慰劑或活性對照、至少 3 個劑量"],["適應性設計","依期中分析調整劑量組或樣本數"],["受試者富集","依生物標記選擇病人"],["決策標準","事先訂定 Go／No-go 條件"]],
+  steps:["定義療效指標與臨床上有意義的差異。","以 PK/PD 模型選擇劑量範圍。","做樣本數計算與統計分析計畫。","遞交 protocol amendment（新 protocol 需 FDA 遞交加 IRB 核准）。","執行試驗並做期中分析（若有設計）。","以暴露–反應分析選 Phase 3 劑量。","準備 EOP2 會議資料。"],
+  endpoints:["主要療效指標","劑量反應關係","安全性與耐受性","暴露–反應關係"],
+  inputs:["Phase 1 安全性與 PK","延長期間毒理與 EFD（若納入可懷孕女性）","新 protocol 與更新版 IB"],
+  outputs:["CSR → eCTD 5.3.5.1","EOP2 會議簡報"],
+  pitfalls:["劑量範圍太窄，無法找出最適劑量，Phase 3 只能押一個劑量。","FDA 可依 §312.42(b)(2)(ii) 以設計明顯不足為由 hold Phase 2/3。"],
+  mods:{sm:"如上。",bio:"如上。",onc:"單臂試驗以客觀反應率（ORR）為主；依 FDA 劑量優化指引（Project Optimus）隨機比較至少兩個劑量。"},
+  dur:"約 2 年", cost:"約 USD 1,000–5,000 萬",
+  refs:["21 CFR 312.21(b)","ICH E4（劑量反應）","FDA Adaptive Designs guidance（2019）","FDA Optimizing the Dosage of Human Prescription Drugs for Oncology（2024）"]
+},
+
+"pivotal": {
+  t:"樞紐試驗（Phase 3）", en:"Pivotal trials", glp:"依 GCP（ICH E6(R3)）",
+  purpose:"提供上市核准所需的「充分且控制良好的試驗」證據（21 CFR 314.126），並建立足夠的安全性資料庫。",
+  when:"EOP2 會議取得共識後。",
+  design:[["證據要求","通常兩個試驗，或一個試驗加上確證性證據"],["設計","隨機、盲性、對照；事先訂好統計分析計畫"],["估計目標（estimand）","依 ICH E9(R1) 定義"],["多重比較","事先規劃控制型一錯誤"],["安全性資料庫（慢性非致命疾病）","ICH E1：總暴露約 1,500 人；6 個月 300–600 人；1 年至少 100 人"],["多區域","依 ICH E17 設計多區域試驗（可納入台灣中心）"],["特殊程序","可申請 Special Protocol Assessment（SPA）"]],
+  steps:["依 EOP2 會議紀錄定稿 protocol 與 SAP。","必要時申請 SPA 取得 FDA 對設計的書面同意。","選擇國家與中心，取得各地法規與倫理核准。","成立 DSMB。","收案、監測、資料管理。","資料庫鎖定、解盲、分析。","撰寫 CSR，準備 Pre-NDA 會議。"],
+  endpoints:["事先指定的主要與次要療效指標","整體安全性"],
+  inputs:["EOP2 會議紀錄","生育力與慢性毒性等非臨床完成或進行中","商業製程或可比的臨床材料"],
+  outputs:["CSR → eCTD 5.3.5.1","ISS／ISE 整合分析","上市申請核心證據"],
+  pitfalls:["樞紐試驗開始後才改主要指標或分析方法。","收案太慢（多國試驗中心選擇不當）。","樞紐試驗後改製程。"],
+  mods:{sm:"如上。",bio:"如上。",onc:"可能以單臂試驗申請加速核准，再以確證性試驗轉為完整核准；FDA 傾向在申請加速核准時確證性試驗已在進行中。"},
+  dur:"約 2–4 年", cost:"約 USD 5,000 萬–3 億以上",
+  refs:["21 CFR 312.21(c)","21 CFR 314.126","ICH E9、E9(R1)、E17、E1","ICH E6(R3)"]
+}
+});
+
+</script>
+<script>
+const NODES = {
+  discovery:{n:1,k:"non",t:"候選藥物選定",en:"Candidate nomination",time:"T−24～−18 月",cite:"—",
+    sum:"確定要推進的分子、適應症和開發策略。這階段沒有法規遞交，但後面所有實驗設計都從這裡的 TPP 推導。",
+    docs:[["Target Product Profile（TPP）","適應症、給藥途徑、劑量頻率、目標病人群"],["作用機轉與標靶驗證資料",""],["初步藥效與選擇性數據","in vitro IC50/EC50、疾病動物模型"],["專利與 FTO 分析","法規不要求，但授權和募資一定會看"],["開發策略草案","選 US IND 或台美雙軌、是否申請 Orphan／Fast Track"]],
+    tips:["先決定給藥途徑和預計臨床給藥期間：這兩個參數直接決定毒理試驗的期間與設計。"]},
+  enabling:{n:2,k:"non",time:"約 12–18 個月",cite:"§312.23(a)(7)(8)",t:"IND-enabling 研究",en:"Nonclinical & CMC package",
+    sum:"支持第一次人體試驗的非臨床藥毒理與 CMC。§312.23(a)(8) 要求提供足以判斷人體試驗「合理安全」的藥理毒理資料，且每份 GLP 研究要附 GLP 符合性聲明（Part 58）。",
+    docs:[["GLP 重複劑量毒性報告（兩物種）","含 TK、恢復組；期間 ≥ 臨床給藥期間"],["安全藥理核心組合","CNS、心血管（hERG + telemetry）、呼吸"],["基因毒性（Ames + in vitro 哺乳類）","晚期癌症可延後"],["PK／ADME 資料","跨物種代謝、蛋白結合"],["GLP 符合性聲明（每份研究）","§312.23(a)(8)(iii)"],["原料藥與製劑 CMC 資料","製程、規格、分析方法、雜質"],["GMP 臨床批放行與安定性數據","需涵蓋臨床試驗期間"],["毒理批與臨床批雜質比對","臨床批不能有毒理批沒涵蓋到的雜質"]],
+    exps:"見「實驗時間線」分頁的 IND 前欄位",
+    tips:["最常被 FDA 挑的是：毒理批雜質沒涵蓋臨床批、安定性數據太短、hERG 有訊號卻沒有 in vivo QT 評估。","§312.23(a)(8) 允許先交整合摘要，完整報告 120 天內補上（以未稽核草稿為基礎時）。"]},
+  preind:{n:3,k:"reg",t:"Pre-IND 會議",en:"Type B meeting",time:"申請後約 60 天開會",cite:"§312.47(a) · §312.82",
+    sum:"和 FDA 確認非臨床設計、起始劑量、Phase 1 設計和 CMC 是否足夠。§312.82 明訂危及生命／嚴重衰弱疾病的 sponsor 可申請 pre-IND 會議，一般產品則依 §312.47 與 PDUFA 會議程序。",
+    docs:[["會議申請書","產品、適應症、開發階段、具體問題清單"],["Briefing package（會議前約 30 天送達）","非臨床摘要、CMC 摘要、臨床計畫"],["Phase 1 protocol 草案","納入條件、劑量遞增、停藥規則"],["起始劑量計算依據","NOAEL → HED → 安全係數，或 MABEL"],["要 FDA 回答的問題（Yes/No 形式最佳）",""]],
+    tips:["可以選「只要書面回覆（WRO）」，省去開會時間。","會議紀錄是 DD 時最有價值的文件之一：看得出 FDA 是否已同意毒理設計和起始劑量。"]},
+  interact:{n:"3a",k:"reg",t:"INTERACT 會議",en:"Optional, earlier",time:"Pre-IND 之前",cite:"PDUFA 程序",side:true,
+    sum:"針對新型態產品（如細胞／基因治療、新技術平台）在 Pre-IND 之前先和 FDA 討論特殊議題。不是法規要件，屬 FDA 會議程序。",
+    docs:[["議題說明與初步數據",""],["具體問題清單","聚焦在會改變 IND-enabling 設計的問題"]],
+    tips:["適合「不確定該做哪些毒理」的新型態產品，可以避免整套 IND-enabling 做錯。"]},
+  submit:{n:4,k:"reg",t:"彙整與遞交 IND",en:"IND submission (eCTD)",time:"T0",cite:"§312.22 · §312.23",
+    sum:"依 §312.23(a) 第 (1)–(11) 項準備內容，商業 IND 以 eCTD 格式經 ESG 遞交。§312.22 要求內容詳略依試驗階段而定，Phase 1 重點放在安全性。",
+    docs:[["(1) Form FDA 1571 封面","sponsor 承諾、聯絡人、試驗階段"],["(2) 目錄",""],["(3) 簡介與整體研究計畫","未來一年的臨床試驗種類、預計人數、預期的嚴重風險"],["(5) Investigator's Brochure","§312.55 要求時"],["(6) 臨床試驗 protocol","Phase 1 可較精簡，安全監測要完整"],["(7) CMC 資料","含環境評估或 categorical exclusion（§25.31）"],["(8) 藥理毒理資料","含 GLP 聲明"],["(9) 過去人體經驗","國外試驗、上市經驗"],["(10) 其他資訊","成癮性、放射性藥物、兒科計畫"],["(11) 相關資訊","FDA 要求的其他資料"],["Form FDA 1572（每位主持人）","§312.53(c)"],["Form FDA 3674","ClinicalTrials.gov 認證"],["DMF 授權書（LOA）","引用供應商 DMF 時"]],
+    tips:["事先申請 pre-assigned IND number 和 ESG 帳號，避免卡在系統設定。","外國 sponsor（如台灣公司）實務上會指定美國代理人或法規顧問負責聯繫。","§312.23(a)(4) 目前為 [Reserved]，沒有內容。"]},
+  review:{n:5,k:"reg",t:"FDA 30 天審查",en:"30-day safety review",time:"30 天",cite:"§312.40(b)",
+    sum:"IND 在 FDA 收到後 30 天生效，除非 FDA 通知 clinical hold；FDA 也可以提早通知可以開始。同一時點起可以把試驗藥寄給 IND 列名的主持人（§312.40(c)）。",
+    docs:[["回覆 FDA information request 的團隊待命","通常要 24–48 小時內回覆"],["IRB 審查同步進行","FDA 沒異議不等於可以收案"],["試驗藥標籤","§312.6：Caution: New Drug—Limited by Federal (or United States) law to investigational use."]],
+    tips:["IND「生效」代表 FDA 30 天內沒有異議，不是「核准」。新聞稿寫「FDA 核准 IND」時要注意這個差別。"]},
+  hold:{n:"5a",k:"hold",t:"Clinical Hold",en:"Hold & complete response",time:"回覆後 30 天",cite:"§312.42",side:true,loop:true,
+    sum:"FDA 可以暫停尚未開始或進行中的試驗。Phase 1 的理由包括：受試者面臨不合理且重大的風險、主持人資格不足、IB 誤導或重大缺漏、IND 資訊不足以評估風險，以及對危及生命疾病不當排除具生育能力的男女。Phase 2/3 另加「試驗設計明顯無法達成目的」。",
+    docs:[["逐點回應 FDA hold 信中的缺失","標示為 Complete Response to Clinical Hold"],["補充實驗數據或修訂 protocol／IB",""],["書面申請解除 hold","FDA 收到完整回覆後 30 天內書面答覆（§312.42(e)）"]],
+    tips:["只有 FDA 通知可以繼續後才能恢復試驗。","所有試驗 hold 滿 1 年，FDA 可以把 IND 轉為 inactive（§312.45）。"]},
+  p1:{n:6,k:"clin",t:"Phase 1",en:"First-in-human",time:"約 1–1.5 年",cite:"§312.21(a)",
+    sum:"通常 20–80 名受試者（健康人或病人），目的是了解代謝、藥理作用、劑量相關副作用，有可能的話取得早期療效證據。",
+    docs:[["SAD／MAD protocol 與劑量遞增規則",""],["Safety Review Committee 章程",""],["受試者同意書（Part 50）與 IRB 核准（Part 56）",""],["主持人財務揭露資料（Part 54）",""],["ClinicalTrials.gov 登錄","第一位受試者收案後 21 天內"],["安全性資料庫與 SAE 通報流程","對應 §312.32 的 7／15 天時限"]],
+    tips:["新增試驗 protocol：遞交 FDA 加上 IRB 核准，順序不拘，兩者都完成就能開始（§312.30(a)）。"]},
+  maint:{n:"6a",k:"hold",t:"IND 維護（持續）",en:"Amendments & reports",time:"IND 存續期間",cite:"§312.30–33",side:true,
+    sum:"IND 生效後的持續遞交義務：protocol amendment、information amendment、安全性報告、年報。完整時限見「法定時限」分頁。",
+    docs:[["Protocol amendment","新 protocol、重大變更、新增主持人（30 天內）"],["Information amendment","新的毒理、CMC 或其他重要資訊（§312.31）"],["IND 安全性報告","15 天；非預期致死或危及生命 7 天"],["年報","IND 生效週年日後 60 天內（§312.33）"]],
+    tips:["為消除受試者立即危害的變更可以先實施，事後再以 protocol amendment 通報 FDA、依 §56.104(c) 通知 IRB。"]},
+  p2:{n:7,k:"clin",t:"Phase 2",en:"Proof of concept & dose finding",time:"約 2 年",cite:"§312.21(b)",
+    sum:"受控試驗評估目標適應症的療效、找出常見短期副作用與風險，通常不超過數百人。",
+    docs:[["Phase 2 protocol 與統計計畫",""],["劑量探索設計依據","Phase 1 PK/PD"],["完成 in vivo 基因毒、更長期毒理","依給藥期間"],["EFD 生殖毒性（納入可懷孕女性前）",""]],
+    tips:["FDA 對 Phase 2/3 可以用「設計明顯無法達成目的」為由 hold（§312.42(b)(2)(ii)），Phase 1 沒有這一條。"]},
+  eop2:{n:8,k:"reg",t:"End-of-Phase 2 會議",en:"EOP2 meeting",time:"Phase 2 結束",cite:"§312.47(b)(1)",
+    sum:"和 FDA 確認 Phase 3 設計、主要指標、統計方法、安全性資料庫規模，以及支持上市所需的非臨床與 CMC。§312.47 明訂 FDA 認為此會議對規劃後期試驗特別有幫助。",
+    docs:[["Phase 2 結果摘要",""],["Phase 3 protocol 草案與 SAP",""],["非臨床完成計畫","致癌性、生育力、PPND"],["CMC 放大與商業製程計畫",""],["兒科研究計畫 iPSP（PREA）","EOP2 會議後 60 天內遞交"]],
+    tips:["EOP2 共識會寫入會議紀錄，sponsor 照做的話 FDA 原則上不會在審查時推翻。"]},
+  p3:{n:9,k:"clin",t:"Phase 3",en:"Pivotal trials",time:"約 2–4 年",cite:"§312.21(c)",
+    sum:"擴大的受控與非受控試驗，數百到數千人，收集整體效益風險資料並作為仿單依據。",
+    docs:[["樞紐試驗 protocol（多國多中心）",""],["DSMB 章程",""],["完成生育力、慢性毒性、致癌性試驗",""],["商業規模製程確效與正式安定性批",""]],
+    tips:["§312.120：非 IND 下進行的國外試驗只要符合 GCP 並可供 FDA 查核，可以作為佐證。台灣的試驗資料可以用這條。"]},
+  close:{n:"9a",k:"hold",t:"結束 IND",en:"Withdraw / inactive / terminate",time:"必要時",cite:"§312.38 · 44 · 45",side:true,
+    sum:"Sponsor 可以隨時撤回 IND（§312.38）；2 年沒有收案或全部試驗 hold 滿 1 年，FDA 可轉為 inactive（§312.45），sponsor 收到通知後有 30 天可以回應；FDA 也可以終止 IND（§312.44）。",
+    docs:[["撤回通知書","說明原因、停止所有試驗、通知主持人"],["未使用試驗藥的處置紀錄","§312.59"],["紀錄保存","停止並通知 FDA 後保存 2 年（§312.57、§312.62）"]],
+    tips:["因安全理由撤回時，要及時通知 FDA、所有主持人和 IRB。"]},
+  prenda:{n:10,k:"reg",t:"Pre-NDA/BLA 會議",en:"Pre-submission meeting",time:"Phase 3 接近完成",cite:"§312.47(b)(2)",
+    sum:"討論上市申請的資料呈現方式、格式和內容，讓審查順利。",
+    docs:[["整合安全性與療效分析計畫（ISS／ISE）",""],["eCTD 模組 1–5 架構",""],["風險管理計畫（REMS 需求評估）",""],["待解決議題清單",""]],
+    tips:["加速途徑（Fast Track）可以申請 rolling submission，提早分段遞交。"]},
+  nda:{n:11,k:"reg",t:"NDA／BLA 遞交",en:"Marketing application",time:"標準審查約 10–12 個月",cite:"Part 314 · Part 601",
+    sum:"IND 階段結束，進入上市申請（小分子 NDA，Part 314；生物製劑 BLA，Part 601）。財務揭露（Part 54）在此正式遞交。",
+    docs:[["完整 eCTD 上市申請",""],["Form FDA 3454／3455 財務揭露",""],["仿單草案",""]],
+    tips:["IND 在上市後通常繼續存在，用於新適應症或 Phase 4 研究（§312.85）。"]}
+};
+const NODE_EXPS={
+  discovery:["pd-primary","pd-secondary","adme-invitro"],
+  enabling:["pk-single","bioanalysis","ddi-invitro","safety-core","herg-qt","drf","glp-repeat","local-tol","genotox-invitro","tcr","immunogenicity","tox-batch","gmp-batch","impurity-bridge","stability"],
+  preind:["fih-dose","glp-repeat","impurity-bridge"],
+  submit:["fih-dose","impurity-bridge","stability"],
+  review:["fih-dose","gmp-batch"],
+  p1:["sad-mad","food-effect","qt-clinical","repeat-extended","genotox-invivo","efd","phototox"],
+  p2:["poc","ddi-clinical","human-adme","repeat-extended","chronic","efd","fertility","immunotox","abuse","juvenile"],
+  eop2:["carcinogenicity","process-validation","organ-impairment"],
+  p3:["pivotal","organ-impairment","chronic","fertility","ppnd","carcinogenicity","process-validation"],
+  prenda:["ppnd","carcinogenicity","process-validation"],
+  nda:["carcinogenicity","ppnd","process-validation"]
+};
+const DOC_LINKS={
+  "作用機轉與標靶驗證資料":["pd-primary"],
+  "初步藥效與選擇性數據":["pd-primary","pd-secondary"],
+  "GLP 重複劑量毒性報告（兩物種）":["glp-repeat"],
+  "安全藥理核心組合":["safety-core","herg-qt"],
+  "基因毒性（Ames + in vitro 哺乳類）":["genotox-invitro"],
+  "PK／ADME 資料":["pk-single","adme-invitro","bioanalysis"],
+  "原料藥與製劑 CMC 資料":["tox-batch","gmp-batch"],
+  "GMP 臨床批放行與安定性數據":["gmp-batch","stability"],
+  "毒理批與臨床批雜質比對":["impurity-bridge"],
+  "Phase 1 protocol 草案":["sad-mad"],
+  "起始劑量計算依據":["fih-dose"],
+  "(6) 臨床試驗 protocol":["sad-mad"],
+  "(7) CMC 資料":["tox-batch","gmp-batch","stability"],
+  "(8) 藥理毒理資料":["glp-repeat","safety-core","genotox-invitro"],
+  "SAD／MAD protocol 與劑量遞增規則":["sad-mad","fih-dose"],
+  "Phase 2 protocol 與統計計畫":["poc"],
+  "劑量探索設計依據":["poc"],
+  "完成 in vivo 基因毒、更長期毒理":["genotox-invivo","repeat-extended"],
+  "EFD 生殖毒性（納入可懷孕女性前）":["efd"],
+  "Phase 3 protocol 草案與 SAP":["pivotal"],
+  "非臨床完成計畫":["carcinogenicity","fertility","ppnd"],
+  "CMC 放大與商業製程計畫":["process-validation"],
+  "樞紐試驗 protocol（多國多中心）":["pivotal"],
+  "完成生育力、慢性毒性、致癌性試驗":["fertility","chronic","carcinogenicity"],
+  "商業規模製程確效與正式安定性批":["process-validation","stability"]
+};
+
+const STAGES=[["IND 前","T−18～0 月"],["Phase 1","~1–1.5 年"],["Phase 2","~2 年"],["Phase 3","~2–4 年"],["NDA/BLA 前","遞交前"]];
+const K={non:"k-non",cmc:"k-reg",clin:"k-clin"};
+const EXPS=[
+ ["藥效",[
+  ["初級藥效（in vitro／疾病模型）","§312.23(a)(8)(i)",{sm:[0,0],bio:[0,0],onc:[0,0]},"non","證明作用機轉與療效潛力，也用來推算藥理活性劑量（MABEL 的基礎）。"],
+  ["次級藥效／off-target panel","ICH S7A",{sm:[0,0],bio:null,onc:[0,0]},"non","受體與酵素篩選，找出可能的脫靶風險。生物製劑以組織交叉反應取代。"]]],
+ ["PK／ADME",[
+  ["in vitro 代謝、跨物種比較、蛋白結合","ICH M3(R2)",{sm:[0,0],bio:null,onc:[0,0]},"non","確認毒理物種能代表人體代謝物；人體特有代謝物後續要評估（MIST）。"],
+  ["單劑 PK（毒理物種）","ICH M3(R2) · S6",{sm:[0,0],bio:[0,0],onc:[0,0]},"non","生物製劑只在藥理相關物種進行。"],
+  ["生物分析方法確效（TK 用）","ICH M10",{sm:[0,0],bio:[0,0],onc:[0,0]},"non","GLP 毒理的 TK 數據必須用已確效的方法。"],
+  ["CYP 抑制／誘導、轉運蛋白","ICH M12",{sm:[0,2],bio:null,onc:[0,2]},"non","抑制試驗通常 IND 前完成，誘導和轉運蛋白可以在 Phase 1–2 補。"],
+  ["人體 mass balance（放射標記 ADME）","—",{sm:[2,3],bio:null,onc:[2,3]},"clin","Phase 3 前完成，確認排泄途徑與主要代謝物。"]]],
+ ["安全藥理",[
+  ["核心組合：CNS、心血管、呼吸","ICH S7A",{sm:[0,0],bio:[0,0],onc:[0,0]},"non","FIH 前完成。生物製劑可以併入重複劑量毒性試驗中評估。"],
+  ["hERG + in vivo QT telemetry","ICH S7B",{sm:[0,0],bio:null,onc:[0,0]},"non","hERG 有訊號時，FDA 會特別看 in vivo QT 與臨床安全範圍。"]]],
+ ["一般毒理",[
+  ["劑量探索／MTD（non-GLP）","—",{sm:[0,0],bio:[0,0],onc:[0,0]},"non","決定 GLP 試驗的劑量組。"],
+  ["GLP 重複劑量毒性（支持 FIH）","ICH M3(R2) · S6 · S9",{sm:[0,0],bio:[0,0],onc:[0,0]},"non","小分子：囓齒類＋非囓齒類，期間 ≥ 臨床給藥期間，含恢復組。生物製劑：相關物種（常為 NHP 一種）。晚期癌症：約 28 天即可。"],
+  ["延長期間重複劑量毒性","ICH M3(R2)",{sm:[1,2],bio:[1,2],onc:[2,3]},"non","臨床給藥要拉長時就要先做更長的毒理。晚期癌症：3 個月支持 Phase 3。"],
+  ["慢性毒性（6／9 個月）","ICH M3(R2) · S6",{sm:[2,3],bio:[2,3],onc:null},"non","慢性用藥上市前需要；生物製劑通常 6 個月即可。晚期癌症一般不需要。"],
+  ["局部耐受性","—",{sm:[0,0],bio:[0,0],onc:[0,0]},"non","依給藥途徑，常併入重複劑量試驗。"]]],
+ ["基因毒性",[
+  ["Ames + in vitro 哺乳類（微核／染色體）","ICH S2(R1)",{sm:[0,0],bio:null,onc:[3,4]},"non","小分子 FIH 前完成。生物製劑一般不需要。晚期癌症在上市前完成即可。"],
+  ["in vivo 基因毒性（完整組合）","ICH S2(R1)",{sm:[1,1],bio:null,onc:[3,4]},"non","小分子在 Phase 2 前補齊。"]]],
+ ["生殖毒性",[
+  ["胚胎胎兒發育（EFD），兩物種","ICH S5(R3)",{sm:[1,2],bio:[1,3],onc:[3,4]},"non","大規模納入可懷孕女性前完成（美國允許在嚴格避孕下於 Phase 1–2 先納入）。晚期癌症在上市前完成。"],
+  ["生育力（FEED）","ICH S5(R3)",{sm:[2,3],bio:[2,3],onc:null},"non","Phase 3 前完成。生物製劑常以重複劑量試驗的生殖器官病理評估。"],
+  ["圍產期發育（PPND）","ICH S5(R3)",{sm:[3,4],bio:[3,4],onc:null},"non","上市申請前完成。"]]],
+ ["其他毒理",[
+  ["光毒性","ICH S10",{sm:[1,2],bio:null,onc:[1,2]},"non","分子吸收 290–700 nm 光時才需要，擴大臨床暴露前完成。"],
+  ["免疫毒性","ICH S8",{sm:[1,2],bio:null,onc:null},"non","重複劑量試驗出現免疫訊號時追加。"],
+  ["免疫原性（ADA）","ICH S6(R1)",{sm:null,bio:[0,4],onc:null},"non","非臨床與臨床全程監測，影響 PK 與安全性判讀。"],
+  ["組織交叉反應（TCR）","ICH S6(R1)",{sm:null,bio:[0,0],onc:null},"non","單抗 FIH 前用人體組織切片評估非預期結合。"],
+  ["致癌性","ICH S1",{sm:[3,4],bio:null,onc:null},"non","臨床用藥 ≥ 6 個月才需要，上市前完成；可討論 2 年大鼠＋轉基因小鼠。"],
+  ["幼年動物毒性","ICH S11",{sm:[2,3],bio:[2,3],onc:null},"non","有兒科開發計畫時依 iPSP 決定。"],
+  ["濫用潛力評估","FDA 指引",{sm:[1,3],bio:null,onc:null},"non","作用在 CNS 的藥物需要。"]]],
+ ["CMC",[
+  ["毒理批製造與雜質鑑定","ICH Q3A/Q3B · M7",{sm:[0,0],bio:[0,0],onc:[0,0]},"cmc","包含致突變雜質評估（M7）。"],
+  ["GMP 臨床批製造與放行","21 CFR 210.2(c)",{sm:[0,0],bio:[0,0],onc:[0,0]},"cmc","Phase 1 批次適用 FDA Phase 1 CGMP 指引，不完全受 Part 211 約束。"],
+  ["毒理批 vs 臨床批雜質比對","§312.23(a)(7)",{sm:[0,0],bio:[0,0],onc:[0,0]},"cmc","臨床批的雜質必須在毒理批中已被測試過。"],
+  ["安定性試驗（持續）","ICH Q1A",{sm:[0,4],bio:[0,4],onc:[0,4]},"cmc","數據要涵蓋臨床試驗期間，之後支持上市效期。"],
+  ["製程放大與商業製程確效","ICH Q7/Q11",{sm:[3,4],bio:[3,4],onc:[3,4]},"cmc","變更製程需做可比性研究（生物製劑依 ICH Q5E）。"]]],
+ ["臨床",[
+  ["起始劑量計算（MRSD／MABEL）","FDA 2005 指引",{sm:[0,0],bio:[0,0],onc:[0,0]},"clin","NOAEL → HED → 除以安全係數（預設 10）。高風險免疫活化生物製劑用 MABEL。晚期癌症常用 1/10 STD10 或 1/6 HNSTD。"],
+  ["SAD／MAD","§312.21(a)",{sm:[1,1],bio:[1,1],onc:[1,1]},"clin","晚期癌症通常直接在病人進行劑量遞增。"],
+  ["食物效應","FDA 指引",{sm:[1,2],bio:null,onc:[1,2]},"clin","口服藥物需要。"],
+  ["臨床 DDI","ICH M12",{sm:[1,3],bio:null,onc:[1,3]},"clin","依 in vitro 結果決定要做哪些。"],
+  ["QT／QTc 評估（TQT 或 C-QTc）","ICH E14",{sm:[1,2],bio:null,onc:[1,2]},"clin","可以用 Phase 1 的濃度–QTc 分析取代獨立 TQT。"],
+  ["肝／腎功能不全","FDA 指引",{sm:[2,3],bio:null,onc:[2,3]},"clin","上市前完成，支持仿單劑量調整。"],
+  ["概念驗證與劑量探索","§312.21(b)",{sm:[2,2],bio:[2,2],onc:[2,2]},"clin","晚期癌症常配合 Project Optimus 做劑量優化。"],
+  ["樞紐試驗","§312.21(c)",{sm:[3,3],bio:[3,3],onc:[3,3]},"clin",""]]]
+];
+const IDS=["pd-primary","pd-secondary","adme-invitro","pk-single","bioanalysis","ddi-invitro","human-adme","safety-core","herg-qt","drf","glp-repeat","repeat-extended","chronic","local-tol","genotox-invitro","genotox-invivo","efd","fertility","ppnd","phototox","immunotox","immunogenicity","tcr","carcinogenicity","juvenile","abuse","tox-batch","gmp-batch","impurity-bridge","stability","process-validation","fih-dose","sad-mad","food-effect","ddi-clinical","qt-clinical","organ-impairment","poc","pivotal"];
+const FLAT=[];
+EXPS.forEach(([cat,list],ci)=>list.forEach((e,i)=>{e.id=IDS[FLAT.length];e.cat=cat;e.key=ci+"-"+i;FLAT.push(e)}));
+window.STUDIES=window.STUDIES||{};
+
+/* ---------- deadlines ---------- */
+const DL=[
+ ["IND 生效","FDA 收到後 30 天","或 FDA 提早通知可以開始；FDA 會書面告知收件日。","§312.40(b)",1],
+ ["寄送試驗藥給主持人","FDA 收到後 30 天","或 FDA 提早授權。","§312.40(c)",1],
+ ["新 protocol 開始","兩條件都完成即可","已遞交 FDA 且 IRB 已核准，順序不拘。","§312.30(a)",1],
+ ["Protocol 重大變更","兩條件都完成即可","同上；為消除立即危害的變更可以先實施，事後通報 FDA 與 IRB。","§312.30(b)",1],
+ ["新增主持人","加入後 30 天內","通知 FDA；加入後即可寄藥並開始參與。","§312.30(c)",1],
+ ["IND 安全性報告","15 個日曆天","嚴重、非預期、具合理因果可能的可疑不良反應；動物或流行病學等研究顯示重大風險；嚴重不良反應發生率明顯上升。自 sponsor 判定應通報起算。","§312.32(c)(1)",1],
+ ["非預期致死或危及生命","7 個日曆天","以最快方式通知 FDA，自 sponsor 首次獲知資訊起算。條文只要求「通知」，未限定電話或傳真。","§312.32(c)(2)",1],
+ ["後續判定為應通報","判定後 15 天","原本未判定為應通報、調查後改判者。後續資訊以「Followup IND Safety Report」盡快遞交。","§312.32(d)",1],
+ ["年報","生效週年日後 60 天內","各試驗狀態（含人數依年齡、性別、種族分列）、安全性摘要、未來一年計畫、IB 變更等。","§312.33",1],
+ ["Clinical hold 回覆","FDA 30 天內答覆","sponsor 書面申請解除並提交完整回覆後，FDA 於 30 個日曆天內書面答覆。","§312.42(e)",1],
+ ["Inactive 狀態","2 年無收案／hold 滿 1 年","FDA 可轉為 inactive；sponsor 收到通知後 30 天內可以回應理由。","§312.45(a)",1],
+ ["Information amendment","必要時","新的毒理、藥理、CMC 等重要資訊；可行範圍內不超過每 30 天一次。","§312.31",0],
+ ["主持人紀錄保存","2 年","上市核准後 2 年；若未申請或未核准，試驗停止並通知 FDA 後 2 年。","§312.62(c)",1],
+ ["Sponsor 紀錄保存","2 年","與主持人相同的起算方式。","§312.57(c)",0],
+ ["ClinicalTrials.gov 登錄","首位受試者收案後 21 天","依 42 CFR Part 11，非 Part 312 本身的規定。","42 CFR 11",0],
+ ["iPSP 兒科研究計畫","EOP2 會議後 60 天","依 PREA（FD&C Act 505B），非 Part 312 本身的規定。","FD&C 505B",0]
+];
+document.getElementById("deadlines").innerHTML=`<thead><tr><th>事件</th><th>時限</th><th>內容</th><th>條文</th></tr></thead><tbody>`+
+ DL.map(d=>`<tr><td>${d[0]}${d[4]?'<span class="v">eCFR 核對</span>':'<span class="v p">實務／他法</span>'}</td><td class="when">${d[1]}</td><td>${d[2]}</td><td class="cite">${d[3]}</td></tr>`).join("")+`</tbody>`;
+
+/* ---------- notes ---------- */
+const NOTES=[
+ ["從 eCFR 原文看到、容易忽略的條文",[
+  ["§312.2(b)","不一定需要 IND","已在美國合法上市的藥物，若不打算支持新適應症或重大仿單變更、不增加風險、遵守 IRB 與同意書規定、不做推廣，可以豁免 IND。FDA 也不會受理符合豁免條件的 IND。"],
+  ["§312.42(b)(1)(v)","排除具生育能力者可能被 hold","治療危及生命且男女都會罹患的疾病時，若僅因生殖或發育毒性風險就排除具生育能力的男女，FDA 可以據此 hold（單一性別研究等情況例外）。"],
+  ["§312.6","試驗藥標籤有固定文字","直接包裝必須標示 Caution: New Drug—Limited by Federal (or United States) law to investigational use，且不得宣稱安全有效。"],
+  ["§312.7","禁止推廣","試驗中不得宣稱藥物安全有效、不得商業販售或不當延長試驗。新聞稿和募資簡報的措辭也要注意。"],
+  ["§312.8","向受試者收費要先核准","需要 FDA 事先書面授權，且只能回收直接成本。"],
+  ["§312.36","緊急使用","緊急情況下 FDA 可以在書面 IND 遞交前授權使用，之後補件。"],
+  ["§312.80–88（Subpart E）","危及生命疾病的早期互動","可以申請 pre-IND 與 EOP1 會議，有機會合併 Phase 2/3 設計。"],
+  ["§312.300–320（Subpart I）","擴大使用三種類型","單一病人（含緊急）、中等規模族群、Treatment IND／Treatment protocol。"],
+  ["§312.120","國外試驗資料","非 IND 下的國外試驗符合 GCP、有獨立倫理審查、FDA 可以查核時，可以支持 IND 或上市申請。"]]],
+ ["2026 年的新變化",[
+  ["91 FR 59988","「animal」改為「nonclinical」","直接最終規則預定 2027/2/4 生效，涉及 §312.3、22、23、32、33、82、86、88。FDA 說不增加要求，但規劃 IND-enabling 時可以開始評估非動物替代方法（類器官、in silico 等）的接受度。"],
+  ["前次整理更正","7 天通報不限電話或傳真","§312.32(c)(2) 現行條文只要求「通知 FDA」，不限電話或傳真。這類事件同時也要在 15 天內遞交書面 IND 安全性報告。"]]],
+ ["實務與投資評估",[
+  ["DD 必問","最常見的 clinical hold 原因","起始劑量依據不足、毒理批雜質沒涵蓋臨床批、停藥規則與安全監測不清楚、IB 過於簡略、CMC 安定性數據不足。"],
+  ["成本","IND-enabling 粗估","小分子約 USD 2–5M；生物製劑約 5–15M（NHP 價格高且供給緊）。細胞／基因治療另需生物分布與致瘤性研究。"],
+  ["外國 sponsor","台灣公司申請 US IND","實務上需要美國代理人或法規顧問，以及熟悉 eCTD 的遞交團隊。可以同步規劃 TFDA 臨床試驗審查。"],
+  ["加速途徑","早點規劃","Fast Track 可以和 IND 同時申請；Breakthrough Therapy 需要初步臨床證據；另有 Orphan Drug、RMAT（細胞治療）、罕見兒科疾病認定。"],
+  ["措辭","「IND 生效」不等於「核准」","§312.40 只代表 FDA 30 天內沒有提出 hold。公司公告寫「FDA 核准 IND」時，評估要打折。"],
+  ["探索性 IND","微劑量／Phase 0","FDA 2006 探索性 IND 指引允許較少的非臨床資料，適合在多個候選分子中挑選。"]]]
+];
+document.getElementById("notes").innerHTML=NOTES.map(([g,list])=>`<h2 class="group-h">${g}</h2><div class="notes">${list.map(([k,t,b])=>`<div class="card"><div class="k"><span>${k}</span></div><h3>${t}</h3><p>${b}</p></div>`).join("")}</div>`).join("");
+
+
+/* ---------- study diagrams: primitives ---------- */
+const cc=c=>c?` data-c="${c}"`:"";
+const r1=v=>Math.round(v*10)/10;
+const D={
+  box(n){return `<div class="dn"${cc(n.c)}><b>${n.t}</b>${n.s?`<small>${n.s}</small>`:""}</div>`},
+  /* chain of boxes; n.a = label on the arrow before the box */
+  flow(nodes,o={}){return `<div class="df${o.wrap?" wrap":""}">${nodes.map((n,i)=>(i?`<span class="da"${cc(n.ac)}>${n.a?`<em>${n.a}</em>`:""}</span>`:"")+D.box(n)).join("")}</div>`},
+  /* decision tree; kid.q = edge label */
+  branch(root,kids){
+    const leaves=k=>k.kids?k.kids.reduce((s,x)=>s+leaves(x),0):1;
+    const sub=k=>`<div class="bk" style="flex:${leaves(k)} 1 0">${k.q?`<span class="bq">${k.q}</span>`:""}${D.box(k)}${k.kids?ks(k.kids):""}</div>`;
+    const ks=l=>`<div class="bks">${l.map(sub).join("")}</div>`;
+    const n=kids.reduce((s,x)=>s+leaves(x),0);
+    return `<div class="br" style="--mw:${n*150}px">${D.box(root)}${ks(kids)}</div>`;
+  },
+  /* time chart: {max, ticks:[[x,l]], rows:[{l,s,seg:[[s,e,t,c,lane]],m:[[x,l,c,dot]]}]} */
+  gantt(o){
+    const P=x=>r1(x/o.max*100)+"%";
+    const lines=(o.ticks||[]).map(([x])=>`<u style="left:${P(x)}"></u>`).join("");
+    const head=`<div class="gr gh"><span></span><div class="gt">${(o.ticks||[]).map(([x,l])=>`<i style="left:${P(x)}">${l}</i>`).join("")}</div></div>`;
+    const row=r=>{const two=(r.seg||[]).some(s=>s[4]);
+      return `<div class="gr${r.hi?" hi":""}"><span class="gl">${r.l}${r.s?`<small>${r.s}</small>`:""}</span><div class="gt${two?" two":""}">${lines}${(r.seg||[]).map(([s,e,t,c,lane])=>`<b class="gs${lane?" lo":""}"${cc(c)} style="left:${P(s)};width:${P(e-s)}" title="${(t||"").replace(/"/g,"")}">${t||""}</b>`).join("")}${(r.m||[]).map(([x,l,c,dot])=>`<i class="gm${dot?" dot":""}${x/o.max>.72?" rt":""}"${cc(c)} style="left:${P(x)}">${l?`<em>${l}</em>`:""}</i>`).join("")}</div></div>`};
+    return `<div class="dgt" style="--mw:${o.mw||560}px">${head}${o.rows.map(row).join("")}</div>`;
+  },
+  /* animal / subject groups: {cols, rows:[{l,s,n:[],r:[]}], legend} */
+  dots(o){
+    const dd=(n,cls)=>Array.from({length:n},()=>`<i${cls?` class="${cls}"`:""}></i>`).join("");
+    return `<div class="ddw"><table class="ddt"><thead><tr><th></th>${o.cols.map(c=>`<th>${c}</th>`).join("")}</tr></thead><tbody>${o.rows.map(r=>`<tr${cc(r.c)}><th>${r.l}${r.s?`<small>${r.s}</small>`:""}</th>${r.n.map((n,i)=>`<td><span class="dts">${dd(n)}${r.r&&r.r[i]?dd(r.r[i],"o"):""}</span><small>${n}${r.r&&r.r[i]?" + "+r.r[i]:""}</small></td>`).join("")}</tr>`).join("")}</tbody></table>${o.legend?`<p class="dlg"><span><i></i>${o.legend[0]}</span>${o.legend[1]?`<span><i class="o"></i>${o.legend[1]}</span>`:""}</p>`:""}</div>`;
+  },
+  /* escalation staircase: [{h,t,s,c,g}] g = gate label after the step */
+  stair(steps,o={}){return `<div class="ds" style="--mw:${o.mw||steps.length*72}px">${steps.map(s=>`<div class="sc"><div class="sw"><div class="sb"${cc(s.c)} style="height:${Math.round(s.h*100)}%"><b>${s.t}</b></div></div><small>${s.s||""}</small></div>${s.g?`<div class="sg"><span>${s.g}</span></div>`:""}`).join("")}</div>`},
+  /* funnel / tiered approach */
+  tiers(list){return `<div class="dti">${list.map((t,i)=>(i?`<span class="tda">↓</span>`:"")+`<div class="tb"${cc(t.c)} style="width:${t.w}%"><b>${t.t}</b>${t.s?`<small>${t.s}</small>`:""}</div>`).join("")}</div>`},
+  /* horizontal bars with optional threshold lines: {max, rows:[{l,v,t,c}], lines:[{v,l,c}]} */
+  bars(o){
+    const P=v=>r1(Math.min(v,o.max)/o.max*100)+"%";
+    const ls=(o.lines||[]).map(L=>`<u${cc(L.c)} style="left:${P(L.v)}"></u>`).join("");
+    const head=o.lines?`<div class="bro bh"><span></span><div class="btk">${o.lines.map(L=>`<i${cc(L.c)} style="left:${P(L.v)}">${L.l}</i>`).join("")}</div></div>`:"";
+    return `<div class="dbr" style="--mw:${o.mw||420}px">${head}${o.rows.map(r=>`<div class="bro"><span class="bl">${r.l}</span><div class="btk">${ls}<b${cc(r.c)} style="width:${P(r.v)}"></b><em style="left:${P(r.v)}">${r.t}</em></div></div>`).join("")}</div>`;
+  },
+  /* matrix: cells "Y" ● / "P" ◐ / "N" – / "W" warn ● / other text */
+  matrix(o){
+    const cell=v=>v==="Y"?`<td class="mY">●</td>`:v==="P"?`<td class="mP">◐</td>`:v==="N"?`<td class="mN">–</td>`:v==="W"?`<td class="mW">●</td>`:`<td>${v}</td>`;
+    return `<div class="dmw"><table class="dmx"><thead><tr><th></th>${o.cols.map(c=>`<th>${c}</th>`).join("")}</tr></thead><tbody>${o.rows.map(r=>`<tr><th>${r.l}${r.s?`<small>${r.s}</small>`:""}</th>${r.v.map(cell).join("")}</tr>`).join("")}</tbody></table>${o.key?`<p class="dlg">${o.key}</p>`:""}</div>`;
+  },
+  /* SVG chart */
+  plot(o){
+    const W=o.w||480,H=o.h||250,L=o.l||52,R=o.r||20,T=16,B=40,[x0,x1]=o.x,[y0,y1]=o.y;
+    const sx=v=>r1(L+(v-x0)/(x1-x0)*(W-L-R)), sy=v=>r1(H-B-(v-y0)/(y1-y0)*(H-T-B));
+    let s=`<svg class="dplot" viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.al||""}">`;
+    (o.hb||[]).forEach(b=>s+=`<g${cc(b.c)}><rect class="bd" x="${L}" width="${W-L-R}" y="${sy(b.y1)}" height="${r1(sy(b.y0)-sy(b.y1))}"/>${b.l?`<text class="bdl" x="${W-R-4}" y="${sy(b.y1)+13}" text-anchor="end">${b.l}</text>`:""}</g>`);
+    (o.vb||[]).forEach(b=>s+=`<g${cc(b.c)}><rect class="bd" y="${T}" height="${H-T-B}" x="${sx(b.x0)}" width="${r1(sx(b.x1)-sx(b.x0))}"/>${b.l?`<text class="bdl" x="${r1((sx(b.x0)+sx(b.x1))/2)}" y="${T+13}" text-anchor="middle">${b.l}</text>`:""}</g>`);
+    (o.yt||[]).forEach(([v,l])=>s+=`<line class="gl" x1="${L}" x2="${W-R}" y1="${sy(v)}" y2="${sy(v)}"/><text class="tk" x="${L-7}" y="${sy(v)+4}" text-anchor="end">${l}</text>`);
+    (o.xt||[]).forEach(([v,l])=>s+=`<text class="tk" x="${sx(v)}" y="${H-B+16}" text-anchor="middle">${l}</text>`);
+    s+=`<line class="ax" x1="${L}" x2="${W-R}" y1="${H-B}" y2="${H-B}"/><line class="ax" x1="${L}" x2="${L}" y1="${T}" y2="${H-B}"/>`;
+    if(o.xl) s+=`<text class="axl" x="${r1((L+W-R)/2)}" y="${H-5}" text-anchor="middle">${o.xl}</text>`;
+    if(o.yl) s+=`<text class="axl" transform="translate(13 ${r1((T+H-B)/2)}) rotate(-90)" text-anchor="middle">${o.yl}</text>`;
+    (o.series||[]).forEach(se=>{
+      let pts=se.pts;
+      if(!pts){const a=se.d?se.d[0]:x0,b=se.d?se.d[1]:x1;pts=[];for(let i=0;i<=90;i++){const x=a+(b-a)*i/90;pts.push([x,se.f(x)])}}
+      const d=pts.map((p,i)=>(i?"L":"M")+sx(p[0])+" "+sy(Math.max(y0,Math.min(y1,p[1])))).join(" ");
+      s+=`<g${cc(se.c)}>`;
+      if(se.area) s+=`<path class="ar" d="${d} L${sx(pts[pts.length-1][0])} ${sy(y0)} L${sx(pts[0][0])} ${sy(y0)} Z"/>`;
+      if(!se.dotsOnly) s+=`<path class="ln${se.dash?" dash":""}" d="${d}"/>`;
+      if(se.dots) se.dots.forEach(p=>s+=`<circle class="pt" cx="${sx(p[0])}" cy="${sy(p[1])}" r="3.2"/>`);
+      if(se.l){const lp=se.lp||pts[pts.length-1];s+=`<text class="sl" x="${sx(lp[0])+(se.ldx||4)}" y="${sy(lp[1])+(se.ldy||-6)}" text-anchor="${se.la||"end"}">${se.l}</text>`}
+      s+=`</g>`;
+    });
+    (o.hl||[]).forEach(h=>s+=`<g${cc(h.c||"w")}><line class="rl" x1="${L}" x2="${W-R}" y1="${sy(h.y)}" y2="${sy(h.y)}"/><text class="rll" x="${h.la==="start"?L+6:W-R-4}" y="${sy(h.y)-5}" text-anchor="${h.la||"end"}">${h.l}</text></g>`);
+    (o.vl||[]).forEach(v=>s+=`<g${cc(v.c||"m")}><line class="rl" y1="${T}" y2="${H-B}" x1="${sx(v.x)}" x2="${sx(v.x)}"/><text class="rll" x="${sx(v.x)+(v.la==="end"?-5:5)}" y="${v.y!=null?sy(v.y):T+12}" text-anchor="${v.la||"start"}">${v.l}</text></g>`);
+    (o.marks||[]).forEach(m=>s+=`<g${cc(m.c)}><circle class="mk" cx="${sx(m.x)}" cy="${sy(m.y)}" r="4.5"/><text class="mkl" x="${sx(m.x)+(m.dx||8)}" y="${sy(m.y)+(m.dy||-8)}" text-anchor="${m.a||"start"}">${m.l}</text></g>`);
+    return s+`</svg>`;
+  },
+  note(t,c){return `<p class="dnote"${cc(c)}>${t}</p>`},
+  part(h,body){return `<div class="dp">${h?`<h4>${h}</h4>`:""}${body}</div>`}
+};
+
+/* ---------- study diagrams: one per study ---------- */
+const sig=(ec,top=100,h=1)=>x=>top/(1+Math.pow(10,h*(ec-x)));
+const DIAG={
+"pd-primary":()=>({t:"從分子到動物：一層一層證明藥有效",cap:"每往右一層，證據越接近人體。最後要把「有效濃度」換算成人體劑量的依據。",p:[
+  D.part("證據鏈",D.flow([{t:"靶點結合",s:"Kd／Ki（SPR、放射配體）"},{a:"有結合",t:"細胞功能",s:"EC50／IC50"},{a:"有作用",t:"動物疾病模型",s:"有效劑量與暴露量"},{a:"量夠",t:"PK/PD 關聯",s:"有效濃度 → 預估人體劑量",c:"c"}])),
+  D.part("濃度反應曲線（示意）：曲線越靠左越強效",D.plot({x:[-2,3.2],y:[0,105],xl:"濃度（nM，對數刻度）",yl:"藥效（% 最大反應）",
+    xt:[[-2,"0.01"],[-1,"0.1"],[0,"1"],[1,"10"],[2,"100"],[3,"1000"]],yt:[[0,"0"],[50,"50"],[100,"100"]],
+    series:[{f:sig(0),l:"候選藥物",lp:[-0.9,12],la:"end",ldx:-4,ldy:0},{f:sig(1.4),c:"m",dash:1,l:"既有藥物",lp:[2.3,88],la:"start",ldx:6,ldy:12}],
+    hl:[{y:20,l:"EC20：高風險藥物推算起始劑量（MABEL）會用到",c:"c",la:"start"}],
+    marks:[{x:0,y:50,l:"EC50 = 1 nM",dx:10,dy:4}]}))
+]}),
+
+"pd-secondary":()=>({t:"脫靶篩選：從上百個標的縮小到真正要擔心的",cap:"先用高濃度廣撒網，命中的再做濃度反應，最後和人體濃度比較。倍數越小越要追蹤。",two:1,p:[
+  D.part("篩選漏斗",D.tiers([{t:"廣泛篩選面板",s:"數十到上百個受體、離子通道、酵素、轉運蛋白（單一高濃度）",w:100},{t:"命中",s:"抑制或結合明顯的標的",w:78},{t:"濃度反應試驗",s:"求 IC50／Ki",w:58},{t:"安全倍數",s:"IC50 ÷ 人體游離 Cmax",w:42,c:"w"}])),
+  D.part("安全倍數示意（越長越安全）",D.bars({max:300,rows:[{l:"標的 A（離子通道）",v:4,t:"4 倍：要追蹤",c:"x"},{l:"標的 B（受體）",v:40,t:"40 倍",c:"w"},{l:"標的 C（酵素）",v:300,t:"> 300 倍",c:"ok"}]})+D.note("命中標的的生理作用決定要不要加做專門試驗或臨床監測。"))
+]}),
+
+"adme-invitro":()=>({t:"藥物進到身體後的四件事，以及動物能不能代表人",cap:"上排是 ADME 各自用什麼體外試驗；下排是跨物種代謝物比較，人體特有的代謝物要另外評估（MIST）。",p:[
+  D.part("ADME 對應的體外試驗",D.flow([{t:"吸收 A",s:"Caco-2／PAMPA 滲透性、溶解度"},{t:"分佈 D",s:"血漿蛋白結合、血球分配"},{t:"代謝 M",s:"肝微粒體／肝細胞穩定性、CYP 表型鑑定"},{t:"排除 E",s:"轉運蛋白受質（P-gp、BCRP、OATP）"}])),
+  D.part("跨物種代謝物比較（示意）",D.matrix({cols:["人","大鼠","狗","猴"],rows:[{l:"代謝物 M1",v:["Y","Y","Y","Y"]},{l:"代謝物 M2",v:["Y","Y","N","Y"]},{l:"代謝物 M3",s:"只在人體出現",v:["W","N","N","N"]}],key:"● 有生成　– 沒有　<b style='color:var(--warn)'>●</b> 人體特有：若占總暴露 >10% 要做安全性評估（MIST）"}))
+]}),
+
+"pk-single":()=>({t:"一條血中濃度曲線讀出所有 PK 參數",cap:"靜脈給藥直接進血液，口服要先吸收。兩者曲線下面積（AUC）的比值就是生體可用率 F。",p:[
+  D.plot({x:[0,24],y:[0,105],xl:"給藥後時間（小時）",yl:"血中濃度",xt:[[0,"0"],[4,"4"],[8,"8"],[12,"12"],[16,"16"],[20,"20"],[24,"24"]],yt:[[0,"0"],[50,"50"],[100,"100"]],
+    series:[{f:t=>100*Math.exp(-0.2*t),c:"m",dash:1,l:"靜脈注射",lp:[3,55],la:"start",ldx:8,ldy:-4},{f:t=>80*(Math.exp(-0.2*t)-Math.exp(-1.2*t)),area:1,l:"口服（陰影 = AUC）",lp:[9,11],la:"start",ldx:6,ldy:-14}],
+    vl:[{x:1.79,l:"Tmax",c:"m"}],
+    marks:[{x:1.79,y:46.6,l:"Cmax",dx:9,dy:-6}]})+
+  D.flow([{t:"Cmax、Tmax",s:"最高濃度與到達時間"},{t:"AUC",s:"總暴露量"},{t:"t½、CL、Vd",s:"半衰期、清除率、分佈體積"},{a:"AUC口服 ÷ AUC靜脈",t:"F 生體可用率",c:"c"}])
+]}),
+
+"bioanalysis":()=>({t:"分析方法要先證明「量得準」，才能用在試驗樣品",cap:"確效時用低、中、高三個品管濃度（QC）檢查準確度與精密度；樣品分析時抽樣重測（ISR）確認可重現。",p:[
+  D.part("定量範圍與品管濃度（對數刻度）",D.gantt({max:100,mw:520,ticks:[[0,"LLOQ"],[100,"ULOQ"]],rows:[
+    {l:"校正曲線",s:"6–8 個濃度點",seg:[[0,100,"可定量範圍"]],m:[[12,"LQC ≤3×LLOQ",0,1],[50,"MQC",0,1],[88,"HQC ≥75% ULOQ",0,1]]}]})),
+  D.part("允收標準（ICH M10）",D.matrix({cols:["一般濃度","LLOQ"],rows:[{l:"準確度",s:"偏差",v:["±15%","±20%"]},{l:"精密度",s:"CV",v:["≤15%","≤20%"]},{l:"ISR 重測",s:"≥ 2/3 樣品差異在範圍內",v:["小分子 ±20%","大分子 ±30%"]}]})),
+  D.part("流程",D.flow([{t:"方法開發"},{t:"完整確效",s:"選擇性、基質效應、安定性、稀釋"},{t:"試驗樣品分析",s:"每批附校正與 QC"},{t:"ISR 抽樣重測",c:"c"}]))
+]}),
+
+"ddi-invitro":()=>({t:"體外結果決定要不要做臨床交互作用試驗",cap:"依 ICH M12，先用體外數據算出風險值；低於判斷值就不用做臨床 DDI，超過再用模型或臨床試驗確認。",p:[
+  D.branch({t:"體外試驗",s:"CYP 抑制／誘導、轉運蛋白抑制、是否為受質"},[
+    {q:"低於 M12 判斷值",t:"不需臨床 DDI",c:"ok"},
+    {q:"超過判斷值",t:"機制模型／PBPK 預測",kids:[{q:"預測無影響",t:"標示中說明",c:"ok"},{q:"預測有影響",t:"臨床 DDI 試驗",c:"c"}]}])+
+  D.note("要看兩個方向：這個藥會不會被別的藥影響（受害者），會不會影響別的藥（加害者）。")
+]}),
+
+"human-adme":()=>({t:"放射性標記追蹤：藥最後去了哪裡",cap:"給一次含 ¹⁴C 的藥，收集尿和糞，直到總回收超過九成，再分析血中有哪些代謝物。",p:[
+  D.part("流程",D.flow([{t:"[¹⁴C] 標記藥",s:"先用大鼠 QWBA 估輻射劑量"},{t:"單劑給 6–8 位健康男性"},{t:"收集血、尿、糞",s:"直到回收 >90%"},{t:"質量平衡 + 代謝物圖譜",c:"c",s:"找出人體主要代謝物"}])),
+  D.part("累積回收率（示意）",D.plot({x:[0,10],y:[0,105],xl:"給藥後天數",yl:"累積回收（% 劑量）",xt:[[0,"0"],[2,"2"],[4,"4"],[6,"6"],[8,"8"],[10,"10"]],yt:[[0,"0"],[50,"50"],[90,"90"],[100,"100"]],
+    series:[{f:x=>35*(1-Math.exp(-1.1*x))+58*(1-Math.exp(-0.5*x)),l:"總回收",lp:[9.6,92],ldy:-8},{f:x=>58*(1-Math.exp(-0.5*x)),c:"n",dash:1,l:"糞便",lp:[9.6,57],ldy:-6},{f:x=>35*(1-Math.exp(-1.1*x)),c:"c",dash:1,l:"尿液",lp:[9.6,35],ldy:-6}],
+    hl:[{y:90,l:"回收 >90% 可停止收集",la:"start",c:"ok"}]}))
+]}),
+
+"safety-core":()=>({t:"三個維生系統各做一項檢查",cap:"ICH S7A 核心組合：中樞神經、心血管、呼吸。看的是藥理劑量下這些系統的功能有沒有被影響。",p:[
+  D.branch({t:"安全藥理核心組合",s:"ICH S7A · 通常 GLP"},[
+    {t:"中樞神經",s:"大鼠 Irwin／FOB：行為、協調、體溫、反射"},
+    {t:"心血管",s:"遙測狗或猴：血壓、心率、ECG（QT）",c:"c"},
+    {t:"呼吸",s:"大鼠全身體積描記：呼吸速率、潮氣量"}])+
+  D.note("生物製劑常把這些觀察併入重複劑量毒理試驗，不另外做。")
+]}),
+
+"herg-qt":()=>({t:"QT 風險：從離子通道到臨床策略",cap:"hERG 通道被抑制會延長心臟 QT 間期，可能引起致命心律不整。體外、體內結果合起來決定臨床要怎麼評估。",p:[
+  D.part("評估流程",D.flow([{t:"hERG 膜片箝制",s:"求 IC50"},{a:"IC50 ÷ 游離 Cmax",t:"安全倍數"},{t:"體內遙測 ECG",s:"狗或猴的 QTc"},{t:"整合風險評估",s:"ICH S7B"},{t:"臨床 QT 策略",c:"c",s:"ICH E14"}])),
+  D.part("結果如何影響臨床",D.branch({t:"體外 + 體內結果"},[{q:"雙重陰性",t:"可支持以 Phase 1 濃度-QT 分析取代 TQT",s:"E14/S7B Q&A（2022）",c:"ok"},{q:"任一有訊號",t:"臨床加強 ECG 監測，可能需專門 TQT 試驗",c:"w"}]))
+]}),
+
+"drf":()=>({t:"劑量往上加，找出動物能承受的上限",cap:"小規模、非 GLP。逐步提高劑量直到出現毒性，用來決定 GLP 正式試驗的高、中、低劑量。",p:[
+  D.part("劑量遞增（示意）",D.stair([{h:.18,t:"10",s:"無異常",c:"ok"},{h:.32,t:"30",s:"無異常",c:"ok"},{h:.5,t:"100",s:"輕微變化",c:"ok"},{h:.7,t:"300",s:"明顯毒性 → MTD",c:"w"},{h:.95,t:"1000",s:"無法耐受",c:"x"}])+D.note("數字為 mg/kg/天示意。")),
+  D.part("決定 GLP 試驗的三個劑量",D.flow([{t:"高劑量",s:"接近 MTD 或上限劑量",c:"w"},{t:"中劑量",s:"幾何間距"},{t:"低劑量",s:"預期接近 NOAEL 或藥效劑量",c:"ok"}]))
+]}),
+
+"glp-repeat":()=>({t:"GLP 毒理試驗長什麼樣子",cap:"兩個物種、四個劑量組，每組有公有母。高劑量和對照組多留一批動物觀察停藥後能否恢復。",p:[
+  D.part("動物分組（每性別）",D.dots({cols:["溶劑對照","低劑量","中劑量","高劑量"],rows:[{l:"大鼠",s:"主試驗 + 恢復組",n:[10,10,10,10],r:[5,0,0,5]},{l:"大鼠 TK 衛星組",s:"只抽血測濃度",n:[3,6,6,6],c:"n"},{l:"狗或猴",s:"主試驗 + 恢復組",n:[3,3,3,3],r:[2,0,0,2]}],legend:["主試驗組","恢復組"]})),
+  D.part("時間軸（以 4 週給藥為例）",D.gantt({max:9,ticks:[[0,"−1 週"],[1,"第 1 天"],[5,"第 4 週末"],[9,"恢復期末"]],rows:[
+    {l:"給藥與觀察",seg:[[0,1,"適應",'m'],[1,5,"每天給藥、臨床觀察"],[5,9,"停藥恢復",'ok']]},
+    {l:"TK 採血",m:[[1.15,"第 1 天",'n'],[4.6,"最後一週",'n']]},
+    {l:"解剖",m:[[5,"主試驗組",'w'],[9,"恢復組",'ok']]}]})),
+  D.part("產出",D.flow([{t:"NOAEL"},{t:"標的器官"},{t:"可逆性"},{t:"NOAEL 時的暴露量",s:"AUC、Cmax"},{a:"換算",t:"人體起始劑量",c:"c"}]))
+]}),
+
+"repeat-extended":()=>({t:"毒理做多久，人就能給藥多久",cap:"ICH M3(R2)：臨床給藥要延長，毒理試驗期間就要先延長。灰色是其他期間，彩色是本項試驗。",p:[
+  D.gantt({max:10,ticks:[[0,"0"],[1,"1 月"],[3,"3 月"],[6,"6 月"],[9,"9 月"]],rows:[
+    {l:"2 週毒理",seg:[[0,.5,"",'m'],[0,.5,"",'c',1]]},
+    {l:"1 個月毒理",seg:[[0,1,"毒理",'m'],[0,1,"臨床",'c',1]]},
+    {l:"3 個月毒理",s:"本項試驗",hi:1,seg:[[0,3,"毒理 13 週"],[0,3,"支持臨床 ≤3 個月",'c',1]]},
+    {l:"6／9 個月毒理",s:"慢性毒性",seg:[[0,9,"囓齒 6 月／非囓齒 9 月",'m'],[0,10,"支持臨床 >6 個月 →",'c',1]]}]})+
+  D.note("上條：毒理試驗期間；下條：可支持的臨床給藥期間。完成後以 information amendment（§312.31）遞交，再延長臨床給藥。")
+]}),
+
+"chronic":()=>({t:"長期給藥：囓齒類 6 個月、非囓齒類 9 個月",cap:"支持超過 6 個月的臨床給藥和慢性病用藥上市。時程長、費用高，太晚開始會卡住 Phase 3。",p:[
+  D.gantt({max:11,ticks:[[0,"0"],[3,"3 月"],[6,"6 月"],[9,"9 月"]],rows:[
+    {l:"大鼠",s:"6 個月",seg:[[0,6,"每天給藥"],[6,7.2,"恢復",'ok']],m:[[3,"中期檢查",'m'],[6,"解剖",'w']]},
+    {l:"狗或猴",s:"9 個月",seg:[[0,9,"每天給藥"],[9,10.2,"恢復",'ok']],m:[[3,"中期",'m'],[6,"中期",'m'],[9,"解剖",'w']]}]})+
+  D.flow([{t:"13 週試驗結果",s:"決定劑量"},{t:"慢性毒性試驗"},{t:"長期毒性、增生性變化"},{t:"支持長期臨床與上市",c:"c"}])
+]}),
+
+"local-tol":()=>({t:"看給藥途徑決定要檢查什麼",cap:"多數情況直接併入重複劑量毒理試驗，用臨床配方給藥，再仔細檢查給藥部位。",p:[
+  D.branch({t:"臨床給藥途徑？"},[
+    {q:"靜脈",t:"注射部位、血管周圍",s:"評估誤打到血管外或動脈"},
+    {q:"皮下／肌肉",t:"注射部位",s:"大體觀察 + 組織病理分級"},
+    {q:"外用",t:"皮膚刺激與致敏",s:"如 LLNA"},
+    {q:"眼用",t:"眼刺激"}])
+]}),
+
+"genotox-invitro":()=>({t:"基因毒性：會不會傷害 DNA",cap:"ICH S2(R1) 有兩種標準組合可選；不同臨床階段需要的項目不同（ICH M3(R2)）。",p:[
+  D.part("隨臨床進度要完成的項目",D.flow([{t:"Phase 1 單劑",s:"Ames 基因突變試驗即可"},{t:"Phase 1 多劑",s:"再加染色體損傷試驗"},{t:"Phase 2 前",s:"完成整套標準組合",c:"c"}])),
+  D.part("兩種標準組合",D.branch({t:"ICH S2(R1) 標準組合"},[
+    {q:"選項一",t:"Ames + 體外哺乳類細胞試驗",s:"染色體畸變／微核／小鼠淋巴瘤",kids:[{t:"+ 體內微核試驗"}]},
+    {q:"選項二",t:"Ames + 體內兩個終點",s:"如骨髓微核 + 肝臟 Comet"}])),
+  D.part("結果判讀",D.branch({t:"體外結果"},[{q:"全部陰性",t:"支持進入人體",c:"ok"},{q:"有陽性",t:"體內追蹤試驗、證據權重評估",c:"w"}]))
+]}),
+
+"genotox-invivo":()=>({t:"體內確認：在活體動物看 DNA 損傷",cap:"常併入大鼠重複劑量試驗。關鍵是證明藥物真的到達受檢組織，否則陰性結果不可信。",p:[
+  D.part("流程",D.flow([{t:"大鼠給藥",s:"常併入重複劑量試驗"},{t:"採樣",s:"骨髓或周邊血、肝臟"},{t:"微核計數 + Comet",s:"染色體損傷與 DNA 斷裂"},{t:"證明有暴露",s:"血中濃度或骨髓毒性",c:"w"},{t:"結論",c:"c"}])),
+  D.part("用在哪裡",D.branch({t:"體內試驗結果"},[{q:"陰性 + 暴露足夠",t:"可排除體外陽性的疑慮",c:"ok"},{q:"陽性",t:"視為人體基因毒性風險",s:"影響開發與受試者條件",c:"x"}]))
+]}),
+
+"efd":()=>({t:"懷孕期間給藥，看胎兒有沒有畸形",cap:"在器官形成期給藥（著床到硬顎閉合），接近足月時剖腹檢查每一隻胎兒。用大鼠和兔子兩個物種。",p:[
+  D.part("懷孕天數（GD）",D.gantt({max:30,ticks:[[0,"GD 0"],[6,"6"],[12,"12"],[18,"18"],[24,"24"],[30,"30"]],rows:[
+    {l:"大鼠",seg:[[6,17,"給藥 GD 6–17"]],m:[[0,"交配",'m'],[20.5,"剖腹",'w']]},
+    {l:"兔子",seg:[[7,19,"給藥 GD 7–19"]],m:[[0,"交配",'m'],[28.5,"剖腹",'w']]}]})),
+  D.part("剖腹後檢查",D.flow([{t:"母體",s:"體重、臨床症狀、黃體數"},{t:"子宮內容",s:"著床數、吸收胎、活胎、死胎"},{t:"胎兒",s:"體重、外觀、內臟、骨骼畸形",c:"c"}])+D.note("每組約 16–20 窩；高劑量應造成輕微母體毒性，才算充分評估。"))
+]}),
+
+"fertility":()=>({t:"交配前就給藥，看生育力和早期胚胎",cap:"雄鼠交配前至少 2 週、雌鼠交配前 2 週開始給藥，一路到著床，再檢查懷孕和精子。",p:[
+  D.gantt({max:32,ticks:[[0,"−2 週"],[14,"交配"],[21,"GD 7 著床"],[28,"GD 13–15"]],rows:[
+    {l:"雄鼠",seg:[[0,17,"給藥：交配前 ≥2 週 → 交配期"]],m:[[20,"解剖、精子分析",'w']]},
+    {l:"雌鼠",seg:[[0,21,"給藥：交配前 2 週 → 著床"]],m:[[14,"",'m'],[28,"剖腹",'w']]}]})+
+  D.flow([{t:"發情週期、交配",s:"交配率、受孕率"},{t:"精子",s:"數量、活動力、形態"},{t:"早期胚胎",s:"黃體、著床、著床前後損失",c:"c"}])
+]}),
+
+"ppnd":()=>({t:"從懷孕到哺乳，追蹤下一代長大",cap:"母鼠從著床給藥到斷奶，子代（F1）一路觀察成長、行為，到成年後的生殖能力。",p:[
+  D.gantt({max:100,mw:600,ticks:[[0,"GD 0"],[22,"出生"],[43,"斷奶"],[80,"F1 成年"]],rows:[
+    {l:"F0 母鼠",seg:[[6,43,"給藥：GD 6 → 產後 20 天"]],m:[[22,"分娩",'m']]},
+    {l:"F1 子代",seg:[[22,43,"哺乳：存活、體重",'c'],[43,80,"發育里程碑、行為、學習",'c'],[80,97,"交配、生殖",'c']]},
+    {l:"F2",m:[[97,"出生檢查",'c']]}]})+
+  D.note("每組約 16–20 窩。重點是看懷孕後期、分娩、哺乳期暴露對下一代的影響。")
+]}),
+
+"phototox":()=>({t:"光毒性：照到光才出現的毒性",cap:"依 ICH S10 一路判斷，多數藥在前兩關就可以停止。",p:[
+  D.branch({t:"在 290–700 nm 有吸收？",s:"MEC > 1000 L·mol⁻¹·cm⁻¹"},[
+    {q:"否",t:"不需評估",c:"ok"},
+    {q:"是",t:"會分布到皮膚或眼睛？",kids:[{q:"否／很少",t:"通常可以停止",c:"ok"},{q:"是",t:"體外 3T3 NRU 光毒性試驗",kids:[{q:"陰性",t:"不需再做",c:"ok"},{q:"陽性",t:"動物或臨床評估、標示防曬",c:"w"}]}]}])
+]}),
+
+"immunotox":()=>({t:"先看標準毒理，有訊號才加做免疫功能試驗",cap:"ICH S8：用證據權重判斷，不是每個藥都要做。",p:[
+  D.branch({t:"標準毒理試驗有免疫影響跡象？",s:"白血球變化、淋巴器官重量或病理、感染增加"},[
+    {q:"否，且藥理不影響免疫",t:"通常不需額外試驗",c:"ok"},
+    {q:"是，或藥理預期影響免疫",t:"證據權重評估",kids:[{t:"免疫功能試驗",s:"TDAR、NK 活性、免疫表型",c:"w"}]}])
+]}),
+
+"immunogenicity":()=>({t:"抗藥抗體（ADA）分層檢測",cap:"所有樣本先篩選，陽性的才往下確認、測力價、測是否中和，最後看對 PK、療效、安全的影響。",p:[
+  D.tiers([{t:"篩選試驗",s:"所有樣本",w:100},{t:"確認試驗",s:"篩選陽性者，加入藥物看訊號是否被抑制",w:82},{t:"力價",s:"確認陽性者的抗體量",w:64},{t:"中和抗體（NAb）",s:"是否阻斷藥效",w:48,c:"w"},{t:"臨床關聯",s:"PK 下降？療效變差？過敏？",w:40,c:"c"}])+
+  D.note("採樣時間：給藥前基線、給藥期間數個時間點、停藥後追蹤期。")
+]}),
+
+"tcr":()=>({t:"組織交叉反應：抗體會不會黏到不該黏的地方",cap:"把標記過的抗體染在人體組織切片上，找出非預期結合，也拿來和動物組織比較，幫忙選毒理物種。",p:[
+  D.part("流程",D.flow([{t:"人體組織 32–38 種",s:"每種 3 位捐贈者"},{t:"標記抗體 IHC",s:"兩個濃度（約 1× 與 10×）"},{t:"病理判讀",s:"預期結合 vs 非預期結合"},{t:"與動物組織比較",s:"支持毒理物種選擇"},{t:"臨床監測重點",c:"c"}])),
+  D.part("判讀結果示意",D.matrix({cols:["人","猴"],rows:[{l:"表現標靶的組織",v:["Y","Y"]},{l:"腎小管",s:"非預期結合",v:["W","Y"]},{l:"心肌",v:["N","N"]},{l:"腦",v:["N","N"]}],key:"● 有染色　– 無　<b style='color:var(--warn)'>●</b> 非預期結合：要評估是否需要臨床監測"}))
+]}),
+
+"carcinogenicity":()=>({t:"終身給藥，看會不會致癌",cap:"大鼠 2 年加上小鼠（26 週基因轉殖或 2 年）。2022 年起可用證據權重評估是否免做大鼠 2 年試驗。",p:[
+  D.part("時程（月）",D.gantt({max:30,ticks:[[0,"0"],[3,"3"],[9,"9"],[15,"15"],[21,"21"],[27,"27"]],rows:[
+    {l:"劑量探索",s:"13 週",seg:[[0,3,"選劑量",'m']]},
+    {l:"大鼠",s:"每性別每組 50–60 隻",seg:[[3,27,"每天給藥 2 年"]],m:[[27,"組織病理",'w']]},
+    {l:"rasH2 小鼠",s:"每性別每組約 25 隻",seg:[[3,9.5,"26 週"]],m:[[9.5,"",'w']]}]})),
+  D.part("要不要做大鼠 2 年？ICH S1B(R1)",D.branch({t:"證據權重評估",s:"藥理、基因毒性、荷爾蒙、慢性毒理病理、暴露"},[
+    {q:"可能對人致癌",t:"直接標示，不需 2 年試驗",c:"w"},{q:"不太可能致癌",t:"可申請免做",c:"ok"},{q:"無法判斷",t:"執行 2 年大鼠試驗"}]))
+]}),
+
+"juvenile":()=>({t:"兒童還在發育：成人資料不一定夠",cap:"只有在現有資料無法回答兒科安全問題時才做（ICH S11）。從對應最年幼兒科族群的日齡開始給藥。",p:[
+  D.part("要不要做",D.branch({t:"成人臨床 + 非臨床資料能回答兒科安全嗎？"},[
+    {q:"能",t:"不需幼齡動物試驗",c:"ok"},
+    {q:"不能",s:"標的器官仍在發育、藥理影響生長",t:"幼齡大鼠試驗"}])),
+  D.part("幼齡大鼠時間軸（出生後天數 PND）",D.gantt({max:70,ticks:[[0,"出生"],[7,"PND 7"],[21,"21"],[42,"42"],[63,"63"]],rows:[
+    {l:"給藥",seg:[[7,63,"起始日齡對應最年幼兒科族群"]],m:[[21,"斷奶",'m'],[42,"性成熟前後",'m']]},
+    {l:"觀察",seg:[[7,70,"體重、長骨長度、發育里程碑、行為、生殖、TK",'c']]}]}))
+]}),
+
+"abuse":()=>({t:"會不會被濫用？從受體到列管",cap:"有中樞神經活性的藥要評估濫用潛力，結果送 DEA 判斷是否列為管制藥品。",p:[
+  D.flow([{t:"有 CNS 活性？",s:"藥理、腦部分布"},{t:"受體結合篩選",s:"與濫用相關的受體"},{t:"動物行為試驗",s:"自我給藥、藥物辨別、戒斷"},{t:"人體濫用潛力研究",s:"HAP，有經驗的使用者"},{t:"列管評估",s:"《管制物質法》八因子分析",c:"w"}])
+]}),
+
+"tox-batch":()=>({t:"毒理批要「夠髒」，才能涵蓋臨床批",cap:"毒理試驗用的那批藥若雜質較多，就等於已經在動物身上測過這些雜質。臨床批的雜質不能超過毒理批。",p:[
+  D.part("雜質含量比較（示意）",D.bars({max:.35,mw:440,rows:[
+    {l:"雜質 A · 毒理批",v:.30,t:"0.30%",c:"m"},{l:"雜質 A · 臨床批",v:.12,t:"0.12%  ✓ 已涵蓋",c:"ok"},
+    {l:"雜質 B · 毒理批",v:.05,t:"0.05%",c:"m"},{l:"雜質 B · 臨床批",v:.14,t:"0.14%  ✗ 超出",c:"x"}]})+D.note("像雜質 B 這樣臨床批高於毒理批，就要另外做安全性確認（qualification）。")),
+  D.part("流程",D.flow([{t:"合成毒理批"},{t:"完整分析",s:"CoA、雜質圖譜"},{t:"GLP 毒理試驗"},{t:"臨床批雜質 ≤ 毒理批",c:"c"}]))
+]}),
+
+"gmp-batch":()=>({t:"臨床試驗用藥從工廠到病人",cap:"Phase 1 可依 2008 年 FDA 指引採階段適用的 GMP；越接近上市要求越完整。",p:[
+  D.flow([{t:"原料藥（DS）製造"},{t:"放行檢驗",s:"CoA"},{t:"製劑（DP）製造"},{t:"放行 + 標示",s:"§312.6 研究用警語"},{t:"包裝運送",s:"溫度監控"},{t:"試驗中心",c:"c",s:"藥師管理、發藥紀錄"}])+
+  D.gantt({max:4,ticks:[[0,"Phase 1"],[1.33,"Phase 2"],[2.67,"Phase 3"],[4,"上市"]],rows:[{l:"GMP 要求程度",seg:[[0,1.33,"階段適用",'m'],[1.33,2.67,"逐步加嚴"],[2.67,4,"完整 Part 211",'c']]}]})
+]}),
+
+"impurity-bridge":()=>({t:"雜質多少要處理？看門檻",cap:"ICH Q3A（每日劑量 ≤2 g）：超過報告門檻要列出，超過鑑定門檻要知道結構，超過安全確認門檻要有安全性數據。",p:[
+  D.part("一般雜質門檻",D.bars({max:.25,mw:460,lines:[{v:.05,l:"報告 0.05%",c:"m"},{v:.10,l:"鑑定 0.10%",c:"w"},{v:.15,l:"確認 0.15%",c:"x"}],rows:[
+    {l:"雜質 X",v:.04,t:"只需管控",c:"ok"},{l:"雜質 Y",v:.12,t:"要鑑定結構",c:"w"},{l:"雜質 Z",v:.20,t:"要安全性確認",c:"x"}]})+D.note("門檻也有以每日攝入量計的版本（1 mg/天），取較低者。")),
+  D.part("致突變性雜質（ICH M7）",D.flow([{t:"兩套 (Q)SAR 模型預測"},{t:"有警訊 → Ames 試驗"},{t:"陽性 → 控制在 TTC",s:"終身 1.5 µg/天",c:"x"}]))
+]}),
+
+"stability":()=>({t:"放多久還合格？",cap:"在不同溫濕度下定期抽樣檢驗，用長期數據推估架儲期。加速條件可以提早看到趨勢。",p:[
+  D.part("試驗條件與抽樣時間（月）",D.gantt({max:37,mw:580,ticks:[[0,"0"],[6,"6"],[12,"12"],[18,"18"],[24,"24"],[36,"36"]],rows:[
+    {l:"長期",s:"25°C／60% RH",seg:[[0,36,"",'n']],m:[0,1,3,6,9,12,18,24,36].map(x=>[x,"",'n',1])},
+    {l:"加速",s:"40°C／75% RH",seg:[[0,6,"",'w']],m:[0,1,3,6].map(x=>[x,"",'w',1])},
+    {l:"中間",s:"30°C／65%（加速失敗時）",seg:[[0,12,"",'m']],m:[0,3,6,9,12].map(x=>[x,"",'m',1])}]})),
+  D.part("含量趨勢 → 架儲期（示意）",D.plot({x:[0,36],y:[90,101],xl:"月",yl:"含量（% 標示量）",xt:[[0,"0"],[12,"12"],[24,"24"],[36,"36"]],yt:[[90,"90"],[95,"95"],[100,"100"]],
+    series:[{pts:[[0,100],[3,99.6],[6,99.2],[9,98.7],[12,98.3],[18,97.4],[24,96.4]],dotsOnly:1,dots:[[0,100],[3,99.6],[6,99.2],[9,98.7],[12,98.3],[18,97.4],[24,96.4]]},{f:x=>100-0.15*x,dash:1,l:"推估趨勢",lp:[30,95.5],ldy:-8}],
+    hl:[{y:95,l:"規格下限 95%",c:"x",la:"start"}],vl:[{x:33,l:"推估架儲期",c:"c",la:"end",y:99}]}))
+]}),
+
+"process-validation":()=>({t:"製程確效三階段",cap:"FDA 2011 年製程確效指引：先設計、再用商業規模連續批次證明、上市後持續監控。",p:[
+  D.flow([{t:"Stage 1 製程設計",s:"找出關鍵品質屬性與製程參數"},{t:"Stage 2 製程性能確認（PPQ）",s:"商業規模連續批次，常見 3 批",c:"w"},{t:"Stage 3 持續製程確認",s:"上市後統計監控",c:"c"}])+
+  D.gantt({max:4,ticks:[[0,"Phase 1"],[1.33,"Phase 2"],[2.67,"Phase 3"],[4,"NDA/BLA"]],rows:[{l:"製程狀態",seg:[[0,1.6,"製程常變動",'m'],[1.6,3.2,"鎖定商業製程"],[3.2,4,"PPQ",'w']]}]})
+]}),
+
+"fih-dose":()=>({t:"從動物 NOAEL 算出人體起始劑量",cap:"FDA 2005 年指引的五個步驟。下面用大鼠 NOAEL 50 mg/kg 舉例。",p:[
+  D.part("換算鏈（例）",D.flow([{t:"NOAEL",s:"大鼠 50 mg/kg"},{a:"÷ 6.2",t:"人體等效劑量 HED",s:"8.1 mg/kg"},{a:"選最敏感物種",t:"選定 HED",s:"假設大鼠最敏感"},{a:"÷ 10 安全係數",t:"MRSD",s:"0.81 mg/kg"},{a:"× 60 kg",t:"起始劑量",s:"約 48 mg",c:"c"}])),
+  D.part("體表面積換算係數（動物 mg/kg ÷ 係數 = 人 mg/kg）",D.bars({max:13,rows:[{l:"小鼠",v:12.3,t:"12.3"},{l:"大鼠",v:6.2,t:"6.2"},{l:"兔、猴",v:3.1,t:"3.1"},{l:"狗",v:1.8,t:"1.8"},{l:"迷你豬",v:1.4,t:"約 1.4"}]})),
+  D.part("選哪一種方法",D.branch({t:"藥物風險"},[{q:"一般藥物",t:"NOAEL 法（上面）",s:"再與藥理活性劑量比較"},{q:"高風險：促效劑、免疫活化",t:"MABEL 法",s:"受體佔有率、EC10–EC20、PK/PD 模型",c:"w"}]))
+]}),
+
+"sad-mad":()=>({t:"一組一組往上加劑量",cap:"每組先給 2 人觀察（sentinel），沒問題再給其他人；安全審查委員會看完數據才決定下一組。MAD 在 SAD 中段開始交錯進行。",p:[
+  D.part("SAD 單劑遞增（每組 8 人：6 藥物 + 2 安慰劑）",D.stair([{h:.14,t:"組 1",s:"Sentinel 1+1",g:"SRC"},{h:.26,t:"組 2",g:"SRC"},{h:.4,t:"組 3",g:"SRC"},{h:.56,t:"組 4",g:"SRC"},{h:.74,t:"組 5",g:"SRC"},{h:.94,t:"組 6",s:"達最高劑量或停止條件",c:"w"}])),
+  D.part("SAD 與 MAD 交錯（週）",D.gantt({max:18,ticks:[[0,"0"],[6,"6"],[12,"12"],[18,"18"]],rows:[
+    {l:"SAD",s:"5–8 組",seg:[[0,2,"1"],[2,4,"2"],[4,6,"3"],[6,8,"4"],[8,10,"5"],[10,12,"6"]]},
+    {l:"MAD",s:"3–4 組、每組 10–12 人",seg:[[6,9.5,"1",'c'],[9.5,13,"2",'c'],[13,16.5,"3",'c']],m:[[6,"SAD 前幾組數據支持",'m']]},
+    {l:"食物效應",s:"常併入同一 protocol",seg:[[8,11,"",'n']]}]}))
+]}),
+
+"food-effect":()=>({t:"吃飯會不會改變藥的吸收",cap:"同一批受試者空腹和吃高脂餐各吃一次藥（交叉設計），比較 AUC 和 Cmax。",p:[
+  D.part("設計",D.flow([{t:"隨機分兩組"},{t:"第 1 期",s:"A：空腹／B：高脂餐"},{t:"清除期"},{t:"第 2 期交換",s:"A：高脂餐／B：空腹"},{t:"比較 AUC、Cmax",s:"90% CI 在 80–125% 內 = 無食物效應",c:"c"}])+D.note("高脂餐：約 800–1000 大卡、約一半熱量來自脂肪。")),
+  D.part("血中濃度（示意）",D.plot({x:[0,16],y:[0,80],xl:"時間（小時）",yl:"血中濃度",xt:[[0,"0"],[4,"4"],[8,"8"],[12,"12"],[16,"16"]],yt:[[0,"0"],[40,"40"],[80,"80"]],
+    series:[{f:t=>90*(Math.exp(-0.25*t)-Math.exp(-1.5*t)),c:"m",dash:1,l:"空腹",lp:[1.3,62],la:"end",ldx:-6,ldy:0},{f:t=>t<0.6?0:130*(Math.exp(-0.25*(t-0.6))-Math.exp(-0.55*(t-0.6))),l:"高脂餐：吸收較慢、總量較高",lp:[5.5,45],la:"start",ldx:8,ldy:-8}]}))
+]}),
+
+"ddi-clinical":()=>({t:"併用其他藥後，血中濃度變多少",cap:"先單獨給受試藥，再和強效抑制劑一起給，比較 AUC。比值越大，交互作用越強。",p:[
+  D.part("設計（固定順序）",D.flow([{t:"第 1 期",s:"受試藥單獨"},{t:"抑制劑預先服用數天",s:"如 itraconazole（強效 CYP3A）"},{t:"第 2 期",s:"抑制劑 + 受試藥"},{t:"AUC 比值",c:"c"}])),
+  D.part("血中濃度（示意）",D.plot({x:[0,24],y:[0,100],xl:"時間（小時）",yl:"受試藥濃度",xt:[[0,"0"],[6,"6"],[12,"12"],[18,"18"],[24,"24"]],yt:[[0,"0"],[50,"50"],[100,"100"]],
+    series:[{f:t=>60*(Math.exp(-0.3*t)-Math.exp(-1.5*t)),c:"m",dash:1,l:"單獨給藥",lp:[4,18],la:"start",ldx:2,ldy:16},{f:t=>110*(Math.exp(-0.09*t)-Math.exp(-1.3*t)),area:1,l:"併用抑制劑：AUC 明顯上升",lp:[8,50],la:"start",ldx:6,ldy:-10}]})),
+  D.part("AUC 比值分級（抑制劑）",D.bars({max:7,lines:[{v:1.25,l:"1.25",c:"m"},{v:2,l:"2",c:"w"},{v:5,l:"5",c:"x"}],rows:[{l:"弱",v:1.6,t:"1.25–2 倍",c:"m"},{l:"中",v:3.5,t:"2–5 倍",c:"w"},{l:"強",v:6.5,t:"≥ 5 倍",c:"x"}]}))
+]}),
+
+"qt-clinical":()=>({t:"濃度越高，QT 延長多少？",cap:"把每位受試者的血中濃度和 QTc 變化畫在一起做回歸。在高臨床暴露下，90% 信賴區間上界若低於 10 毫秒，就沒有 QT 疑慮（ICH E14）。",p:[
+  D.plot({x:[0,100],y:[-10,20],xl:"血中濃度",yl:"ΔΔQTc（毫秒）",xt:[[0,"0"],[25,"25"],[50,"50"],[75,"75"],[100,"100"]],yt:[[-10,"−10"],[0,"0"],[10,"10"],[20,"20"]],
+    series:[{dotsOnly:1,pts:[[0,0]],dots:[[5,-3],[9,2],[14,-1],[18,3],[22,0],[27,4],[31,1],[36,-2],[40,5],[44,2],[49,6],[53,1],[58,4],[62,7],[66,3],[71,5],[75,8],[80,4],[85,6],[90,9],[95,5]],c:"m"},
+      {f:x=>0.06*x,l:"回歸線",lp:[100,6],ldy:12},{f:x=>2.2+0.06*x+0.0003*x*x,dash:1,c:"c",l:"90% 信賴上界",lp:[100,11.2],ldy:-6}],
+    hl:[{y:10,l:"10 毫秒門檻",c:"x",la:"start"}],vl:[{x:80,l:"高臨床暴露",c:"m",la:"end",y:18}]})+
+  D.branch({t:"高臨床暴露下的信賴上界"},[{q:"< 10 毫秒",t:"排除 QT 疑慮，可免做專門 TQT",c:"ok"},{q:"≥ 10 毫秒",t:"後續試驗加強 ECG 監測",c:"w"}])
+]}),
+
+"organ-impairment":()=>({t:"肝腎功能不好的病人要調整劑量嗎？",cap:"依功能分組給單劑，和健康受試者比較 PK。可先做縮減設計：只比重度與正常，有差異再補完整分組。",p:[
+  D.part("腎功能分組（eGFR，mL/min/1.73m²）",D.gantt({max:120,ticks:[[0,"0"],[15,"15"],[30,"30"],[60,"60"],[90,"90"],[120,"120"]],rows:[
+    {l:"分組",seg:[[0,15,"末期",'x'],[15,30,"重度",'w'],[30,60,"中度",'w'],[60,90,"輕度",'m'],[90,120,"正常",'ok']]}]})),
+  D.part("肝功能分組（Child-Pugh，每組約 6–8 人）",D.dots({cols:["正常","A 輕度","B 中度","C 重度"],rows:[{l:"受試者",n:[8,8,8,8]}]})),
+  D.part("縮減設計",D.branch({t:"先比較重度 vs 正常"},[{q:"PK 無明顯差異",t:"結束，不需調整劑量",c:"ok"},{q:"有差異",t:"補做完整分組，訂出劑量調整",c:"w"}]))
+]}),
+
+"poc":()=>({t:"概念驗證：在病人身上第一次看到療效",cap:"隨機分到安慰劑或不同劑量，事先訂好 Go／No-go 標準，結果決定要不要進 Phase 3 和用哪個劑量。",p:[
+  D.part("設計",D.branch({t:"隨機分配",s:"可依生物標記選病人"},[{t:"安慰劑",c:"m"},{t:"低劑量"},{t:"中劑量"},{t:"高劑量"}])+
+    D.flow([{t:"主要指標",s:"生物標記或臨床指標"},{t:"期中分析",s:"適應性設計可調整"},{t:"Go／No-go",c:"w"},{t:"EOP2 會議",c:"c"}])),
+  D.part("劑量反應（示意）",D.plot({x:[0,4.3],y:[0,60],xl:"劑量組",yl:"相對安慰劑的改善",xt:[[0,"安慰劑"],[1,"低"],[2,"中"],[3,"高"]],yt:[[0,"0"],[20,"20"],[40,"40"]],
+    series:[{f:x=>52*x/(x+1.1),dash:1,c:"m",d:[0,3.6]},{dotsOnly:1,pts:[[0,0]],dots:[[0,0],[1,24],[2,33],[3,38]]}],
+    hl:[{y:25,l:"事先訂的最小臨床意義",c:"w",la:"start"}],marks:[{x:2,y:33,l:"候選 Phase 3 劑量",dx:8,dy:-10,c:"c"}]}))
+]}),
+
+"pivotal":()=>({t:"樞紐試驗：拿來申請上市的關鍵證據",cap:"樣本數依 Phase 2 的效應量計算；通常兩個試驗，或一個試驗加確證性證據。統計分析計畫要在解盲前鎖定。",p:[
+  D.part("從 Phase 2 到上市申請",D.flow([{t:"Phase 2 效應量"},{t:"樣本數計算",s:"檢定力 80–90%、α 0.05"},{t:"隨機、盲性、對照",s:"常為多國多中心"},{t:"鎖定統計分析計畫"},{t:"解盲"},{t:"NDA／BLA",c:"c"}])),
+  D.part("證據要求",D.branch({t:"FDA 有效性證據"},[{t:"兩個充分且良好控制的試驗"},{q:"或",t:"一個試驗 + 確證性證據",s:"機轉、相關適應症、其他資料"}])),
+  D.part("安全性資料庫（ICH E1，慢性非致命疾病）",D.bars({max:1500,rows:[{l:"總暴露人數",v:1500,t:"約 1,500 人",c:"c"},{l:"給藥 6 個月",v:450,t:"300–600 人",c:"c"},{l:"給藥 1 年",v:100,t:"≥ 100 人",c:"c"}]}))
+]})
+};
+
+/* ---------- roadmap ---------- */
+const $=id=>document.getElementById(id);
+let mod="sm", hideNA=false, current=null, lastStudy=null, returnDrawer=null;
+const MODN={sm:"小分子",bio:"生物製劑／單抗",onc:"晚期癌症藥"};
+function stageText(r){return r?(r[0]===r[1]?STAGES[r[0]][0]:STAGES[r[0]][0]+" → "+STAGES[r[1]][0]):"通常不需要"}
+function li(a){return (a||[]).map(x=>`<li>${x}</li>`).join("")}
+const COLW=[1.55,1,1,1,1], COLSUM=COLW.reduce((a,b)=>a+b,0);
+const pct=p=>{let s=0;for(let i=0;i<5;i++){const t=Math.min(Math.max(p-i,0),1);s+=t*COLW[i]}return (s/COLSUM*100).toFixed(3)+"%"};
+
+const RULER=["T−2 年","IND 生效","≈ 1.5 年","≈ 3.5 年","≈ 6.5 年","≈ 7.5 年 核准"];
+const BAND=[
+  [["discovery","候選藥物選定","標靶與候選物",.38,"T−24～−18 月"],["enabling","IND-enabling 研究","非臨床藥毒理＋CMC",.62]],
+  [["p1","Phase 1","安全性與藥動學"]],
+  [["p2","Phase 2","概念驗證・劑量探索"]],
+  [["p3","Phase 3","樞紐試驗"]],
+  [["nda","上市申請","NDA／BLA 遞交與審查"]]
+];
+const BAND_KIND={discovery:"k-non",enabling:"k-non",p1:"k-clin",p2:"k-clin",p3:"k-clin",nda:"k-reg"};
+const GATES=[
+  {id:"interact",pos:.30,side:"b",cls:"faint",label:"INTERACT",sub:"選擇性"},
+  {id:"preind",pos:.58,side:"t",label:"Pre-IND 會議",sub:"Type B"},
+  {id:"submit",pos:.88,side:"b",label:"遞交 IND",sub:"Form 1571・eCTD"},
+  {id:"review",pos:1,side:"t",label:"FDA 30 天審查",sub:"§312.40 IND 生效"},
+  {id:"hold",pos:1.36,side:"b",cls:"hold",label:"↺ Clinical Hold",sub:"§312.42"},
+  {id:"eop2",pos:3,side:"t",label:"EOP2 會議",sub:"§312.47"},
+  {id:"prenda",pos:4,side:"t",label:"Pre-NDA 會議",sub:"§312.47"}
+];
+const VLINES=[{pos:.58,cls:"faint"},{pos:1,cls:"gate"},{pos:2,cls:"col"},{pos:3,cls:"gate"},{pos:4,cls:"gate"}];
+
+function countIn(c){return FLAT.filter(e=>{const r=e[2][mod];return r&&r[0]<=c&&c<=r[1]}).length}
+
+function renderRoadmap(){
+  let h="";
+  // ruler
+  h+=`<div class="rm-row rm-ruler"><div class="rm-lab"><span class="rm-k">時間（粗估）</span></div><div class="rm-span">${RULER.map((t,i)=>`<span class="tick${i===0?" first":i===5?" last":""}" style="left:${pct(i)}">${t}</span>`).join("")}</div></div>`;
+  // phase band
+  h+=`<div class="rm-row rm-band"><div class="rm-lab"><span class="rm-k">開發階段</span></div>${BAND.map((parts,c)=>`<div class="phase-cell">${parts.map(([id,t,s,f,tm])=>`<button class="phase ${BAND_KIND[id]}" data-node="${id}" style="flex:${f||1}"><b>${t}</b><span>${s}</span><small>${tm||STAGES[c][1]+" · "+countIn(c)+" 項實驗"}</small></button>`).join("")}</div>`).join("")}</div>`;
+  // gates
+  h+=`<div class="rm-row rm-gates"><div class="rm-lab"><span class="rm-k">法規關卡</span></div><div class="rm-span"><div class="track"></div>
+    <div class="hold-link" style="left:${pct(1)};width:calc(${pct(1.36)} - ${pct(1)})"></div>
+    ${GATES.map(g=>`<button class="gate ${g.side} ${g.cls||""}" data-node="${g.id}" style="left:${pct(g.pos)}${g.id==="hold"?";top:80px":""}"><i class="dia"></i><span class="gl"><b>${g.label}</b><small>${g.sub}</small></span></button>`).join("")}
+  </div></div>`;
+  // maintenance
+  h+=`<div class="rm-row rm-maint"><div class="rm-lab"><span class="rm-k">IND 維護（持續）</span></div><div class="rm-span">
+    <button class="maint" data-node="maint" style="left:calc(${pct(1)} + 6px);width:calc(${pct(4)} - ${pct(1)} - 12px)"><b>IND 生效後持續</b>安全性報告 15／7 天 · 年報 60 天 · Protocol／Information amendment</button>
+    <button class="endchip" data-node="close" style="left:calc(${pct(4)} + 2px)">結束 IND</button>
+  </div></div>`;
+  // experiments
+  EXPS.forEach(([cat,list])=>{
+    const need=list.filter(e=>e[2][mod]).length;
+    h+=`<div class="rm-row rm-cat"><div class="rm-lab">${cat}<small>${need}／${list.length}</small></div><div class="rm-span"></div></div>`;
+    list.forEach(e=>{
+      const r=e[2][mod];
+      h+=`<div class="rm-row rm-exp ${K[e[3]]}${r?"":" na"}" data-s="${e.id}">
+        <a class="rm-lab" href="#s-${e.id}">${e[0]}<small>${e[1]}</small></a>
+        <div class="lane">${r?`<div class="bar" style="grid-column:${r[0]+1}/${r[1]+2}">${stageText(r)}</div>`:`<div class="bar na" style="grid-column:1/-1">此類產品通常不需要</div>`}</div>
+      </div>`;
+    });
+  });
+  h+=`<div class="rm-lines" id="rm-lines">${VLINES.map(l=>`<i class="vl ${l.cls}" style="left:${pct(l.pos)}"></i>`).join("")}</div>`;
+  const rm=$("rm"); rm.style.setProperty("--cols",COLW.map(w=>`minmax(0,${w}fr)`).join(" ")); rm.innerHTML=h; rm.classList.toggle("hide-na",hideNA);
+  placeLines();
+}
+function placeLines(){
+  const rm=$("rm"), g=rm.querySelector(".rm-gates"), L=$("rm-lines");
+  if(!g||!L) return;
+  L.style.top=(g.offsetTop+58)+"px";
+}
+addEventListener("resize",placeLines);
+
+$("rm").addEventListener("click",e=>{
+  const n=e.target.closest("[data-node]"); if(n){openDrawer(n.dataset.node);return}
+  if(e.target.closest("a")) return;
+  const row=e.target.closest(".rm-exp"); if(row) go("s-"+row.dataset.s);
+});
+function setMod(m){
+  mod=m; document.querySelectorAll("[data-mod]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.mod===m));
+  renderRoadmap(); if(!$("drawer").hidden) renderDrawer(current);
+  if(!$("view-study").hidden&&lastStudy) renderStudy(lastStudy);
+}
+document.querySelectorAll("[data-mod]").forEach(b=>b.addEventListener("click",()=>setMod(b.dataset.mod)));
+$("toggle-na").addEventListener("click",e=>{hideNA=!hideNA;e.currentTarget.setAttribute("aria-pressed",hideNA);$("rm").classList.toggle("hide-na",hideNA);placeLines()});
+
+/* ---------- drawer ---------- */
+function renderDrawer(id){
+  const N=NODES[id], b=$("dbody");
+  $("drawer").className="drawer k-"+N.k;
+  const nm=sid=>FLAT.find(e=>e.id===sid)[0];
+  b.innerHTML=`<div class="eyebrow">${N.en}</div><h2 id="dtitle">${N.t}</h2>
+  <div class="chips"><span class="chip time">${N.time}</span>${N.cite!=="—"?N.cite.split(" · ").map(c=>`<span class="chip">${c}</span>`).join(""):""}</div>
+  <p class="sum">${N.sum}</p>
+  ${NODE_EXPS[id]?`<div class="sec"><h3>這個階段的實驗（點選看完整說明）</h3>
+    <div class="seg">${["sm","bio","onc"].map(m=>`<button data-fmod="${m}" aria-pressed="${m===mod}">${MODN[m]}</button>`).join("")}</div>
+    <div class="xlist">${NODE_EXPS[id].map(sid=>{const E=FLAT.find(e=>e.id===sid),r=E[2][mod];return `<a class="xrow ${K[E[3]]}${r?"":" na"}" href="#s-${sid}"><span class="xk"></span><span class="xt">${E[0]}<small>${E.cat} · ${r?stageText(r):"此產品類型通常不需要"}</small></span><span class="xa">→</span></a>`}).join("")}</div></div>`:""}
+  <div class="sec"><h3>這個階段需要的資料</h3>
+  <ul class="docs">${N.docs.map(([a,s])=>{const L=DOC_LINKS[a];return `<li>${L?`<a class="doclink" href="#s-${L[0]}">${a}<span class="arr">→</span></a>`:a}${s?`<small>${s}</small>`:""}${L&&L.length>1?`<span class="rel">相關研究：${L.map(x=>`<a href="#s-${x}">${nm(x)}</a>`).join("、")}</span>`:""}</li>`}).join("")}</ul></div>
+  <div class="sec"><h3>注意事項</h3>${N.tips.map(t=>`<div class="tip">${t}</div>`).join("")}</div>`;
+}
+function openDrawer(id){current=id;renderDrawer(id);$("drawer").hidden=false;$("dbk").hidden=false;$("drawer").scrollTop=0;$("dclose").focus({preventScroll:true})}
+function closeDrawer(){$("drawer").hidden=true;$("dbk").hidden=true}
+$("dclose").addEventListener("click",closeDrawer);
+$("dbk").addEventListener("click",closeDrawer);
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("drawer").hidden)closeDrawer()});
+$("drawer").addEventListener("click",e=>{const f=e.target.closest("[data-fmod]");if(f)setMod(f.dataset.fmod)});
+
+/* ---------- study page ---------- */
+function renderStudy(id){
+  const S=STUDIES[id], idx=FLAT.findIndex(e=>e.id===id), E=FLAT[idx], prev=FLAT[idx-1], next=FLAT[idx+1];
+  lastStudy=id;
+  const el=$("view-study"); el.className=K[E[3]];
+  const glpShort=S.glp.split("，")[0].split("（")[0];
+  const posRow=m=>{const r=E[2][m];let h=`<span class="pl${m===mod?" on":""}">${MODN[m]}</span>`;
+    if(!r) return h+`<span class="pn">通常不需要</span>`;
+    for(let i=0;i<5;i++){ if(i===r[0]) h+=`<span class="pb${m===mod?" on":""}" style="grid-column:span ${r[1]-r[0]+1}"></span>`; else if(i<r[0]||i>r[1]) h+=`<span class="pc"></span>`; }
+    return h};
+  const G=DIAG[id]?DIAG[id]():null;
+  el.innerHTML=`<a class="back" href="#roadmap">← 回路線圖${returnDrawer?"："+NODES[returnDrawer].t:""}</a>
+  <div class="st-head"><span class="eyebrow">${E.cat} · ${S.en}</span><h1>${S.t}</h1></div>
+  <div class="sv">
+    <div class="kpis">
+      <div class="kpi cur"><span>什麼時候（${MODN[mod]}）</span><b>${stageText(E[2][mod])}</b></div>
+      <div class="kpi"><span>所需時間</span><b>${S.dur}</b></div>
+      <div class="kpi"><span>費用粗估</span><b>${S.cost}</b></div>
+      <div class="kpi"><span>品質規範</span><b>${glpShort}</b></div>
+    </div>
+    <div class="lead">
+      <div><p class="why">${S.purpose}</p><p class="when"><b>時機</b><span>${S.when}</span></p></div>
+      <div class="pos"><h3>在路線圖上的位置</h3><div class="pos-g"><span></span>${STAGES.map(s=>`<span class="ph">${s[0]}</span>`).join("")}${["sm","bio","onc"].map(posRow).join("")}</div></div>
+    </div>
+    ${G?`<figure class="dg" style="margin:0"><figcaption><span class="eyebrow">圖解</span><b>${G.t}</b><span>${G.cap}</span></figcaption><div class="dg-body${G.two?" two":""}">${G.p.join("")}</div></figure>`:""}
+    <section><h2>輸入 → 實驗 → 產出</h2>
+      <div class="io"><div class="col"><h3>開始前要準備</h3>${S.inputs.map(x=>`<div class="it">${x}</div>`).join("")}</div><div class="arw"></div>
+      <div class="core"><b>${S.t}</b><small>${glpShort} · ${S.dur.split("（")[0]}</small></div><div class="arw"></div>
+      <div class="col out"><h3>產出與去處</h3>${S.outputs.map(x=>`<div class="it">${x}</div>`).join("")}</div></div></section>
+    <section><h2>怎麼做 <small>${S.steps.length} 個步驟</small></h2><ol class="steps2">${li(S.steps)}</ol></section>
+    <section><h2>試驗設計</h2><div class="specs">${S.design.map(([k,v])=>`<div class="spt"><span>${k}</span><p>${v}</p></div>`).join("")}</div></section>
+    <section><h2>觀察與測量</h2><div class="eps">${S.endpoints.map(x=>`<span>${x}</span>`).join("")}</div></section>
+    <section><h2>三種產品類型的差異</h2><div class="mods3">${["sm","bio","onc"].map(m=>{const r=E[2][m];return `<div class="mc${m===mod?" on":""}${r?"":" na"}"><h3>${MODN[m]}${m===mod?"<small>目前選擇</small>":""}</h3><div class="mb">${[0,1,2,3,4].map(i=>`<i class="${r&&i>=r[0]&&i<=r[1]?"f":""}"></i>`).join("")}</div><span class="ms">${stageText(r)}</span><p>${S.mods[m]}</p></div>`}).join("")}</div></section>
+    <section><h2>審查紅旗 <small>常見問題</small></h2><div class="flags">${S.pitfalls.map(x=>`<div class="flag">${x}</div>`).join("")}</div></section>
+    <section><h2>參考指引</h2><div class="refs"><span>${E[1]}</span>${S.refs.map(x=>`<span>${x}</span>`).join("")}</div></section>
+  </div>
+  <nav class="st-nav">${prev?`<a href="#s-${prev.id}"><small>← 上一項</small>${prev[0]}</a>`:"<span></span>"}${next?`<a class="next" href="#s-${next.id}"><small>下一項 →</small>${next[0]}</a>`:""}</nav>`;
+  markRowEnds();
+  document.title=S.t+" · IND 申請路線圖";
+}
+function markRowEnds(){
+  document.querySelectorAll(".steps2").forEach(ol=>{const L=[...ol.children];L.forEach((li,i)=>li.classList.toggle("last-in-row",!!L[i+1]&&L[i+1].offsetTop>li.offsetTop))});
+}
+addEventListener("resize",()=>{if(!$("view-study").hidden) markRowEnds()});
+
+/* ---------- views & routing ---------- */
+const VIEWS=["roadmap","deadlines","notes"];
+function show(v){
+  if(!v||v==="flow"||v==="timeline") v="roadmap";
+  const sid=v.startsWith("s-")&&STUDIES[v.slice(2)]?v.slice(2):null;
+  if(!sid&&!VIEWS.includes(v)) v="roadmap";
+  const wasStudy=!$("view-study").hidden;
+  if(sid){ if(!$("drawer").hidden){returnDrawer=current;closeDrawer()} else if(!wasStudy) returnDrawer=null; }
+  else closeDrawer();
+  const tab=sid?"roadmap":v;
+  VIEWS.forEach(x=>{$("view-"+x).hidden=sid?true:x!==v;$("tab-"+x).setAttribute("aria-selected",x===tab)});
+  $("view-study").hidden=!sid;
+  if(sid){renderStudy(sid);scrollTo(0,0)}
+  else{
+    document.title="IND 申請路線圖";
+    if(v==="roadmap"){
+      placeLines();
+      if(wasStudy&&lastStudy){
+        const row=document.querySelector(`.rm-exp[data-s="${lastStudy}"]`);
+        if(row){row.scrollIntoView({block:"center"});row.classList.remove("flash");void row.offsetWidth;row.classList.add("flash")}
+        if(returnDrawer){const d=returnDrawer;returnDrawer=null;openDrawer(d)}
+      }
+    }
+  }
+  if(location.hash.slice(1)!==v){try{history.replaceState(null,"","#"+v)}catch(e){}}
+}
+function go(v){try{history.pushState(null,"","#"+v)}catch(e){} show(v)}
+document.querySelectorAll("nav.tabs button").forEach(b=>b.addEventListener("click",()=>go(b.dataset.view)));
+document.addEventListener("click",e=>{
+  const a=e.target.closest('a[href^="#"]'); if(!a||e.defaultPrevented||e.ctrlKey||e.metaKey) return;
+  e.preventDefault(); go(a.getAttribute("href").slice(1));
+});
+addEventListener("popstate",()=>show(location.hash.slice(1)));
+addEventListener("hashchange",()=>show(location.hash.slice(1)));
+
+renderRoadmap(); show(location.hash.slice(1)||"roadmap");
+</script>
+
+</body>
+</html>
